@@ -1,0 +1,18 @@
+{
+  "name": "ypc",
+  "version": "1.0.0",
+  "private": true,
+  "description": "YPC — Find Work. Build Teams. Create Startups.",
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev --workspace @ypc/site",
+    "build": "npm run build --workspace @ypc/site",
+    "preview": "npm run preview --workspace @ypc/site",
+    "typecheck": "npm run typecheck --workspace @ypc/site"
+  },
+  "engines": {
+    "node": ">=20.9.0"
+  }
+}

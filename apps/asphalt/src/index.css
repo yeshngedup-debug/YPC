@@ -1,0 +1,17 @@
+@import "tailwindcss";
+@import "./styles/base.css";
+@import "./styles/components.css";
+@import "./styles/pages.css";
+
+@theme {
+  --color-asphalt: #0d0d0f;
+  --color-ink: #151518;
+  --color-ink-2: #1e1e23;
+  --color-bone: #f3efe6;
+  --color-flare: #ff5a1f;
+  --color-flare-soft: #ff9f6b;
+  --color-volt: #e8ff3a;
+  --font-display: "Anton", "Arial Narrow", Impact, sans-serif;
+  --font-sans: "Barlow", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}

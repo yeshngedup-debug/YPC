@@ -1,0 +1,19 @@
+# dependencies
+node_modules/
+
+# build output
+dist/
+*.tsbuildinfo
+
+# local env
+.env
+.env.local
+.env.*.local
+
+# tooling / scratch
+.playwright-mcp/
+*.log
+qa-*.png
+
+# reference material
+ref-full.png
