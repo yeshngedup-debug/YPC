@@ -2,26 +2,50 @@
    TOKENS
    ========================================================================== */
 :root {
+  color-scheme: dark;
   --asphalt: #0d0d0f;
   --ink: #151518;
   --ink-2: #1e1e23;
   --ink-3: #26262c;
   --bone: #f3efe6;
   --bone-2: #c2bcb0;
-  --muted: #8b8780;
-  --muted-2: #6b665c;
+  /* The two greys carry the micro-labels (BUDGET, TIMELINE, 9.5px mono).
+     They are lifted from #8b8780/#6b665c so every one of them clears 4.5:1
+     on asphalt, on a card surface and on --ink-2; at the old values the
+     smallest labels sat at 2.9:1, which reads as texture, not as words. */
+  --muted: #9a958b;
+  --muted-2: #8d8880;
   --flare: #ff5a1f;
   --flare-2: #ff9f6b;
   --flare-ink: #0d0d0f;
-  --volt: #e8ff3a;
+  /* --volt was a third hue (lime) used for "open / positive" states. That made
+     the palette three accents deep and read as a different brand on the tags.
+     It is now a warm tint inside the orange family: status stays legible and
+     warm without introducing a hue the rest of the system does not use. */
+  --volt: #ffb27a;
   --line: rgba(243, 239, 230, 0.1);
   --line-2: rgba(243, 239, 230, 0.18);
   --line-3: rgba(243, 239, 230, 0.28);
   --font-display: "Anton", "Arial Narrow", Impact, sans-serif;
   --font-sans: "Barlow", "Helvetica Neue", Arial, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  /* --ease is the house curve: a strong ease-out for anything entering or
+     leaving. --ease-2 stays for colour/border fades only — it is too weak to
+     carry movement. */
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-2: cubic-bezier(0.4, 0, 0.2, 1);
+  /* For alternating or on-screen movement, where a hard start reads as a snap. */
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  /* Five clocks, and nothing in between. A settle is one of three lengths —
+     micro (a caret answering a key), state (a hover filling in), movement (a
+     card lifting, an arrow travelling) — and only arrival, plus the hero's own
+     settle, earns a longer one. Ambient loops keep their literal seconds
+     because they are scenery, not interaction. */
+  --t-1: 140ms;
+  --t-2: 220ms;
+  --t-3: 340ms;
+  --t-4: 520ms;
+  --t-5: 1200ms;
   --shell-w: 1320px;
   --gutter: 28px;
   --header-h: 68px;
@@ -151,19 +175,38 @@ textarea {
 .skip-link {
   position: absolute;
   left: 16px;
-  top: -60px;
+  top: 12px;
   z-index: 100;
   background: var(--flare);
   color: var(--flare-ink);
   padding: 10px 16px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
   font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.14em;
+  font-size: 12px;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  transition: top 0.2s;
+  /* Off-screen by transform, not by `top`, so showing it never triggers layout
+     on the frame the user is trying to reach content. */
+  transform: translateY(calc(-100% - 20px));
+  transition: transform var(--t-2) var(--ease);
 }
 .skip-link:focus {
-  top: 12px;
+  transform: translateY(0);
+}
+
+/* Visually hidden, still announced. */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
 }
 
 /* ==========================================================================
@@ -172,6 +215,13 @@ textarea {
 .shell {
   width: min(var(--shell-w), 100% - (var(--gutter) * 2));
   margin-inline: auto;
+}
+
+/* Anything that can be scrolled to (the skip link, an in-page anchor, the
+   apply form opened from a deep link) parks clear of the sticky header
+   instead of 30px underneath it. */
+[id] {
+  scroll-margin-top: calc(var(--header-h) + 24px);
 }
 
 .section {
@@ -196,11 +246,6 @@ textarea {
   background: var(--line);
   border: 0;
   margin: 0;
-}
-
-.hairline-grid {
-  background-image: linear-gradient(90deg, var(--line) 1px, transparent 1px);
-  background-size: calc(100% / 6) 100%;
 }
 
 /* ==========================================================================
@@ -250,9 +295,9 @@ textarea {
 
 .eyebrow {
   font-family: var(--font-mono);
-  font-size: 10.5px;
+  font-size: 12px;
   font-weight: 500;
-  letter-spacing: 0.2em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--muted);
   display: flex;
@@ -287,17 +332,25 @@ textarea {
 
 .mono {
   font-family: var(--font-mono);
-  font-size: 10.5px;
-  letter-spacing: 0.14em;
+  font-size: 12px;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 
 .mono-sm {
   font-family: var(--font-mono);
-  font-size: 9.5px;
-  letter-spacing: 0.16em;
+  font-size: 12px;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--muted);
+}
+
+/* For values that must keep their own case inside a tracked-caps label:
+   an email address, a filename, a URL. */
+.no-caps,
+.no-caps * {
+  text-transform: none;
+  letter-spacing: 0.01em;
 }
 
 .section-head {
@@ -328,31 +381,70 @@ textarea {
   border-radius: var(--radius);
   border: 1px solid transparent;
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   white-space: nowrap;
   cursor: pointer;
-  transition:
-    background-color 0.28s var(--ease-2),
-    color 0.28s var(--ease-2),
-    border-color 0.28s var(--ease-2),
-    transform 0.28s var(--ease),
-    box-shadow 0.28s var(--ease);
+  transition: background-color var(--t-3) var(--ease-2), color var(--t-3) var(--ease-2), border-color var(--t-3) var(--ease-2), transform var(--t-3) var(--ease), box-shadow var(--t-3) var(--ease);
 }
 
+/* Press snaps back faster than the hover settles — same transform, shorter
+   clock, so the button answers the finger instead of easing away from it.
+   The hair of scale is the button giving under the press. */
 .btn:active {
-  transform: translateY(1px);
+  transform: translateY(1px) scale(0.988);
+  transition-duration: 90ms;
 }
 
+/* Button-in-button: the arrow rides in its own disc, tucked against the inner
+   padding, so the CTA reads as machined hardware rather than a label with a
+   glyph after it. The disc darkens and travels a hair on hover while the
+   label stays put. */
 .btn__arw {
-  transition: transform 0.35s var(--ease);
-  display: inline-block;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  margin-right: -6px;
+  border-radius: 99px;
+  background: rgba(13, 13, 15, 0.13);
+  font-size: 12px;
+  line-height: 1;
+  transition:
+    transform var(--t-3) var(--ease),
+    background-color var(--t-3) var(--ease-2);
+}
+
+.btn--lg .btn__arw {
+  width: 24px;
+  height: 24px;
+  margin-right: -8px;
+  font-size: 13px;
+}
+
+.btn--ghost .btn__arw,
+.btn--ink .btn__arw {
+  background: rgba(243, 239, 230, 0.1);
+}
+
+.btn--ghost-ink .btn__arw {
+  background: rgba(13, 13, 15, 0.1);
 }
 
 .btn:hover .btn__arw {
-  transform: translateX(4px);
+  transform: translateX(3px);
+  background: rgba(13, 13, 15, 0.22);
+}
+
+.btn--ghost:hover .btn__arw,
+.btn--ink:hover .btn__arw {
+  background: rgba(243, 239, 230, 0.16);
+}
+
+.btn--ghost-ink:hover .btn__arw {
+  background: rgba(13, 13, 15, 0.18);
 }
 
 .btn--flare {
@@ -401,12 +493,12 @@ textarea {
 .btn--lg {
   height: 54px;
   padding-inline: 28px;
-  font-size: 11.5px;
+  font-size: 12px;
 }
 .btn--sm {
   height: 38px;
   padding-inline: 16px;
-  font-size: 10px;
+  font-size: 12px;
 }
 .btn--block {
   width: 100%;
@@ -417,23 +509,21 @@ textarea {
   align-items: center;
   gap: 8px;
   font-family: var(--font-mono);
-  font-size: 10.5px;
+  font-size: 12px;
   font-weight: 700;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--bone);
   padding-bottom: 4px;
   border-bottom: 1px solid var(--line-3);
-  transition:
-    color 0.25s,
-    border-color 0.25s;
+  transition: color var(--t-2) var(--ease-2), border-color var(--t-2) var(--ease-2);
 }
 .link-arrow:hover {
   color: var(--flare);
   border-color: var(--flare);
 }
 .link-arrow__arw {
-  transition: transform 0.35s var(--ease);
+  transition: transform var(--t-3) var(--ease);
 }
 .link-arrow:hover .link-arrow__arw {
   transform: translateX(4px);
@@ -442,7 +532,7 @@ textarea {
 .link-underline {
   position: relative;
   color: var(--bone);
-  transition: color 0.25s;
+  transition: color var(--t-2) var(--ease-2);
 }
 .link-underline::after {
   content: "";
@@ -454,7 +544,7 @@ textarea {
   background: var(--flare);
   transform: scaleX(0);
   transform-origin: left;
-  transition: transform 0.35s var(--ease);
+  transition: transform var(--t-3) var(--ease);
 }
 .link-underline:hover {
   color: var(--flare);
@@ -466,34 +556,61 @@ textarea {
 /* ==========================================================================
    REVEAL ON SCROLL
    ========================================================================== */
+/* Arrival carries a touch of defocus: the content resolves out of the page
+   instead of sliding over it. One-shot, so the blur never runs while the
+   user is reading or scrolling past it.
+   Visibility is opt-in: `.js-reveal` is only set by the inline script in
+   index.html when IntersectionObserver and motion are both available. With
+   no script, a failed bundle or reduced motion, `.reveal` is plain content. */
 .reveal {
-  opacity: 0;
-  transform: translateY(24px);
-  transition:
-    opacity 0.85s var(--ease),
-    transform 0.85s var(--ease);
-  transition-delay: calc(var(--d, 0) * 80ms);
+  transform: none;
+  filter: none;
 }
-.reveal.is-in {
+.js-reveal .reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  filter: blur(4px);
+  transition:
+    opacity var(--t-4) var(--ease),
+    transform var(--t-4) var(--ease),
+    filter var(--t-4) var(--ease);
+  transition-delay: calc(var(--d, 0) * 70ms);
+}
+.js-reveal .reveal.is-in {
   opacity: 1;
   transform: none;
+  filter: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-  .reveal {
+  .reveal,
+  .js-reveal .reveal {
     opacity: 1;
     transform: none;
+    filter: none;
     transition: none;
   }
   *,
   *::before,
   *::after {
     animation-duration: 0.001ms !important;
+    animation-delay: 0s !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
+    transition-delay: 0s !important;
+  }
+}
+
+/* Print and PDF never scroll, so nothing may depend on the observer. */
+@media print {
+  .js-reveal .reveal,
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
   }
 }
 
@@ -504,12 +621,6 @@ textarea {
   width: 100%;
   height: 100%;
   object-fit: cover;
-}
-
-.img-fallback {
-  background:
-    radial-gradient(120% 90% at 20% 0%, #2a2a31 0%, transparent 60%),
-    linear-gradient(140deg, #1b1b20, #101013 70%);
 }
 
 /* ==========================================================================
@@ -523,10 +634,29 @@ textarea {
 
 .field__label {
   font-family: var(--font-mono);
-  font-size: 9.5px;
-  letter-spacing: 0.17em;
+  font-size: 12px;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--muted);
+}
+
+/* Inline error under a field. Paired with aria-describedby, so the message is
+   read when the field takes focus, not only when it appears. */
+.field__error {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  line-height: 1.5;
+  color: var(--flare-2);
+}
+
+.input[aria-invalid="true"] {
+  border-color: var(--flare);
+  background: rgba(255, 90, 31, 0.07);
 }
 
 .input {
@@ -538,21 +668,22 @@ textarea {
   border-radius: var(--radius);
   color: var(--bone);
   font-size: 15px;
-  transition:
-    border-color 0.25s,
-    background-color 0.25s;
+  transition: border-color var(--t-2) var(--ease-2), background-color var(--t-2) var(--ease-2);
 }
 .input::placeholder {
   color: var(--muted-2);
 }
 .input:focus {
-  outline: none;
   border-color: var(--flare);
   background: rgba(13, 13, 15, 0.8);
 }
+/* A soft ring instead of the global 2px bar: an input is focused constantly
+   while typing, so the indicator should read as "live" and not as a warning.
+   Still an outline — it is only recoloured and widened, never removed. */
 .input:focus-visible {
-  outline: 2px solid var(--flare);
-  outline-offset: 2px;
+  border-color: var(--flare);
+  outline: 3px solid rgba(255, 90, 31, 0.22);
+  outline-offset: 0;
 }
 
 textarea.input {
@@ -575,18 +706,29 @@ select.input {
   padding-right: 40px;
 }
 
+/* Search field: the magnifier lives inside the field. Without the wrapper
+   the icon renders as a stray glyph above the input instead of a leading
+   affordance, so the wrapper owns the positioning and the input owns the
+   space the icon needs. */
+.search-box {
+  position: relative;
+  display: block;
+}
+.search-box > svg {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--muted);
+  pointer-events: none;
+}
+.search-box .input {
+  padding-left: 40px;
+}
+
 /* ==========================================================================
    UTILITY
    ========================================================================== */
-.clip-diag-top {
-  clip-path: polygon(0 3.2vw, 100% 0, 100% 100%, 0 100%);
-}
-
 .overflow-clip {
   overflow: clip;
-}
-
-.sticky-top {
-  position: sticky;
-  top: calc(var(--header-h) + 20px);
 }

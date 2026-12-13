@@ -1,183 +1,129 @@
-import { useMemo } from "react";
+﻿import { useMemo } from "react";
 import { Link } from "../lib/router";
-import {
-  YPC,
-  IMG,
-  BUILDERS,
-  MOSAIC_PHOTOS,
-  fDateLine,
-  fDay,
-  fDow,
-  fShortDate,
-  fTime,
-  nextSession,
-  upcomingSessions,
-} from "../lib/data";
-import { useSignups } from "../lib/store";
-import { EventCard } from "../components/EventCard";
-import { Countdown } from "../components/Countdown";
+import { IMG, YPC } from "../lib/data";
+import { useMarket } from "../lib/market";
+import { budgetLabel, categoryOf } from "../lib/works";
+import { WorkCard } from "../components/WorkCard";
+import { CrewCard } from "../components/CrewCard";
+import { srcSet } from "../lib/img";
 import { Reveal } from "../components/Reveal";
-import { Ticker } from "../components/Ticker";
-import { useSignupFlow } from "../components/useSignupFlow";
-import { ArrowRight, Clock, Pin, Trophy } from "../components/Icons";
-
-const STATS = [
-  { n: YPC.members, l: "Builders in the network", c: "MEMBER COUNT · 2026" },
-  { n: "3", l: "Sessions every single week", c: "MON · WED · SAT" },
-  { n: YPC.teamsFormed, l: "Teams formed this year", c: "MATCHED AT THE TABLE" },
-  { n: "Nu 0", l: "A year. Not a typo.", c: "FREE TO JOIN" },
-];
+import { ArrowRight, Briefcase, Plus, Send, UserPlus, Users } from "../components/Icons";
 
 const STEPS = [
   {
     n: "01",
-    t: "Come ten minutes early",
-    d: "Find the YPC desk and the orange lamp. A host will spot you before you have to ask.",
+    t: "A brief goes up",
+    d: "A business or a member writes down the work: what it is, what it pays, when it is due. Free to post, no commission.",
   },
   {
     n: "02",
-    t: "Say what you do, plainly",
-    d: "One line: the skill you have, or the thing you are missing. That is the whole icebreaker.",
+    t: "People and crews apply",
+    d: "A builder applies alone. A crew applies together and names its lead. Every application is a short note and a plan, not a race to click first.",
   },
   {
     n: "03",
-    t: "Stay for the last twenty",
-    d: "The session is the excuse. The introductions afterwards are where the work actually moves.",
+    t: "The poster picks the fit",
+    d: "The poster reads every application, compares the people and the crews, and chooses who takes the work. Nothing is awarded by speed.",
   },
 ];
 
 export function Home() {
-  const runs = useMemo(() => upcomingSessions(3), []);
-  const card = useMemo(() => nextSession(), []);
-  const { modal, requestSignup } = useSignupFlow();
-  const { count, has } = useSignups();
-
-  const cardIn = count(card.id, card.registered);
-  const cardPct = Math.min(100, Math.round((cardIn / card.capacity) * 100));
-  const cardMine = has(card.id);
+  const { openWorks, crews } = useMarket();
+  const featured = useMemo(() => openWorks.slice(0, 3), [openWorks]);
+  const openCrews = useMemo(() => crews.filter((c) => c.seats > 0).slice(0, 2), [crews]);
 
   return (
     <>
-      {modal}
-
       {/* ------------------------------------------------------------ hero */}
       <section className="hero">
         <div className="hero__media">
-          <img src={IMG.hero} alt="A room full of people working together at a long table" />
+          <img
+            src={IMG.hero}
+            srcSet={srcSet(IMG.hero, [900, 1400, 2000])}
+            sizes="100vw"
+            alt="A room full of people working together at a long table"
+            fetchPriority="high"
+            decoding="async"
+            width={2000}
+            height={1333}
+          />
         </div>
         <div className="hero__glow" aria-hidden="true" />
 
         <div className="shell hero__inner">
           <Reveal className="hero__copy">
-            <Link to="/events" className="hero__news">
-              <span className="hero__news-tag">Notice</span>
+            <Link to="/works" className="hero__news">
+              <span className="hero__news-tag">How it works</span>
               <span className="hero__news-text">
-                Saturday clinic moves to Zhilukha Hall, second floor — from this week.
+                Briefs are awarded by fit, not by speed. Posters read every application.
               </span>
               <ArrowRight size={13} />
             </Link>
 
             <p className="eyebrow eyebrow--flare" style={{ marginTop: 6 }}>
-              <span className="eyebrow__tick" />
-              Builder community · Est. {YPC.founded} · {YPC.city}
+              <span className="eyebrow__tick" /> Work board · {YPC.city} · {YPC.country}
             </p>
 
             <h1 className="hero__title display d-1">
-              <span>Find work.</span>
-              <span>Build</span>
-              <span className="flare">Teams.</span>
+              <span>Post the work.</span>
+              <span>Pick the</span>
+              <span className="flare">right hands.</span>
             </h1>
 
             <p className="hero__sub">
-              Three sessions a week in Thimphu — <strong>Monday Build Night</strong>,{" "}
-              <strong>Wednesday Team Match</strong> and <strong>Saturday Founder Clinic</strong>.
-              Freelancers, students, professionals and founders in one room, with nothing to sell and
-              everything to swap.
+              Businesses and members post briefs: <strong>design, websites, apps, brand, film</strong> and
+              startup builds. Builders apply alone or as a crew. The poster reads every application and
+              chooses who fits.
             </p>
 
             <div className="hero__cta">
-              <Link to="/events" className="btn btn--flare btn--lg">
-                See this week's sessions <span className="btn__arw">→</span>
+              <Link to="/works" className="btn btn--flare btn--lg">
+                See open briefs <span className="btn__arw">→</span>
               </Link>
-              <Link to="/guide" className="btn btn--ghost btn--lg">
-                Start here
+              <Link to="/works/new" className="btn btn--ghost btn--lg">
+                Post a brief · free
               </Link>
-              <span className="hero__cta-note">Free to join · no membership fee</span>
+              <span className="hero__cta-note">Free to post · no commission</span>
             </div>
           </Reveal>
 
-          {/* next session card */}
+          {/* what is on the board right now */}
           <Reveal delay={1}>
-            <div className="next-card">
+            <div className="next-card board-live">
               <div className="next-card__top">
-                <span className="next-card__flag">Next session</span>
-                <span className="next-card__badge">{card.tag}</span>
+                <span className="next-card__flag">On the board</span>
+                <span className="next-card__badge">{openWorks.length} open</span>
               </div>
 
-              <div>
-                <p className="event-card__meta" style={{ color: "var(--muted-2)", marginBottom: 8 }}>
-                  {fDateLine(card.start)} · {fTime(card.start)} BTT
-                </p>
-                <h2 className="next-card__title">{card.name}</h2>
+              <h2 className="next-card__title">
+                {openWorks.length > 0 ? "Open briefs" : "The board is clear"}
+              </h2>
+
+              <div className="board-live__list">
+                {featured.map((w) => (
+                  <Link to={`/works/${w.id}`} className="board-live__row" key={w.id}>
+                    <span className="board-live__title">{w.title}</span>
+                    <span className="board-live__meta">
+                      {categoryOf(w.category).label} · {budgetLabel(w)}
+                    </span>
+                  </Link>
+                ))}
+                {featured.length === 0 && (
+                  <p className="body-sm" style={{ color: "var(--muted)" }}>
+                    Every brief has been awarded. Post the next one.
+                  </p>
+                )}
               </div>
 
-              <Countdown target={card.start} />
-
-              <p className="next-card__loc">
-                <Pin size={14} />
-                {card.location}
-              </p>
-
-              <div className="capacity">
-                <b>{cardIn}</b> of {card.capacity} in · {cardPct}% full
-              </div>
-
-              <button className="btn btn--flare btn--block" onClick={() => requestSignup(card)}>
-                {cardMine ? "You're in — manage seat" : "Save my seat"} <span className="btn__arw">→</span>
-              </button>
+              <Link to="/works" className="btn btn--flare btn--block">
+                Browse the board <span className="btn__arw">→</span>
+              </Link>
 
               <p className="mono-sm" style={{ textAlign: "center" }}>
-                No account needed · cancel any time
+                {crews.length} crews · applying takes a minute
               </p>
             </div>
           </Reveal>
-        </div>
-      </section>
-
-      <Ticker />
-
-      {/* ------------------------------------------------------- the week */}
-      <section className="section" id="week">
-        <div className="shell">
-          <Reveal className="section-head">
-            <div className="section-head__title">
-              <p className="eyebrow">
-                <span className="eyebrow__tick" /> 01 — The week
-              </p>
-              <h2 className="display d-2">
-                Three sessions.
-                <br />
-                <span className="flare">Every week.</span>
-              </h2>
-            </div>
-            <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-start", gap: 14 }}>
-              <p className="lead" style={{ maxWidth: "38ch" }}>
-                Same three slots, same three rooms. Rain, haze or a public holiday — if the orange lamp is
-                on the desk, the session is on.
-              </p>
-              <Link to="/events" className="link-arrow">
-                Full calendar <span className="link-arrow__arw">→</span>
-              </Link>
-            </div>
-          </Reveal>
-
-          <div className="event-grid">
-            {runs.map((run, i) => (
-              <Reveal key={run.id} delay={i}>
-                <EventCard run={run} index={i} onSignup={requestSignup} />
-              </Reveal>
-            ))}
-          </div>
         </div>
       </section>
 
@@ -185,158 +131,62 @@ export function Home() {
       <section className="section section--tight section--flush-top section--flush-bottom">
         <div className="shell">
           <Reveal className="stats">
-            {STATS.map((s) => (
-              <div className="stat" key={s.c}>
-                <span className="stat__num">{s.n}</span>
-                <span className="stat__label">{s.l}</span>
-                <span className="stat__code">{s.c}</span>
-              </div>
-            ))}
+            <div className="stat">
+              <span className="stat__num">{openWorks.length}</span>
+              <span className="stat__label">Open briefs on the board</span>
+              <span className="stat__code">OPEN NOW</span>
+            </div>
+            <div className="stat">
+              <span className="stat__num">{crews.length}</span>
+              <span className="stat__label">Crews and startups formed</span>
+              <span className="stat__code">SOLO · TEAM</span>
+            </div>
+            <div className="stat">
+              <span className="stat__num">20</span>
+              <span className="stat__label">Districts posting work</span>
+              <span className="stat__code">BHUTAN-WIDE</span>
+            </div>
+            <div className="stat">
+              <span className="stat__num">Nu 0</span>
+              <span className="stat__label">Commission on any brief</span>
+              <span className="stat__code">AGREED DIRECTLY</span>
+            </div>
           </Reveal>
         </div>
       </section>
 
-      {/* --------------------------------------------------- network at a glance */}
-      <section className="section">
-        <div className="shell">
-          <Reveal className="section-head">
-            <div className="section-head__title">
-              <p className="eyebrow">
-                <span className="eyebrow__tick" /> 02 — The network
-              </p>
-              <h2 className="display d-2">
-                Work logged.
-                <br />
-                <span className="stroke stroke--thin">Teams formed.</span>
-              </h2>
-            </div>
-            <p className="lead" style={{ maxWidth: "40ch" }}>
-              The build board tracks what people actually shipped, not what they said they would. The
-              photo wall is closer to the truth.
-            </p>
-          </Reveal>
-
-          <div className="two-col">
-            <Reveal>
-              <div className="panel">
-                <div className="panel__head">
-                  <div>
-                    <p className="eyebrow">
-                      <span className="eyebrow__tick" /> Season 2026
-                    </p>
-                    <h3 className="panel__title">Build board</h3>
-                  </div>
-                  <Trophy size={18} style={{ color: "var(--flare)" }} />
-                </div>
-
-                <div className="lb-list">
-                  {BUILDERS.slice(0, 6).map((row) => (
-                    <div className="lb-row" key={row.name}>
-                      <span className="lb-rank">{String(row.rank).padStart(2, "0")}</span>
-                      <div style={{ minWidth: 0 }}>
-                        <div className="lb-name">
-                          <span>{row.name}</span>
-                        </div>
-                        <div className="lb-bar">
-                          <i style={{ width: `${(row.points / BUILDERS[0].points) * 100}%` }} />
-                        </div>
-                      </div>
-                      <span className="lb-km">
-                        {row.points}
-                        <small>PTS</small>
-                      </span>
-                    </div>
-                  ))}
-                </div>
-
-                <Link to="/leaderboard" className="link-arrow" style={{ marginTop: 18 }}>
-                  Full board <span className="link-arrow__arw">→</span>
-                </Link>
-              </div>
-            </Reveal>
-
-            <Reveal delay={1}>
-              <div className="panel">
-                <div className="panel__head">
-                  <div>
-                    <p className="eyebrow">
-                      <span className="eyebrow__tick" /> Latest uploads
-                    </p>
-                    <h3 className="panel__title">From the wall</h3>
-                  </div>
-                  <Link to="/photos" className="mono-sm link-underline">
-                    All photos
-                  </Link>
-                </div>
-
-                <div className="mosaic">
-                  {MOSAIC_PHOTOS.map((p) => (
-                    <Link to="/photos" className="mosaic__item" key={p.id} aria-label={p.caption}>
-                      <img src={p.src} alt={p.caption} loading="lazy" />
-                    </Link>
-                  ))}
-                </div>
-
-                <div
-                  style={{
-                    display: "flex",
-                    justifyContent: "space-between",
-                    gap: 12,
-                    marginTop: 16,
-                    flexWrap: "wrap",
-                  }}
-                >
-                  <span className="mono-sm">Shot at sessions · unedited</span>
-                  <Link to="/photos" className="mono-sm link-underline">
-                    Open the wall →
-                  </Link>
-                </div>
-              </div>
-            </Reveal>
-          </div>
-        </div>
-      </section>
-
-      {/* ------------------------------------------------------ marquee band */}
-      <div className="marquee-band" aria-hidden="true">
-        <div className="marquee-band__track">
-          {[0, 1].map((dup) => (
-            <div style={{ display: "flex" }} key={dup}>
-              {["Build nights", "Team matching", "Founder clinics", "Portfolio reviews", "First clients", "Co-founder intros", "Free to join"].map(
-                (w) => (
-                  <span className="marquee-band__item" key={w + dup}>
-                    <b>{w}</b> <span style={{ color: "var(--flare)" }}>✦</span>
-                  </span>
-                ),
-              )}
-            </div>
-          ))}
-        </div>
-      </div>
-
-      {/* ------------------------------------------------------- first timer */}
+      {/* --------------------------------------------------- how it works */}
       <section className="section">
         <div className="shell split-diag">
           <Reveal className="frameshot">
             <div className="frameshot__plate" aria-hidden="true" />
             <div className="frameshot__img">
-              <img src={IMG.firstTimer} alt="A first-timer arriving at the meeting room" loading="lazy" />
+              <img
+            src={IMG.firstTimer}
+            srcSet={srcSet(IMG.firstTimer, [600, 1000, 1400])}
+            sizes="(max-width: 900px) 92vw, 560px"
+            alt="Builders working through a brief together"
+            loading="lazy"
+            decoding="async"
+            width={1400}
+            height={933}
+          />
             </div>
-            <span className="frameshot__badge">First-timers · every week</span>
+            <span className="frameshot__badge">Applications · not a race</span>
           </Reveal>
 
           <Reveal delay={1}>
             <p className="eyebrow">
-              <span className="eyebrow__tick" /> 03 — Your first one
+              <span className="eyebrow__tick" /> How the board works
             </p>
             <h2 className="display d-2" style={{ marginBlock: "14px 16px" }}>
-              Nobody's first
+              Nobody wins
               <br />
-              night is a <span className="flare">test.</span>
+              a brief by <span className="flare">clicking first.</span>
             </h2>
             <p className="lead" style={{ marginBottom: 24 }}>
-              Roughly one in four people at any Monday session is on their first or second visit. There is no
-              CV check at the door, no fee and no portfolio you have to prove.
+              A brief is not a ticket that disappears the moment someone touches it. It stays open while
+              people apply and the poster decides.
             </p>
 
             <div className="steps">
@@ -352,14 +202,129 @@ export function Home() {
             </div>
 
             <div style={{ display: "flex", gap: 12, marginTop: 24, flexWrap: "wrap" }}>
-              <Link to="/guide" className="btn btn--bone">
-                Read the guide <span className="btn__arw">→</span>
+              <Link to="/works" className="btn btn--bone">
+                Find a brief <span className="btn__arw">→</span>
               </Link>
-              <Link to="/events" className="btn btn--ghost">
-                <Clock size={14} /> Next: {fDow(card.start)} {fDay(card.start)} · {fTime(card.start)}
+              <Link to="/crews" className="btn btn--ghost">
+                <Users size={14} /> Bring a crew instead
               </Link>
             </div>
           </Reveal>
+        </div>
+      </section>
+
+      {/* ------------------------------------------------------ marquee band */}
+      <div className="marquee-band" aria-hidden="true">
+        <div className="marquee-band__track">
+          {[0, 1].map((dup) => (
+            <div style={{ display: "flex" }} key={dup}>
+              {["Post a brief", "Apply solo", "Apply as a crew", "Poster picks", "Split it properly", "No commission", "Free to post"].map(
+                (w) => (
+                  <span className="marquee-band__item" key={w + dup}>
+                    <b>{w}</b> <span style={{ color: "var(--flare)" }}>✦</span>
+                  </span>
+                ),
+              )}
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* ------------------------------------------------------ work board */}
+      <section className="section" id="work-board">
+        <div className="shell">
+          <Reveal className="section-head">
+            <div className="section-head__title">
+              <p className="eyebrow">
+                <span className="eyebrow__tick" /> Open now · the work board
+              </p>
+              <h2 className="display d-2">
+                Real briefs.
+                <br />
+                <span className="stroke stroke--thin">Real budgets.</span>
+              </h2>
+            </div>
+            <p className="lead" style={{ maxWidth: "40ch" }}>
+              Small businesses and members post work here: websites, identity, film, apps and startup
+              builds. Apply on your own, or apply as a crew and split it properly.
+            </p>
+          </Reveal>
+
+          {featured.length > 0 ? (
+            <div className="work-grid">
+              {featured.map((w, i) => (
+                <WorkCard work={w} index={i} key={w.id} />
+              ))}
+            </div>
+          ) : (
+            <Reveal className="market-empty">
+              <span className="market-empty__icon">
+                <Briefcase size={22} />
+              </span>
+              <h3 className="display d-3">The board is clear.</h3>
+              <p className="body-sm">Every open brief has been awarded. Post the next one.</p>
+            </Reveal>
+          )}
+
+          <div
+            style={{
+              display: "flex",
+              gap: 12,
+              flexWrap: "wrap",
+              alignItems: "center",
+              marginTop: 26,
+            }}
+          >
+            <Link to="/works" className="btn btn--flare">
+              See every brief <ArrowRight size={14} />
+            </Link>
+            <Link to="/works/new" className="btn btn--ghost">
+              <Plus size={14} /> Post a brief · free
+            </Link>
+            <Link to="/crews" className="mono-sm link-underline">
+              Or find a crew →
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* ----------------------------------------------------------- crews */}
+      <section className="section" style={{ paddingTop: 0 }}>
+        <div className="shell">
+          <Reveal className="section-head">
+            <div className="section-head__title">
+              <p className="eyebrow">
+                <span className="eyebrow__tick" /> Crews &amp; startups
+              </p>
+              <h2 className="display d-2">
+                Build a crew.
+                <br />
+                <span className="stroke stroke--thin">Or build your own thing.</span>
+              </h2>
+            </div>
+            <p className="lead" style={{ maxWidth: "40ch" }}>
+              A crew forms to apply for paid briefs together, and can hold as many briefs as it can deliver
+              at once. A startup forms around its own idea. Both start the same way: a name, a district, a
+              list of who you need.
+            </p>
+          </Reveal>
+
+          {openCrews.length > 0 && (
+            <div className="crew-grid">
+              {openCrews.map((c, i) => (
+                <CrewCard crew={c} index={i} key={c.id} />
+              ))}
+            </div>
+          )}
+
+          <div style={{ display: "flex", gap: 12, flexWrap: "wrap", marginTop: 26 }}>
+            <Link to="/crews" className="btn btn--flare">
+              See every crew <ArrowRight size={14} />
+            </Link>
+            <Link to="/crews/new" className="btn btn--ghost">
+              <UserPlus size={14} /> Start one
+            </Link>
+          </div>
         </div>
       </section>
 
@@ -370,40 +335,32 @@ export function Home() {
         </span>
         <div className="shell member-cta__inner">
           <p className="member-cta__eyebrow">
-            <span className="eyebrow__tick" /> Membership · open now
+            <span className="eyebrow__tick" /> A profile · free · one minute
           </p>
           <h2 className="member-cta__title">
-            Free. Every session.
+            Post it, apply,
             <br />
-            Every week.
+            or bring a crew.
           </h2>
           <p className="member-cta__lead">
-            The sessions are free, and they stay free. A profile is for the extras — the held table seat,
-            the intro list after a match, mentor hours and first refusal on partner briefs.{" "}
-            <b>No tiers, no card, no renewal you did not ask for.</b>
+            A profile is what puts your name on a brief or an application. Post work you need done, apply
+            for work you want, or start a crew and go after bigger briefs together.{" "}
+            <b>No tiers, no card, no commission.</b>
           </p>
           <div className="member-cta__perks">
-            <span className="perk">Held table seat</span>
-            <span className="perk">Intro list</span>
-            <span className="perk">Mentor hours</span>
-            <span className="perk">Partner briefs</span>
+            <span className="perk">Post briefs</span>
+            <span className="perk">Apply solo or as a crew</span>
+            <span className="perk">Read every applicant</span>
+            <span className="perk">Agree terms directly</span>
           </div>
           <div style={{ display: "flex", gap: 12, flexWrap: "wrap", marginTop: 6 }}>
-            <Link to="/join" className="btn btn--ink btn--lg">
+            <Link to="/signup" className="btn btn--ink btn--lg">
               Create your profile <span className="btn__arw">→</span>
             </Link>
-            <Link
-              to="/events"
-              className="btn btn--ghost-ink btn--lg"
-              style={{ borderColor: "rgba(13,13,15,0.35)" }}
-            >
-              Try a session first
+            <Link to="/works" className="btn btn--ghost-ink btn--lg" style={{ borderColor: "rgba(13,13,15,0.35)" }}>
+              <Send size={14} /> Browse open briefs
             </Link>
           </div>
-          <p className="mono-sm" style={{ color: "rgba(13,13,15,0.6)" }}>
-            {cardMine ? "You already have a seat at the next session." : `Next session: ${fShortDate(card.start)}`} ·{" "}
-            {YPC.city}
-          </p>
         </div>
       </section>
     </>

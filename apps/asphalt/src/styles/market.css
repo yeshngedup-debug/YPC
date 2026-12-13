@@ -1,0 +1,2686 @@
+/* ==========================================================================
+   MARKET — work board, crews, my board
+   Shares the Dawn Runners tokens from base.css. Nothing here redefines them.
+   ========================================================================== */
+
+/* ------------------------------------------------------------------ tags */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 9px;
+  border: 1px solid var(--line-2);
+  border-radius: 99px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  line-height: 1.1;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--bone-2);
+}
+.tag--flare {
+  border-color: rgba(255, 90, 31, 0.45);
+  background: rgba(255, 90, 31, 0.12);
+  color: var(--flare);
+}
+.tag--volt {
+  border-color: rgba(255, 178, 122, 0.45);
+  background: rgba(255, 178, 122, 0.14);
+  color: var(--volt);
+}
+.tag--ghost {
+  border-color: var(--line-2);
+  color: var(--muted);
+}
+.tag--taken {
+  border-style: dashed;
+  border-color: var(--line-3);
+  background: transparent;
+  color: var(--muted-2);
+  text-decoration: line-through;
+}
+
+.tag-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+/* ------------------------------------------------------------- toolbar */
+.market-toolbar {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+.market-toolbar .search-box .input {
+  width: min(340px, 70vw);
+}
+.board-stats {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 18px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.board-stats b {
+  color: var(--bone);
+  font-weight: 700;
+}
+.board-stats span + span {
+  position: relative;
+  padding-left: 18px;
+}
+.board-stats span + span::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--line-3);
+  transform: translateY(-50%);
+}
+
+.market-toolbar + .filters {
+  margin-bottom: 22px;
+}
+
+/* --------------------------------------------------------------- grids */
+.work-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+.crew-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+/* ---------------------------------------------------------- work cards */
+.work-card {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  background: linear-gradient(180deg, rgba(30, 30, 35, 0.6), rgba(21, 21, 24, 0.5));
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  height: 100%;
+  box-shadow: inset 0 1px 0 rgba(243, 239, 230, 0.045);
+  transition:
+    border-color var(--t-2) var(--ease),
+    transform var(--t-2) var(--ease),
+    background-color var(--t-2) var(--ease),
+    box-shadow var(--t-3) var(--ease);
+}
+.work-card:hover {
+  border-color: var(--line-3);
+}
+@media (hover: hover) and (pointer: fine) {
+  .work-card:hover {
+    transform: translateY(-2px);
+    box-shadow:
+      inset 0 1px 0 rgba(243, 239, 230, 0.07),
+      0 20px 44px -26px rgba(0, 0, 0, 0.95);
+  }
+}
+.work-card--compact {
+  padding: 16px;
+  gap: 11px;
+}
+
+.work-card__top {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.work-card__top .save-btn {
+  margin-left: auto;
+}
+
+.save-btn {
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  flex: none;
+  border: 1px solid var(--line-2);
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--muted);
+  transition: color var(--t-2) var(--ease-2), border-color var(--t-2) var(--ease-2), background-color var(--t-2) var(--ease-2), transform var(--t-1) var(--ease);
+}
+.save-btn:hover {
+  color: var(--bone);
+  border-color: var(--line-3);
+}
+.save-btn:active {
+  transform: scale(0.9);
+}
+.save-btn.is-on {
+  border-color: rgba(255, 178, 122, 0.5);
+  background: rgba(255, 178, 122, 0.14);
+  color: var(--volt);
+}
+
+.work-card__body {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+.work-card__title {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  line-height: 0.98;
+  letter-spacing: 0.005em;
+  text-transform: uppercase;
+  color: var(--bone);
+  transition: color var(--t-2) var(--ease-2);
+}
+.work-card:hover .work-card__title {
+  color: var(--flare);
+}
+.work-card__org {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-top: 7px;
+}
+.work-card__blurb {
+  margin-top: 10px;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--bone-2);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.work-card__meta {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  padding-block: 12px;
+  border-block: 1px solid var(--line);
+  margin-top: auto;
+}
+.work-card__meta > span {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+.work-card__meta b {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--bone);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.work-card__meta small {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted-2);
+}
+
+.work-card__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.work-card__foot .tag-row {
+  min-width: 0;
+  overflow: hidden;
+  flex-wrap: nowrap;
+}
+.work-card__foot .tag-row .tag {
+  flex: none;
+}
+.work-card__foot .link-arrow,
+.work-card__foot .tag--taken {
+  flex: none;
+}
+
+/* ------------------------------------------------------- card cover photo */
+/* The still is full-bleed: it cancels the card padding so the photo runs to
+   the edge, and the type sits on the surface below it. One crop, one grade,
+   so a grid of briefs reads as a contact sheet rather than a stock montage. */
+.work-card__media,
+.crew-card__media {
+  position: relative;
+  display: block;
+  flex: none;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  margin: -18px -18px 0;
+  border-radius: calc(var(--radius-card) - 1px) calc(var(--radius-card) - 1px) 0 0;
+  background: linear-gradient(140deg, var(--ink-2), var(--ink));
+}
+.work-card--compact .work-card__media {
+  margin: -16px -16px 0;
+}
+.work-card__media img,
+.crew-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(0.86) contrast(1.06) brightness(0.9);
+  transition: transform var(--t-4) var(--ease), filter var(--t-4) var(--ease-2);
+}
+
+/* When a cover 404s or the photo host is unreachable the card used to keep a
+   blank gradient block that read as a loading bug. This stands in for the
+   picture: the same frame, a hatch, and the one thing that is still true. */
+.media-fallback {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 6px;
+  width: 100%;
+  height: 100%;
+  padding: 16px;
+  background-image: repeating-linear-gradient(
+    -45deg,
+    transparent 0 6px,
+    rgba(243, 239, 230, 0.05) 6px 7px
+  );
+  text-align: center;
+}
+.media-fallback span {
+  font-family: var(--font-display);
+  font-size: 26px;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--bone-2);
+}
+.media-fallback small {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+/* A hair of shade top and bottom keeps the photo from glowing against the
+   card edge without turning it into a gradient sandwich. */
+.work-card__media::after,
+.crew-card__media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(13, 13, 15, 0.22), transparent 38%, rgba(13, 13, 15, 0.34));
+}
+@media (hover: hover) and (pointer: fine) {
+  .work-card:hover .work-card__media img,
+  .crew-card:hover .crew-card__media img {
+    transform: scale(1.045);
+    filter: saturate(1) contrast(1.03) brightness(1);
+  }
+}
+
+/* ---------------------------------------------------------- crew cards */
+.crew-card {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  background: linear-gradient(180deg, rgba(30, 30, 35, 0.6), rgba(21, 21, 24, 0.5));
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  height: 100%;
+  box-shadow: inset 0 1px 0 rgba(243, 239, 230, 0.045);
+  transition:
+    border-color var(--t-2) var(--ease),
+    transform var(--t-2) var(--ease),
+    box-shadow var(--t-3) var(--ease);
+}
+.crew-card:hover {
+  border-color: var(--line-3);
+}
+@media (hover: hover) and (pointer: fine) {
+  .crew-card:hover {
+    transform: translateY(-2px);
+    box-shadow:
+      inset 0 1px 0 rgba(243, 239, 230, 0.07),
+      0 20px 44px -26px rgba(0, 0, 0, 0.95);
+  }
+}
+
+.crew-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.crew-card__top .mono-sm {
+  color: var(--muted);
+}
+
+.crew-card__body {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+.crew-card__name {
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  line-height: 0.98;
+  text-transform: uppercase;
+  color: var(--bone);
+  transition: color var(--t-2) var(--ease-2);
+}
+.crew-card:hover .crew-card__name {
+  color: var(--flare);
+}
+.crew-card__tag {
+  margin-top: 8px;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--bone-2);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.crew-card__needs {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  margin-top: auto;
+}
+.crew-card__needs .mono-sm {
+  color: var(--muted-2);
+}
+
+.crew-card__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+.avatar--sm {
+  width: 26px;
+  height: 26px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: var(--bone);
+  border-color: var(--line-2);
+}
+.avatar-stack {
+  display: flex;
+  align-items: center;
+}
+.avatar-stack .avatar {
+  border: 1.5px solid var(--asphalt);
+  margin-left: -8px;
+}
+.avatar-stack .avatar:first-child {
+  margin-left: 0;
+}
+
+.seat-dot {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted-2);
+  white-space: nowrap;
+}
+.seat-dot::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--line-3);
+}
+.seat-dot.is-open {
+  color: var(--volt);
+}
+.seat-dot.is-open::before {
+  background: var(--volt);
+  box-shadow: 0 0 10px rgba(255, 178, 122, 0.34);
+}
+
+/* ------------------------------------------------------------- empties */
+.market-empty {
+  border: 1px dashed var(--line-2);
+  border-radius: var(--radius-card);
+  padding: 44px 28px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+  background: rgba(21, 21, 24, 0.3);
+}
+.market-empty--wide {
+  max-width: none;
+}
+.market-empty__icon {
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 90, 31, 0.35);
+  background: rgba(255, 90, 31, 0.1);
+  color: var(--flare);
+  margin-bottom: 6px;
+}
+.market-empty h2,
+.market-empty h3 {
+  color: var(--bone);
+}
+.market-empty p {
+  max-width: 46ch;
+}
+
+/* --------------------------------------------------------- work detail */
+.work-meta,
+.crew-facts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-top: 22px;
+  border-top: 1px solid var(--line);
+}
+.work-meta > div,
+.crew-facts > div {
+  padding: 12px 14px 12px 0;
+  border-bottom: 1px solid var(--line);
+  min-width: 0;
+}
+.work-meta dt,
+.crew-facts dt {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted-2);
+  margin-bottom: 5px;
+}
+.work-meta dd,
+.crew-facts dd {
+  font-size: 13.5px;
+  color: var(--bone);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.rail-card {
+  display: grid;
+  gap: 16px;
+  padding: 20px;
+  border: 1px solid var(--line);
+  background: linear-gradient(180deg, rgba(30, 30, 35, 0.5), rgba(21, 21, 24, 0.2));
+  border-radius: var(--radius);
+}
+.rail-card__price b {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 26px;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  color: var(--bone);
+}
+.rail-card__price span {
+  display: block;
+  margin-top: 5px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted-2);
+}
+.rail-card__facts {
+  display: grid;
+  gap: 9px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+.rail-card__facts > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 14px;
+}
+.rail-card__facts dt {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted-2);
+}
+.rail-card__facts dd {
+  font-size: 13px;
+  color: var(--bone);
+  text-align: right;
+}
+.take-state {
+  display: grid;
+  gap: 10px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+.take-state .tag {
+  justify-self: start;
+}
+.take-team {
+  display: grid;
+  gap: 8px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+.take-team .mono-sm {
+  color: var(--muted);
+}
+
+.btn.is-saved {
+  border-color: rgba(255, 178, 122, 0.5);
+  color: var(--volt);
+}
+
+.poster-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 14px;
+}
+.poster-row b {
+  display: block;
+  font-size: 14px;
+  color: var(--bone);
+}
+.poster-row .mono-sm {
+  margin-top: 3px;
+  color: var(--muted);
+}
+
+.take-facts {
+  display: grid;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.05em;
+  color: var(--bone-2);
+}
+.take-facts > div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.take-facts svg {
+  color: var(--flare);
+  flex: none;
+}
+
+/* --------------------------------------------------------- crew detail */
+.member-list {
+  display: flex;
+  flex-direction: column;
+}
+.member-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+.member-row:first-child {
+  border-top: 1px solid var(--line);
+}
+.member-row b {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: var(--bone);
+}
+.member-row .mono-sm {
+  margin-top: 2px;
+  color: var(--muted);
+}
+.lead-badge {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 2px 6px;
+  border: 1px solid rgba(255, 90, 31, 0.5);
+  color: var(--flare);
+}
+
+.invite-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 10px;
+  margin-top: 16px;
+}
+.invite-form .btn {
+  height: 40px;
+}
+
+.invite-list {
+  list-style: none;
+  margin: 14px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.invite-list li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.invite-list b {
+  display: block;
+  font-size: 13px;
+  color: var(--bone);
+}
+.invite-list small {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.invite-list .link-quiet {
+  margin-left: auto;
+}
+
+.link-quiet {
+  border: 0;
+  background: none;
+  padding: 0;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  cursor: pointer;
+  transition: color var(--t-2) var(--ease-2);
+}
+.link-quiet:hover {
+  color: var(--flare);
+}
+
+/* ------------------------------------------------------------ post form */
+.post-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  align-items: start;
+  gap: 44px;
+}
+
+.form-error {
+  margin-top: 16px;
+  padding: 11px 14px;
+  border-left: 2px solid var(--flare);
+  background: rgba(255, 90, 31, 0.1);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.03em;
+  line-height: 1.6;
+  color: var(--flare-2);
+}
+
+.check-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 0;
+  font-size: 13px;
+  color: var(--bone-2);
+  cursor: pointer;
+}
+.check-row input {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--flare);
+  flex: none;
+}
+
+/* ------------------------------------------------------------ my board */
+.board-metrics {
+  display: grid;
+  /* Five figures, five columns: at four the last one dropped to a row of its
+     own and the block read as an unfinished table. */
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: rgba(21, 21, 24, 0.4);
+}
+.board-metric {
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  border-right: 1px solid var(--line);
+}
+.board-metric:last-child {
+  border-right: 0;
+}
+.board-metric b {
+  font-family: var(--font-display);
+  font-size: 2.3rem;
+  line-height: 0.9;
+  font-weight: 400;
+  color: var(--bone);
+}
+.board-metric span {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--flare);
+}
+.board-metric small {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.board-section {
+  margin-top: 46px;
+}
+.board-section .section-head {
+  margin-bottom: 18px;
+}
+
+.board-list {
+  border-top: 1px solid var(--line);
+}
+.board-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 8px;
+  border-bottom: 1px solid var(--line);
+  color: inherit;
+  text-decoration: none;
+  transition: background-color var(--t-2) var(--ease-2);
+}
+.board-row:hover {
+  background: rgba(243, 239, 230, 0.03);
+}
+.board-row > .tag {
+  flex: none;
+}
+.board-row__main {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+  flex: 1;
+}
+.board-row__main b {
+  font-size: 14.5px;
+  color: var(--bone);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.board-row__main small {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.board-row__arw {
+  flex: none;
+  color: var(--muted-2);
+  transition: transform var(--t-2) var(--ease), color var(--t-2) var(--ease-2);
+}
+.board-row:hover .board-row__arw {
+  color: var(--flare);
+}
+@media (hover: hover) and (pointer: fine) {
+  .board-row:hover .board-row__arw {
+    transform: translateX(3px);
+  }
+}
+/* Background-only press cue: the row is tappable, so it should answer the
+   finger without moving its content. */
+.board-row:active {
+  background: rgba(243, 239, 230, 0.06);
+}
+
+/* ------------------------------------------------- home: live board card */
+/* The hero card on the landing page. Reuses .next-card's frame so the hero
+   needs no second visual language; only the row list is new. */
+.board-live__list {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--line);
+  margin-top: 2px;
+}
+.board-live__row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--line);
+  transition: opacity var(--t-2) var(--ease);
+}
+.board-live__title {
+  font-family: var(--font-display);
+  font-size: 1.02rem;
+  line-height: 1.1;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  color: var(--bone);
+  transition: color var(--t-2) var(--ease-2);
+}
+.board-live__meta {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+@media (hover: hover) and (pointer: fine) {
+  .board-live__row:hover {
+    opacity: 0.72;
+  }
+  .board-live__row:hover .board-live__title {
+    color: var(--flare);
+  }
+}
+
+/* ----------------------------------------------------------- responsive */
+@media (max-width: 1100px) {
+  .work-grid,
+  .crew-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .post-layout {
+    grid-template-columns: minmax(0, 1fr) 300px;
+    gap: 32px;
+  }
+  .invite-form {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .invite-form .btn {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 900px) {
+  .post-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .work-meta,
+  .crew-facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .board-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .board-metric {
+    border-bottom: 1px solid var(--line);
+  }
+  .board-metric:nth-child(2n) {
+    border-right: 0;
+  }
+  /* The odd fifth figure takes the whole last row, so the block closes on a
+     full-width cell instead of leaving an empty one beside it. */
+  .board-metric:nth-child(5) {
+    grid-column: 1 / -1;
+    border-right: 0;
+    border-bottom: 0;
+  }
+}
+
+@media (max-width: 760px) {
+  .work-grid,
+  .crew-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 620px) {
+  .market-toolbar {
+    align-items: stretch;
+    flex-direction: column;
+  }
+  .market-toolbar .search-box .input {
+    width: 100%;
+  }
+  .board-stats {
+    justify-content: flex-start;
+  }
+  .board-stats span + span {
+    padding-left: 0;
+  }
+  .board-stats span + span::before {
+    display: none;
+  }
+  .board-row {
+    flex-wrap: wrap;
+    row-gap: 8px;
+  }
+  .board-row__main {
+    flex-basis: 100%;
+    order: 3;
+  }
+  .board-row__arw {
+    margin-left: auto;
+  }
+  .invite-form {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* --------------------------------------------------------- member wall */
+.gate {
+  min-height: 66vh;
+  display: grid;
+  align-items: center;
+  padding-block: clamp(56px, 8vw, 104px);
+}
+.gate .page-head__lead {
+  max-width: 56ch;
+}
+.gate-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 6px;
+}
+.gate-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  margin-top: 30px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+  width: min(100%, 560px);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted-2);
+}
+.gate-facts span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.gate-facts span::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--flare);
+  flex: none;
+}
+
+@media (max-width: 620px) {
+  .gate {
+    min-height: 0;
+    padding-block: 56px 64px;
+  }
+  .gate .btn {
+    flex: 1 1 100%;
+  }
+}
+
+/* ------------------------------------------------ brief: applications */
+.app-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.app-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: rgba(21, 21, 24, 0.4);
+  transition: border-color var(--t-2) var(--ease-2);
+}
+.app-row.is-picked {
+  border-color: rgba(255, 90, 31, 0.45);
+  background: rgba(255, 90, 31, 0.06);
+}
+.app-row .avatar {
+  margin-top: 2px;
+}
+.app-row__body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.app-row__top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.app-row__top b {
+  font-size: 14px;
+  color: var(--bone);
+}
+.app-row__note {
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--bone-2);
+}
+.app-row__plan {
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+.app-row__plan b {
+  color: var(--volt);
+  font-weight: 600;
+}
+.app-row > .btn {
+  flex: none;
+  align-self: center;
+}
+
+/* ------------------------------------------------------ brief: best fits */
+.fit-list {
+  display: flex;
+  flex-direction: column;
+}
+.fit-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+}
+.fit-row:last-child {
+  border-bottom: 0;
+}
+.fit-row__body {
+  flex: 1;
+  min-width: 0;
+}
+.fit-row__top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.fit-row__top b {
+  font-size: 14px;
+  color: var(--bone);
+}
+.fit-row__sub {
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--muted);
+  margin-top: 4px;
+}
+.fit-row > .btn {
+  flex: none;
+  align-self: center;
+}
+
+/* -------------------------------------------------------- brief: apply form */
+.apply-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.apply-form .input {
+  margin-bottom: 4px;
+}
+.apply-toggle {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+.apply-toggle .chip {
+  flex: 1;
+}
+.apply-error {
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--bone);
+  background: rgba(255, 90, 31, 0.12);
+  border: 1px solid rgba(255, 90, 31, 0.4);
+  border-radius: var(--radius-sm);
+  padding: 8px 10px;
+}
+
+@media (max-width: 620px) {
+  .app-row,
+  .fit-row {
+    flex-wrap: wrap;
+  }
+  .app-row > .btn,
+  .fit-row > .btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+/* ------------------------------------------------------ talent directory
+   A card is a fixed-height two-sided plate. The front is the scan — who they
+   are, what they do, what they charge. The back is the evidence — the same
+   person's rate, the paperwork, and the brief they already fit. Both faces
+   share one footprint, so turning a card never moves the grid; the height is
+   explicit rather than derived from content, so every row is equal at any
+   column count, on a phone as well as a desktop. */
+
+/* Teaches the turn before anyone has to guess at it. */
+.board-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  margin: 14px 0 16px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  color: var(--muted-2);
+}
+.board-note svg {
+  flex: none;
+  margin-top: 2px;
+  color: var(--flare);
+}
+
+/* ------------------------------------------------------------ talent cards
+   A directory card reads as a poster: a name in flare, the three numbers a
+   poster compares, then a portrait plate and one way in. Turned over it is the
+   same person as a bone-backed dossier: identity over the plate, then about
+   and proof on two reads.
+   ------------------------------------------------------------------------- */
+
+.talent-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 18px;
+  /* The floor is set by the narrowest 4-up column (~290px), where the About
+     read needs one more line than it does at 1440. Staying at 430px there
+     pushed the last CV row under the sheet's edge. */
+  --talent-h: clamp(446px, 30vw, 470px);
+}
+
+.talent-card {
+  position: relative;
+  height: var(--talent-h);
+  perspective: 1400px;
+  cursor: pointer;
+  /* The lift is a movement clock, not a colour fade: 340ms lets the plate rise
+     without feeling like it is being dragged. */
+  transition: transform var(--t-3) var(--ease);
+}
+.talent-card:hover {
+  transform: translateY(-4px);
+}
+.talent-card:active {
+  transform: translateY(-1px) scale(0.996);
+  transition-duration: var(--t-1);
+}
+
+.talent-card__inner {
+  position: relative;
+  height: 100%;
+  transform-style: preserve-3d;
+  /* Long enough to read as a turn, not a fade, and eased so the plate settles
+     into its second face instead of stopping dead. */
+  transition: transform 620ms var(--ease);
+}
+.talent-card[data-flipped="true"] .talent-card__inner {
+  transform: rotateY(180deg);
+}
+
+/* ---- choreography of the turn
+   The plate is the movement; its contents arrive after it has mostly landed.
+   While the card is face down the front copy steps aside, so turning it back
+   up re-settles the poster instead of snapping stale pixels into place. */
+.talent-card__bar,
+.talent-card__head > *,
+.talent-card__stats,
+.talent-card__media,
+.talent-card__backhead > *:not(.talent-card__ghost),
+.talent-card__panel > * {
+  transition:
+    opacity 300ms var(--ease),
+    transform 420ms var(--ease);
+}
+.talent-card[data-flipped="true"] .talent-card__bar,
+.talent-card[data-flipped="true"] .talent-card__head > *,
+.talent-card[data-flipped="true"] .talent-card__stats,
+.talent-card[data-flipped="true"] .talent-card__media {
+  opacity: 0;
+  transform: translateY(-6px);
+}
+.talent-card__backhead > *:not(.talent-card__ghost),
+.talent-card__panel > * {
+  opacity: 0;
+  transform: translateY(9px);
+}
+.talent-card[data-flipped="true"] .talent-card__backhead > *:not(.talent-card__ghost),
+.talent-card[data-flipped="true"] .talent-card__panel > * {
+  opacity: 1;
+  transform: none;
+}
+/* 240ms is just past the halfway point of the turn; each line lands 55ms after
+   the one above it, so the dossier assembles from the name down. */
+.talent-card[data-flipped="true"] .talent-card__backhead > :nth-child(2) {
+  transition-delay: 240ms;
+}
+.talent-card[data-flipped="true"] .talent-card__backhead > :nth-child(3) {
+  transition-delay: 290ms;
+}
+.talent-card[data-flipped="true"] .talent-card__backhead > :nth-child(4) {
+  transition-delay: 335ms;
+}
+.talent-card[data-flipped="true"] .talent-card__backhead > :nth-child(5) {
+  transition-delay: 370ms;
+}
+.talent-card[data-flipped="true"] .talent-card__backhead > :nth-child(6) {
+  transition-delay: 400ms;
+}
+.talent-card[data-flipped="true"] .talent-card__backhead > :nth-child(7) {
+  transition-delay: 425ms;
+}
+.talent-card[data-flipped="true"] .talent-card__panel > :nth-child(1) {
+  transition-delay: 300ms;
+}
+.talent-card[data-flipped="true"] .talent-card__panel > :nth-child(2) {
+  transition-delay: 360ms;
+}
+.talent-card[data-flipped="true"] .talent-card__panel > :nth-child(3) {
+  transition-delay: 430ms;
+}
+
+.talent-card__face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  background: var(--ink);
+  box-shadow:
+    0 30px 60px -46px rgba(0, 0, 0, 0.95),
+    inset 0 1px 0 rgba(243, 239, 230, 0.04);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transition:
+    border-color var(--t-2) var(--ease-2),
+    box-shadow var(--t-3) var(--ease);
+}
+.talent-card:hover .talent-card__face {
+  border-color: var(--line-2);
+  box-shadow:
+    0 34px 70px -44px rgba(0, 0, 0, 1),
+    inset 0 1px 0 rgba(243, 239, 230, 0.06);
+}
+
+/* ---- front: the poster */
+.talent-card__face--front {
+  gap: 0;
+  padding: 0;
+  /* The lower layer is the plate's own light: an orange spill rising from the
+     foot, over a grey that darkens toward the edge. */
+  background:
+    radial-gradient(120% 72% at 50% 106%, rgba(255, 90, 31, 0.12), transparent 62%),
+    linear-gradient(180deg, #19191e 0%, #111114 62%, #0d0d0f 100%);
+}
+/* The cursor flare is its own layer so it can be dark at rest: a card nobody is
+   pointing at should not look lit. --mx/--my come from the pointer handler. */
+.talent-card__face--front::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: radial-gradient(
+    320px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(255, 90, 31, 0.18),
+    transparent 66%
+  );
+  opacity: 0;
+  transition: opacity var(--t-3) var(--ease);
+  pointer-events: none;
+}
+.talent-card:hover .talent-card__face--front::before {
+  opacity: 1;
+}
+/* Everything sits above that light. */
+.talent-card__bar,
+.talent-card__head,
+.talent-card__stats {
+  position: relative;
+  z-index: 1;
+}
+
+.talent-card__bar {
+  padding: 13px 18px 0;
+}
+.talent-card__kicker {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted-2);
+}
+
+.talent-card__head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 9px 18px 0;
+  text-align: center;
+}
+.talent-card__name {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  flex-wrap: wrap;
+  max-width: 100%;
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(21px, 1.2vw + 12px, 26px);
+  font-weight: 400;
+  line-height: 1.02;
+  letter-spacing: 0.015em;
+  text-transform: uppercase;
+  color: var(--flare);
+  /* A tight glow, not a halo: at 26px blur the name lit the whole head area
+     and read as haze behind the card rather than light on the letters. */
+  text-shadow: 0 0 14px rgba(255, 90, 31, 0.3);
+}
+.talent-card__role {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--bone-2);
+}
+.talent-card__skills {
+  max-width: 100%;
+  overflow: hidden;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--muted-2);
+}
+
+/* Three numbers, divided like the reference: value over a tiny label. */
+.talent-card__stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 13px 18px 0;
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+/* Three numbers, divided like the reference: value over a tiny label. The DOM
+   keeps dt before dd — the label describes the value — and the flex order
+   puts the number on top where the eye expects it. */
+.talent-card__stats > div {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 3px;
+  min-width: 0;
+  padding: 0 7px;
+  text-align: center;
+}
+.talent-card__stats > div + div {
+  border-left: 1px solid var(--line);
+}
+.talent-card__stats dd {
+  overflow: hidden;
+  margin: 0;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.2;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--bone);
+}
+/* Availability reads before it is read: a volt dot for open, a dead one for
+   the rest. The rate and district carry no lamp. */
+.talent-card__status::before {
+  content: "";
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  margin-right: 5px;
+  border-radius: 50%;
+  vertical-align: 1px;
+  background: var(--muted-2);
+  opacity: 0.55;
+}
+.talent-card__status.is-open::before {
+  background: var(--volt);
+  opacity: 1;
+  box-shadow: 0 0 9px rgba(255, 178, 122, 0.34);
+}
+.talent-card__stats dt {
+  overflow: hidden;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--muted-2);
+}
+
+/* The plate under the numbers: a full-bleed portrait when there is one, a
+   monogram medallion when there is not, and the way in at its foot. */
+.talent-card__media {
+  position: relative;
+  flex: 1;
+  display: grid;
+  justify-items: center;
+  align-items: end;
+  min-height: 0;
+  margin-top: 4px;
+  padding-bottom: 44px;
+  overflow: hidden;
+}
+.talent-card__media::before {
+  content: "";
+  position: absolute;
+  top: 56%;
+  left: 50%;
+  width: min(96%, 340px);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 90, 31, 0.2), rgba(255, 90, 31, 0) 70%);
+  pointer-events: none;
+}
+/* Fades the plate into the card so the pill sits on a stable ground. */
+.talent-card__media::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 86px;
+  background: linear-gradient(180deg, transparent, rgba(13, 13, 15, 0.92));
+  pointer-events: none;
+}
+.talent-card__photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+  filter: grayscale(1) contrast(1.08) brightness(0.92);
+  /* The plate has no frame, so the portrait's top edge would cut a hard line
+     under the numbers. Two dozen pixels of fade lets it come out of the card. */
+  -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 26px);
+  mask-image: linear-gradient(180deg, transparent 0, #000 26px);
+  transition:
+    filter var(--t-4) var(--ease),
+    transform var(--t-4) var(--ease);
+}
+.talent-card:hover .talent-card__photo {
+  transform: scale(1.03);
+  filter: grayscale(0.2) contrast(1.05) brightness(0.98);
+}
+.talent-card__monogram {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: clamp(158px, 14.5vw, 214px);
+  aspect-ratio: 1;
+  border: 1px solid rgba(243, 239, 230, 0.16);
+  border-radius: 50%;
+  background: radial-gradient(120% 120% at 50% 14%, #34343b 0%, #1b1b20 52%, #111114 100%);
+  box-shadow:
+    0 30px 56px -28px rgba(0, 0, 0, 0.98),
+    inset 0 1px 0 rgba(243, 239, 230, 0.1);
+  outline: 7px solid rgba(243, 239, 230, 0.03);
+  font-family: var(--font-display);
+  font-size: clamp(54px, 5vw, 78px);
+  letter-spacing: 0.04em;
+  color: rgba(243, 239, 230, 0.86);
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.7);
+  transition:
+    transform var(--t-3) var(--ease),
+    color var(--t-2) var(--ease);
+}
+/* A hairline orbit with one flare arc. It turns once a minute, so it reads as
+   light on the plate rather than as a loading spinner. */
+.talent-card__monogram::before {
+  content: "";
+  position: absolute;
+  inset: -15px;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg 326deg,
+    rgba(255, 90, 31, 0.85) 344deg,
+    transparent 360deg
+  );
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 1.5px), #000 calc(100% - 1px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 1.5px), #000 calc(100% - 1px));
+  animation: talent-orbit 48s linear infinite;
+  pointer-events: none;
+}
+.talent-card__monogram::after {
+  content: "";
+  position: absolute;
+  inset: -15px;
+  border: 1px solid rgba(243, 239, 230, 0.09);
+  border-radius: 50%;
+  pointer-events: none;
+}
+@keyframes talent-orbit {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.talent-card:hover .talent-card__monogram {
+  transform: translateY(-2px);
+  color: var(--bone);
+}
+
+.talent-card__more {
+  position: absolute;
+  left: 50%;
+  bottom: 15px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 18px;
+  border: 0;
+  border-radius: 99px;
+  background: var(--flare);
+  color: var(--flare-ink);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transform: translateX(-50%);
+  box-shadow:
+    0 12px 26px -12px rgba(255, 90, 31, 0.75),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  transition:
+    background var(--t-1) var(--ease-2),
+    transform var(--t-2) var(--ease),
+    box-shadow var(--t-2) var(--ease);
+}
+.talent-card__more svg {
+  transition: transform var(--t-4) var(--ease);
+}
+.talent-card__more:hover {
+  background: var(--flare-2);
+  transform: translateX(-50%) translateY(-2px);
+  box-shadow:
+    0 16px 30px -12px rgba(255, 90, 31, 0.85),
+    inset 0 1px 0 rgba(255, 255, 255, 0.32);
+}
+.talent-card__more:hover svg {
+  transform: rotate(180deg);
+}
+.talent-card__more:active {
+  transform: translateX(-50%) scale(0.97);
+}
+
+/* The only control that lives outside both faces: it survives the turn, so
+   focus is never dropped, and it never mirrors with the plate. */
+.talent-card__flip {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: 1px solid var(--line-2);
+  border-radius: 50%;
+  background: rgba(21, 21, 24, 0.72);
+  color: var(--muted-2);
+  cursor: pointer;
+  transition:
+    color var(--t-1) var(--ease),
+    border-color var(--t-1) var(--ease),
+    background var(--t-1) var(--ease);
+}
+.talent-card:hover .talent-card__flip {
+  color: var(--bone-2);
+  border-color: var(--line-3);
+  background: rgba(21, 21, 24, 0.9);
+}
+.talent-card__flip svg {
+  transition: transform 520ms var(--ease);
+}
+.talent-card:hover .talent-card__flip svg,
+.talent-card__flip:focus-visible svg {
+  transform: rotate(180deg);
+}
+.talent-card__flip:hover {
+  color: var(--bone);
+}
+.talent-card__flip[aria-expanded="true"] {
+  border-color: rgba(255, 90, 31, 0.55);
+  background: rgba(255, 90, 31, 0.14);
+  color: var(--flare);
+}
+
+/* ---- back: the dossier */
+.talent-card__face--back {
+  gap: 0;
+  padding: 0;
+  transform: rotateY(180deg);
+  background: var(--ink);
+}
+/* a flare rule along the top, so which side you are on reads in a screenshot */
+.talent-card__face--back::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  z-index: 2;
+  height: 2px;
+  background: linear-gradient(90deg, var(--flare), rgba(255, 90, 31, 0));
+}
+
+.talent-card__backhead {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  flex: 0 0 auto;
+  padding: 14px 18px 16px;
+  overflow: hidden;
+  text-align: center;
+}
+.talent-card__ghost {
+  position: absolute;
+  top: -6px;
+  right: -8px;
+  font-family: var(--font-display);
+  font-size: 116px;
+  line-height: 0.8;
+  letter-spacing: 0.02em;
+  color: rgba(243, 239, 230, 0.055);
+  pointer-events: none;
+  user-select: none;
+}
+.talent-card__eyebrow {
+  position: relative;
+  z-index: 1;
+  align-self: flex-start;
+  padding-right: 34px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--flare);
+}
+.talent-card__backhead .talent-card__portrait {
+  position: relative;
+  z-index: 1;
+  width: 62px;
+  height: 62px;
+  margin-top: 2px;
+  border: 2px solid rgba(243, 239, 230, 0.82);
+  background: var(--ink-2);
+  color: var(--bone-2);
+  font-family: var(--font-display);
+  font-size: 18px;
+  letter-spacing: 0.04em;
+  box-shadow:
+    0 0 0 5px rgba(243, 239, 230, 0.05),
+    0 18px 30px -18px rgba(0, 0, 0, 0.95);
+}
+.talent-card__backname {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 19px;
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  color: var(--bone);
+}
+.talent-card__backrole {
+  position: relative;
+  z-index: 1;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.talent-card__ratepill {
+  position: relative;
+  z-index: 1;
+  margin-top: 3px;
+  padding: 5px 13px;
+  border-radius: 99px;
+  background: var(--flare);
+  color: var(--flare-ink);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.talent-card__backmeta {
+  position: relative;
+  z-index: 1;
+  max-width: 100%;
+  overflow: hidden;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--muted-2);
+}
+
+/* Bone panel: the reverse of the dark poster, and the only light surface on
+   the page, so the evidence always looks like a different read. */
+.talent-card__panel {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 0;
+  padding: 12px 16px 13px;
+  background: var(--bone);
+  color: var(--asphalt);
+  overflow: hidden;
+}
+
+.talent-card__tabs {
+  display: flex;
+  gap: 20px;
+  border-bottom: 1px solid rgba(13, 13, 15, 0.14);
+}
+.talent-card__tabs button {
+  position: relative;
+  margin-bottom: -1px;
+  padding: 0 0 7px;
+  border: 0;
+  background: none;
+  color: rgba(13, 13, 15, 0.52);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: color var(--t-1) var(--ease-2);
+}
+/* The selected read is marked by a rule that grows from the left rather than
+   by an instant border, so switching tabs feels like one object moving. */
+.talent-card__tabs button::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: -1px;
+  left: 0;
+  height: 2px;
+  background: var(--flare);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--t-2) var(--ease);
+}
+.talent-card__tabs button:hover {
+  color: var(--asphalt);
+}
+.talent-card__tabs button[aria-pressed="true"] {
+  color: var(--asphalt);
+}
+.talent-card__tabs button[aria-pressed="true"]::after {
+  transform: scaleX(1);
+}
+.talent-card__tabs button span {
+  font-size: 12px;
+  vertical-align: super;
+  color: rgba(13, 13, 15, 0.45);
+}
+
+.talent-card__read {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(13, 13, 15, 0.25) transparent;
+  animation: talent-read 260ms var(--ease);
+}
+/* Never let a line be squeezed to make the column fit: the sheet scrolls
+   instead, so a CV row is either fully there or not on screen at all. */
+.talent-card__read > * {
+  flex: 0 0 auto;
+}
+/* No fill-mode on purpose: once the read has arrived its opacity belongs to the
+   turn choreography again, so flipping the card back can still fade it out. */
+@keyframes talent-read {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.talent-card__read::-webkit-scrollbar {
+  width: 3px;
+}
+.talent-card__read::-webkit-scrollbar-thumb {
+  border-radius: 3px;
+  background: rgba(13, 13, 15, 0.22);
+}
+/* The back is the full read, so nothing is trimmed here: the panel scrolls on
+   the rare profile long enough to need it, and the front's clamp is where the
+   short form lives. */
+.talent-card__about {
+  font-size: 12px;
+  line-height: 1.48;
+  color: rgba(13, 13, 15, 0.78);
+}
+.talent-card__facts {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-top: auto;
+  padding-top: 7px;
+  border-top: 1px solid rgba(13, 13, 15, 0.12);
+}
+.talent-card__facts > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+.talent-card__facts dt {
+  flex: none;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(13, 13, 15, 0.5);
+}
+.talent-card__facts dd {
+  margin: 0;
+  overflow: hidden;
+  font-size: 12px;
+  line-height: 1.3;
+  text-align: right;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--asphalt);
+}
+
+.talent-card__cv {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  overflow: hidden;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.02em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: rgba(13, 13, 15, 0.72);
+}
+.talent-card__cv svg {
+  flex: none;
+  color: rgba(13, 13, 15, 0.5);
+}
+.talent-card__certs {
+  display: grid;
+  gap: 7px;
+}
+.talent-card__certs p {
+  margin: 0;
+}
+.talent-card__certs b {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--asphalt);
+}
+.talent-card__certs span {
+  display: block;
+  margin-top: 1px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.02em;
+  color: rgba(13, 13, 15, 0.55);
+}
+.talent-card__more-certs,
+.talent-card__empty {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.5;
+  color: rgba(13, 13, 15, 0.55);
+}
+/* The proof read usually has room left under the paperwork, so the last thing
+   on the sheet is the full skill list — the one part of the pitch the front
+   only had space to truncate. Pinned to the foot like the facts on About. */
+.talent-card__proofskills {
+  margin-top: auto;
+  padding-top: 6px;
+  border-top: 1px solid rgba(13, 13, 15, 0.12);
+}
+.talent-card__prooflabel {
+  margin: 0 0 5px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(13, 13, 15, 0.45);
+}
+.talent-card__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+  margin: 0;
+}
+.talent-card__tags span {
+  padding: 2px 6px;
+  border: 1px solid rgba(13, 13, 15, 0.16);
+  border-radius: 99px;
+  background: rgba(13, 13, 15, 0.03);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: rgba(13, 13, 15, 0.72);
+}
+/* The overflow counter is a note, not another skill, so it drops its pill. */
+.talent-card__tags-more {
+  padding-right: 0;
+  border-color: transparent;
+  background: none;
+  color: rgba(13, 13, 15, 0.45);
+}
+
+.talent-card__backfoot {
+  margin-top: auto;
+  padding-top: 9px;
+  border-top: 1px solid rgba(13, 13, 15, 0.12);
+}
+.talent-card__panel .link-arrow {
+  padding-bottom: 0;
+  border-bottom: 0;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: var(--asphalt);
+}
+.talent-card__panel .link-arrow:hover {
+  color: #a83608;
+}
+.talent-card__nofit {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.5;
+  letter-spacing: 0.03em;
+  color: rgba(13, 13, 15, 0.55);
+}
+
+/* ------------------------------------------------- profile & screening */
+.profile-card {
+  display: grid;
+  gap: 16px;
+  padding: clamp(18px, 2.4vw, 24px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: linear-gradient(180deg, rgba(30, 30, 35, 0.5), rgba(21, 21, 24, 0.2));
+}
+.profile-card__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+/* photo */
+.photo-row {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+.photo-row__body {
+  display: grid;
+  gap: 10px;
+  flex: 1;
+  min-width: 0;
+}
+.photo-row__actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.file-pick {
+  cursor: pointer;
+}
+
+/* CV */
+.cv-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding: 14px;
+  border: 1px solid var(--line-2);
+  border-radius: var(--radius);
+  background: rgba(21, 21, 24, 0.45);
+}
+.cv-row__icon {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  flex: none;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: rgba(255, 90, 31, 0.08);
+  color: var(--flare);
+}
+.cv-row__body {
+  display: grid;
+  gap: 3px;
+  flex: 1;
+  min-width: 0;
+}
+.cv-row__body b {
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--bone);
+  overflow-wrap: anywhere;
+}
+.cv-row__body small {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.cv-row__actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+/* certificates */
+.cert-list {
+  display: grid;
+  gap: 8px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.cert-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: rgba(21, 21, 24, 0.4);
+}
+.cert-row__icon {
+  flex: none;
+  margin-top: 2px;
+  color: var(--volt);
+}
+.cert-row__body {
+  display: grid;
+  gap: 3px;
+  flex: 1;
+  min-width: 0;
+}
+.cert-row__body b {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--bone);
+  overflow-wrap: anywhere;
+}
+.cert-row__body small {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.cert-form {
+  display: grid;
+  gap: 12px;
+  padding-top: 14px;
+  border-top: 1px dashed var(--line-2);
+}
+.cert-form > .btn {
+  justify-self: start;
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.icon-btn {
+  width: 26px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  flex: none;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  transition: color var(--t-2) var(--ease-2), border-color var(--t-2) var(--ease-2);
+}
+.icon-btn:hover {
+  color: var(--flare);
+  border-color: rgba(255, 90, 31, 0.5);
+}
+
+/* save row */
+.profile-save {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
+/* screening rail */
+.screening-status {
+  display: grid;
+  gap: 10px;
+  justify-items: start;
+}
+.check-list {
+  display: grid;
+  gap: 8px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+.check-list li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.check-list li svg {
+  flex: none;
+  color: var(--muted-2);
+}
+.check-list li.is-done {
+  color: var(--bone-2);
+}
+.check-list li.is-done svg {
+  color: var(--volt);
+}
+
+/* the card that shows how the profile looks in the directory */
+.profile-preview {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.profile-preview > div {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+.profile-preview b {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--bone);
+}
+.profile-preview small {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--flare);
+}
+
+/* the "finish your profile" strip on My board */
+.profile-nudge {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+  padding: 16px 18px;
+  margin-bottom: 22px;
+  border: 1px solid var(--line-2);
+  border-left: 2px solid var(--flare);
+  border-radius: var(--radius);
+  background: linear-gradient(90deg, rgba(255, 90, 31, 0.08), rgba(21, 21, 24, 0.4));
+}
+.profile-nudge > div {
+  display: grid;
+  gap: 5px;
+  max-width: 62ch;
+}
+
+/* screening badge — informational only, never a gate */
+.vbadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 8px;
+  border: 1px solid var(--line-2);
+  border-radius: 99px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  line-height: 1.1;
+  text-transform: uppercase;
+  white-space: nowrap;
+  vertical-align: middle;
+  flex: none;
+}
+.vbadge.is-yes {
+  color: var(--volt);
+  border-color: rgba(255, 178, 122, 0.45);
+  background: rgba(255, 178, 122, 0.13);
+}
+.vbadge.is-no {
+  color: var(--muted);
+  border-color: var(--line-2);
+  background: rgba(243, 239, 230, 0.03);
+}
+.vbadge--icon {
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  justify-content: center;
+  border-radius: 50%;
+}
+.vbadge--icon.is-no {
+  color: var(--muted-2);
+}
+
+/* avatar sizes the profile and directory use */
+.avatar--md {
+  width: 56px;
+  height: 56px;
+  font-size: 15px;
+}
+.avatar--lg {
+  width: 42px;
+  height: 42px;
+  font-size: 12px;
+}
+.avatar--xl {
+  width: 84px;
+  height: 84px;
+  font-size: 20px;
+}
+.avatar {
+  overflow: hidden;
+}
+.avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* ------------------------------------------------- chips and segments */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border: 1px solid var(--line-2);
+  border-radius: 99px;
+  background: transparent;
+  color: var(--bone-2);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: color var(--t-2) var(--ease-2), border-color var(--t-2) var(--ease-2), background var(--t-2) var(--ease-2);
+}
+.chip:hover {
+  color: var(--bone);
+  border-color: var(--line-3);
+}
+.chip[aria-pressed="true"] {
+  color: var(--flare);
+  border-color: rgba(255, 90, 31, 0.5);
+  background: rgba(255, 90, 31, 0.1);
+}
+.chip--check[aria-pressed="true"] {
+  color: var(--volt);
+  border-color: rgba(255, 178, 122, 0.45);
+  background: rgba(255, 178, 122, 0.13);
+}
+/* Declared after the generic pressed rule so the volt state wins at equal
+   specificity. */
+.chip--toggle[aria-pressed="false"] {
+  border-style: dashed;
+}
+.chip--toggle[aria-pressed="true"] {
+  color: var(--volt);
+  border-color: rgba(255, 178, 122, 0.45);
+  background: rgba(255, 178, 122, 0.13);
+}
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+/* Sorting does not narrow the list, only reorders it, so it sits apart from the
+   filter chips and takes the far end of the row. */
+.filters__sort {
+  margin-left: auto;
+}
+@media (max-width: 620px) {
+  .filters__sort {
+    margin-left: 0;
+    width: 100%;
+  }
+  .filters__sort .chip {
+    flex: 1;
+    justify-content: center;
+  }
+}
+.seg {
+  display: inline-flex;
+  justify-self: start;
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  background: rgba(21, 21, 24, 0.5);
+}
+.seg .chip {
+  border-color: transparent;
+}
+.seg .chip[aria-pressed="true"] {
+  border-color: rgba(255, 90, 31, 0.5);
+}
+
+/* compact work card used inside rails */
+.work-card--compact .work-card__title {
+  font-size: 15px;
+}
+
+/* ------------------------------------------------------ touch / no hover */
+/* A tap leaves :hover stuck on a touch screen, so every lift, nudge and zoom
+   would freeze half-way. Keep the palette changes, drop the movement. Declared
+   here because market.css is the last stylesheet imported. */
+@media (hover: none) {
+  .btn:hover .btn__arw,
+  .link-arrow:hover .link-arrow__arw,
+  .mosaic__item:hover img,
+  .work-card:hover,
+  .crew-card:hover,
+  .talent-card:hover,
+  .board-row:hover .board-row__arw {
+    transform: none;
+  }
+  /* The photo zoom would freeze mid-scale after a tap. */
+  .work-card:hover .work-card__media img,
+  .crew-card:hover .crew-card__media img {
+    transform: none;
+    filter: saturate(0.86) contrast(1.06) brightness(0.9);
+  }
+  /* The plate's portrait lifts and loses its grey on hover; on a finger that
+     reads as a stuck half-state, so keep the pressed look off. */
+  .talent-card:hover .talent-card__photo {
+    transform: none;
+    filter: grayscale(1) contrast(1.08) brightness(0.92);
+  }
+  .talent-card__more:hover {
+    transform: translateX(-50%);
+  }
+  .talent-card:hover .talent-card__monogram {
+    transform: none;
+  }
+  /* The lift shadow would freeze on after a tap; keep only the inset rim. */
+  .work-card:hover,
+  .crew-card:hover,
+  .next-card:hover,
+  .talent-card:hover .talent-card__face {
+    box-shadow: inset 0 1px 0 rgba(243, 239, 230, 0.045);
+  }
+  .talent-card:hover .talent-card__face {
+    border-color: var(--line);
+  }
+  /* The corner button would stay lit after a tap; only the open state may
+     look different under a finger. */
+  .talent-card:hover .talent-card__flip,
+  .talent-card__flip:hover:not([aria-expanded="true"]) {
+    color: var(--muted-2);
+    border-color: var(--line-2);
+    background: rgba(21, 21, 24, 0.72);
+  }
+}
+
+/* ==========================================================================
+   TOUCH TARGETS
+   The drawn control stays compact; the area that accepts a finger does not.
+   44px is the smallest target a thumb lands on reliably, and most of these
+   controls are drawn at 26–36px so they keep their weight in the layout.
+   Pseudo-elements take part in their parent's hit testing, so a centred
+   ::after grows the tap area without moving a pixel.
+   ========================================================================== */
+/* Only the in-flow controls get `position: relative`. The ones that are
+   already absolute — the flip and the turn-over pill — are containing blocks
+   for their own pseudo-element, and resetting their position would tear them
+   out of the card corner. */
+.save-btn,
+.talent-card__tabs button,
+.account__btn {
+  position: relative;
+}
+.save-btn::after,
+.talent-card__more::after,
+.talent-card__flip::after,
+.talent-card__tabs button::after,
+.account__btn::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: max(100%, 44px);
+  height: max(100%, 44px);
+  transform: translate(-50%, -50%);
+  border-radius: inherit;
+}
+/* Chips sit shoulder to shoulder in a filter row, so a pseudo-element would
+   overlap its neighbour and swallow taps meant for it. They grow for real
+   instead. The narrow breakpoint is what matters: a 375px layout is a thumb
+   layout whether or not the browser admits to a coarse pointer, and desktop
+   Chrome at that width still reports `pointer: fine`. */
+@media (max-width: 620px), (hover: none) and (pointer: coarse) {
+  .chip {
+    min-height: 44px;
+    padding-block: 0;
+  }
+  .seg .chip {
+    min-height: 44px;
+  }
+  /* The segmented control's own padding would add to that 44 and make the
+     sort pill 52px tall for no gain. */
+  .seg {
+    padding-block: 0;
+  }
+}
+/* Text-only controls grow for real: they sit in their own row, so a taller
+   line breaks nothing. */
+.link-quiet,
+.brand {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+/* The arrow link draws its rule 4px under the words, so growing the box would
+   peel the underline away from its text. The hit area grows vertically only:
+   horizontal growth would let it steal taps from a link beside it. */
+.link-arrow {
+  position: relative;
+}
+.link-arrow::before {
+  content: "";
+  position: absolute;
+  inset: -11px 0;
+  border-radius: 4px;
+}
+/* Links that are legitimately inline among other text — a breadcrumb, a
+   footer column — get WCAG 2.2 AA's 24px floor rather than 44. Padding is
+   cancelled by an equal negative margin, so the line box does not move. */
+.crumb a,
+.footer-list a {
+  display: inline-block;
+  padding-block: 5px;
+  margin-block: -5px;
+}
+
+/* ==========================================================================
+   PHONE COMPOSITION
+   The board is one card per row under 760px, so the card's own height decides
+   how far the page scrolls. Same facts, less vertical drag: a wider crop, a
+   two-line summary instead of three, tighter padding.
+   ========================================================================== */
+@media (max-width: 620px) {
+  .work-card,
+  .crew-card {
+    padding: 14px;
+  }
+  .work-card__media,
+  .crew-card__media {
+    aspect-ratio: 2 / 1;
+    margin: -14px -14px 0;
+  }
+  .work-card__blurb,
+  .crew-card__tag {
+    -webkit-line-clamp: 2;
+    margin-top: 8px;
+  }
+  .work-card__meta {
+    gap: 6px;
+    padding-block: 10px;
+  }
+  .work-grid,
+  .crew-grid {
+    gap: 14px;
+  }
+
+  /* The portrait plate is the one element that scaled off the card rather
+     than off the screen: at 158px in a 343px card it read as a badge, not a
+     person. It now follows the column. */
+  .talent-grid {
+    --talent-h: clamp(440px, 117vw, 452px);
+  }
+  .talent-card__monogram {
+    width: clamp(118px, 40vw, 164px);
+    font-size: clamp(40px, 11vw, 58px);
+  }
+  .talent-card__media {
+    padding-bottom: 40px;
+  }
+}
+
+/* ==========================================================================
+   HERO LOCKUP
+   A 12px tracked label sitting directly on a 115px headline reads as a speck
+   above a wall. The first words on the site get their own step and a little
+   air, so the eye reads the label as a label and the headline as the headline.
+   ========================================================================== */
+.hero__copy .eyebrow {
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  margin-bottom: 4px;
+}
+.page-head__inner .eyebrow {
+  font-size: 13px;
+  letter-spacing: 0.1em;
+}

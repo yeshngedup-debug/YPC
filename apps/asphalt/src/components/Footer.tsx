@@ -3,18 +3,19 @@ import { YPC } from "../lib/data";
 import { LogoMark } from "./Icons";
 
 const LINKS = [
-  { to: "/events", label: "Session calendar" },
-  { to: "/routes", label: "Roadmaps" },
-  { to: "/leaderboard", label: "Build board" },
-  { to: "/photos", label: "Gallery" },
-  { to: "/guide", label: "Start-here guide" },
-  { to: "/join", label: "Free profile" },
+  { to: "/works", label: "Work board" },
+  { to: "/talent", label: "People" },
+  { to: "/works/new", label: "Post a brief" },
+  { to: "/crews", label: "Crews & startups" },
+  { to: "/crews/new", label: "Start a crew" },
+  { to: "/signup", label: "Sign up free" },
+  { to: "/login", label: "Sign in" },
 ];
 
-const RUNS = [
-  { d: "MON", t: "18:30", n: "Build Night · The Hive" },
-  { d: "WED", t: "18:30", n: "Team Match · Druk Hotel" },
-  { d: "SAT", t: "10:00", n: "Founder Clinic · Zhilukha" },
+const STEPS = [
+  { d: "01", n: "A brief goes up" },
+  { d: "02", n: "People and crews apply" },
+  { d: "03", n: "The poster picks" },
 ];
 
 export function Footer() {
@@ -23,7 +24,7 @@ export function Footer() {
       <div className="shell">
         <div className="site-footer__grid">
           <div className="footer-brand">
-            <Link to="/" className="brand" aria-label={`${YPC.full} — home`}>
+            <Link to="/" className="brand" aria-label={`${YPC.full} · home`}>
               <span className="brand__mark">
                 <LogoMark size={17} />
               </span>
@@ -33,25 +34,23 @@ export function Footer() {
               </span>
             </Link>
             <p>
-              A builder community for people who like their work honest, their tables mixed and their
-              introductions unhurried. Three sessions a week, every week, since {YPC.founded}.
+              A work board for {YPC.city}. Businesses post a brief, builders and crews apply, and the
+              poster picks the fit. Crews form here too, for paid work and for their own ideas.
             </p>
             <div className="footer-days">
-              <span>MON</span>
-              <span>WED</span>
-              <span>SAT</span>
+              <span>POST</span>
+              <span>APPLY</span>
+              <span>BUILD</span>
             </div>
           </div>
 
           <div>
-            <p className="footer-col__title">This week</p>
+            <p className="footer-col__title">How it works</p>
             <ul className="footer-list footer-list--runs">
-              {RUNS.map((r) => (
-                <li key={r.d + r.n}>
-                  <b>
-                    {r.d} {r.t}
-                  </b>
-                  <span>{r.n}</span>
+              {STEPS.map((s) => (
+                <li key={s.d}>
+                  <b>{s.d}</b>
+                  <span>{s.n}</span>
                 </li>
               ))}
             </ul>
@@ -73,8 +72,8 @@ export function Footer() {
           <span>
             © {new Date().getFullYear()} {YPC.full} · {YPC.city}
           </span>
-          <span>All times in Bhutan time (UTC+6)</span>
-          <span>Photos via Unsplash · Built as a demo</span>
+          <span>No commission · terms agreed with the poster</span>
+          <span>Photos: Pexels and Unsplash</span>
         </div>
       </div>
     </footer>

@@ -12,6 +12,7 @@ dist/
 
 # tooling / scratch
 .playwright-mcp/
+.reticle/
 *.log
 qa-*.png
 

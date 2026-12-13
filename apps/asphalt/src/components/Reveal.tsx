@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type ElementType, type ReactNode } from "r
 
 interface RevealProps {
   children: ReactNode;
-  /** stagger index — each step adds 80ms of transition delay */
+  /** stagger index — each step adds 70ms of transition delay */
   delay?: number;
   as?: ElementType;
   className?: string;
@@ -21,6 +21,10 @@ export function Reveal({ children, delay = 0, as, className = "", id, style }: R
   const [shown, setShown] = useState(false);
 
   useEffect(() => {
+    // Tells the inline opt-in script in index.html that the reveal layer is
+    // alive, so its 4s failsafe does not switch the animation back off.
+    (window as Window & { __ypcReveal?: boolean }).__ypcReveal = true;
+
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduce) {
       setShown(true);

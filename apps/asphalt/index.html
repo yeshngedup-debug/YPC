@@ -10,13 +10,31 @@
     />
     <meta name="theme-color" content="#0d0d0f" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="preconnect" href="https://images.unsplash.com" />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap"
-      rel="stylesheet"
-    />
+
+    <!-- Fonts are self-hosted (src/styles/fonts.css). Preload only the two that
+         paint in the first viewport: the display face and body text. -->
+    <link rel="preload" href="/fonts/anton-400.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin />
+
+    <!-- Scroll-reveal is opt-in. Content is visible by default; the animation
+         only turns on when the browser can actually run it, so a failed bundle,
+         a disabled script or a crawler never sees a blank page. -->
+    <script>
+      (function (d) {
+        var h = d.documentElement;
+        if (!("IntersectionObserver" in window)) return;
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        h.classList.add("js-reveal");
+        window.addEventListener("error", function () {
+          h.classList.remove("js-reveal");
+        });
+        window.addEventListener("load", function () {
+          setTimeout(function () {
+            if (!window.__ypcReveal) h.classList.remove("js-reveal");
+          }, 4000);
+        });
+      })(document);
+    </script>
   </head>
   <body>
     <div id="root"></div>
