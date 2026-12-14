@@ -102,6 +102,31 @@ export function Talent() {
         .includes(needle);
     });
   }, [people, q, district, onlyVerified]);
+  // The orbit ring is the only infinite animation on this page, and a card
+  // keeps painting it while scrolled away. `is-near` is the only thing that
+  // starts it, so a card that never enters the viewport never animates at all.
+  // One observer for the whole grid, not one per card. It runs after `rows`
+  // because the card map is filled by the ref callbacks of that commit.
+  useEffect(() => {
+    const els = Array.from(cards.current.values());
+    if (els.length === 0) return;
+
+    if (!("IntersectionObserver" in window)) {
+      els.forEach((el) => el.classList.add("is-near"));
+      return;
+    }
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          entry.target.classList.toggle("is-near", entry.isIntersecting);
+        }
+      },
+      { rootMargin: "120px 0px" },
+    );
+    els.forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, [rows]);
 
   // The open brief each person covers best. Shown so the directory answers the
   // question "who has work for this skill" as well as "who is this".

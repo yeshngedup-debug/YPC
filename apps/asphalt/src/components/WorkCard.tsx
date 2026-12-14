@@ -1,9 +1,9 @@
 import { useState } from "react";
 import { Link } from "../lib/router";
-import { budgetLabel, categoryOf, coverOf, dueLabel, MODE_LABEL, type Work } from "../lib/works";
+import { budgetLabel, categoryOf, coverOf, dueShort, MODE_LABEL, type Work } from "../lib/works";
 import { useMarket } from "../lib/market";
 import { srcSet } from "../lib/img";
-import { ArrowRight, Bookmark, Users } from "./Icons";
+import { Bookmark, Users } from "./Icons";
 import { Reveal } from "./Reveal";
 
 interface WorkCardProps {
@@ -79,7 +79,7 @@ export function WorkCard({ work, index = 0, compact = false }: WorkCardProps) {
             <small>Timeline</small>
           </span>
           <span>
-            <b>{dueLabel(work)}</b>
+            <b>{dueShort(work)}</b>
             <small>Deadline</small>
           </span>
         </div>
@@ -92,21 +92,17 @@ export function WorkCard({ work, index = 0, compact = false }: WorkCardProps) {
               </span>
             ))}
           </div>
+          {/* The applicant count is a fact about the card, not a second CTA.
+              This slot used to hold a link labelled "Apply" that went to the
+              same detail page as the title and the media — a third tab stop
+              promising a one-click apply the brief never had. */}
           {work.awardedTo ? (
             <span className="tag tag--taken">Awarded</span>
-          ) : (
-            <Link to={`/works/${work.id}`} className="link-arrow">
-              {applicants > 0 ? (
-                <>
-                  <Users size={12} /> {applicants} applied
-                </>
-              ) : (
-                <>
-                  Apply <ArrowRight size={12} className="link-arrow__arw" />
-                </>
-              )}
-            </Link>
-          )}
+          ) : applicants > 0 ? (
+            <span className="work-card__applied">
+              <Users size={12} /> {applicants} applied
+            </span>
+          ) : null}
         </div>
       </article>
     </Reveal>

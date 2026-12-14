@@ -233,14 +233,6 @@ textarea {
   padding-block: clamp(44px, 5vw, 72px);
 }
 
-.section--flush-top {
-  padding-top: 0;
-}
-
-.section--flush-bottom {
-  padding-bottom: 0;
-}
-
 .rule {
   height: 1px;
   background: var(--line);
@@ -556,30 +548,28 @@ textarea {
 /* ==========================================================================
    REVEAL ON SCROLL
    ========================================================================== */
-/* Arrival carries a touch of defocus: the content resolves out of the page
-   instead of sliding over it. One-shot, so the blur never runs while the
-   user is reading or scrolling past it.
+/* Arrival is a short lift and a fade — both compositor properties, so the main
+   thread never repaints while a page settles. One-shot, so nothing here runs
+   again while the user is reading or scrolling past it.
    Visibility is opt-in: `.js-reveal` is only set by the inline script in
    index.html when IntersectionObserver and motion are both available. With
    no script, a failed bundle or reduced motion, `.reveal` is plain content. */
 .reveal {
   transform: none;
-  filter: none;
 }
 .js-reveal .reveal {
   opacity: 0;
   transform: translateY(22px);
-  filter: blur(4px);
   transition:
     opacity var(--t-4) var(--ease),
-    transform var(--t-4) var(--ease),
-    filter var(--t-4) var(--ease);
-  transition-delay: calc(var(--d, 0) * 70ms);
+    transform var(--t-4) var(--ease);
+  /* Six steps is the ceiling the component applies; repeating it here keeps
+     the contract true for any `--d` set without going through React. */
+  transition-delay: calc(min(var(--d, 0), 6) * 70ms);
 }
 .js-reveal .reveal.is-in {
   opacity: 1;
   transform: none;
-  filter: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -590,7 +580,6 @@ textarea {
   .js-reveal .reveal {
     opacity: 1;
     transform: none;
-    filter: none;
     transition: none;
   }
   *,
@@ -610,7 +599,6 @@ textarea {
   .reveal {
     opacity: 1 !important;
     transform: none !important;
-    filter: none !important;
   }
 }
 

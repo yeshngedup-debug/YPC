@@ -482,9 +482,18 @@
   overflow: hidden;
   padding-block: 13px;
 }
+@keyframes marquee {
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
 .marquee-band__track {
   display: flex;
   width: max-content;
+  /* Two identical halves, so a -50% shift lands on the frame it started from
+     and the loop has no seam. The keyframe is declared next to its only user:
+     it had been missing entirely, which left this band a static row. */
   animation: marquee 60s linear infinite;
 }
 .marquee-band__item {
@@ -501,6 +510,17 @@
 .marquee-band__item b {
   font-weight: 400;
   color: rgba(243, 239, 230, 0.5);
+}
+/* A band that cannot be stopped is a band nobody reads: hovering holds it so
+   the row can be scanned, and reduced motion never starts it at all. */
+.marquee-band:hover .marquee-band__track,
+.marquee-band:focus-within .marquee-band__track {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee-band__track {
+    animation: none;
+  }
 }
 
 /* ------------------------------------------------- brief: content + rail */

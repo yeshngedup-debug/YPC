@@ -127,34 +127,6 @@ export function Home() {
         </div>
       </section>
 
-      {/* ---------------------------------------------------------- stats */}
-      <section className="section section--tight section--flush-top section--flush-bottom">
-        <div className="shell">
-          <Reveal className="stats">
-            <div className="stat">
-              <span className="stat__num">{openWorks.length}</span>
-              <span className="stat__label">Open briefs on the board</span>
-              <span className="stat__code">OPEN NOW</span>
-            </div>
-            <div className="stat">
-              <span className="stat__num">{crews.length}</span>
-              <span className="stat__label">Crews and startups formed</span>
-              <span className="stat__code">SOLO · TEAM</span>
-            </div>
-            <div className="stat">
-              <span className="stat__num">20</span>
-              <span className="stat__label">Districts posting work</span>
-              <span className="stat__code">BHUTAN-WIDE</span>
-            </div>
-            <div className="stat">
-              <span className="stat__num">Nu 0</span>
-              <span className="stat__label">Commission on any brief</span>
-              <span className="stat__code">AGREED DIRECTLY</span>
-            </div>
-          </Reveal>
-        </div>
-      </section>
-
       {/* --------------------------------------------------- how it works */}
       <section className="section">
         <div className="shell split-diag">

@@ -20,20 +20,37 @@
          only turns on when the browser can actually run it, so a failed bundle,
          a disabled script or a crawler never sees a blank page. -->
     <script>
-      (function (d) {
+      (function (d, w) {
         var h = d.documentElement;
-        if (!("IntersectionObserver" in window)) return;
-        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+        /* Capture mode. `?static` is what a screenshot run or a shared link
+           asks for: every reveal is already settled, so the frame never lands
+           mid-transition. The flag then leaves the address bar, otherwise it
+           would ride along in the next link the visitor shares, or survive a
+           reload that no longer means "capture". */
+        if (/[?&]static(?:=[^&]*)?(?=&|$)/.test(w.location.search)) {
+          var qs = w.location.search.replace(/[?&]static(?:=[^&]*)?(?=&|$)/, "");
+          if (qs === "?") qs = "";
+          else if (qs.charAt(0) === "&") qs = "?" + qs.slice(1);
+          if (w.history && w.history.replaceState) {
+            w.history.replaceState(null, "", w.location.pathname + qs + w.location.hash);
+          }
+          return;
+        }
+
+        if (!("IntersectionObserver" in w)) return;
+        if (w.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
         h.classList.add("js-reveal");
-        window.addEventListener("error", function () {
+        /* A thrown module leaves the waiting content at opacity:0 forever, so a
+           single uncaught error gives the whole page back. Nothing here runs on
+           a timer any more: a global 4s switch-off also killed the animation
+           for every block that had not been scrolled to yet. The failsafe for
+           a block already on screen lives in Reveal, where it can tell which
+           block it is rescuing. */
+        w.addEventListener("error", function () {
           h.classList.remove("js-reveal");
         });
-        window.addEventListener("load", function () {
-          setTimeout(function () {
-            if (!window.__ypcReveal) h.classList.remove("js-reveal");
-          }, 4000);
-        });
-      })(document);
+      })(document, window);
     </script>
   </head>
   <body>

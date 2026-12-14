@@ -260,6 +260,16 @@
 .work-card__foot .tag--taken {
   flex: none;
 }
+.work-card__foot .work-card__applied {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  color: var(--muted-2);
+}
 
 /* ------------------------------------------------------- card cover photo */
 /* The still is full-bleed: it cancels the card padding so the photo runs to
@@ -1597,7 +1607,10 @@
     color var(--t-2) var(--ease);
 }
 /* A hairline orbit with one flare arc. It turns once a minute, so it reads as
-   light on the plate rather than as a loading spinner. */
+   light on the plate rather than as a loading spinner. Held still until the
+   card is near the viewport (`.is-near`, set by the grid's observer): thirteen
+   cards rotating a conic gradient are thirteen paints a frame for rings nobody
+   is looking at. */
 .talent-card__monogram::before {
   content: "";
   position: absolute;
@@ -1612,7 +1625,11 @@
   -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 1.5px), #000 calc(100% - 1px));
   mask: radial-gradient(farthest-side, transparent calc(100% - 1.5px), #000 calc(100% - 1px));
   animation: talent-orbit 48s linear infinite;
+  animation-play-state: paused;
   pointer-events: none;
+}
+.talent-card.is-near .talent-card__monogram::before {
+  animation-play-state: running;
 }
 .talent-card__monogram::after {
   content: "";

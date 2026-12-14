@@ -13,8 +13,16 @@ dist/
 # tooling / scratch
 .playwright-mcp/
 .reticle/
+.gstack/
 *.log
 qa-*.png
+
+# capture runs (?static screenshots and their diffs)
+.shots/
+
+# playwright output
+test-results/
+playwright-report/
 
 # reference material
 ref-full.png

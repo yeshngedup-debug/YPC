@@ -206,13 +206,47 @@ export function budgetLabel(w: Pick<Work, "budgetMin" | "budgetMax">) {
   return `Nu ${k(w.budgetMin)}–${k(w.budgetMax)}`;
 }
 
+/** Local midnight, so the answer is "which day" rather than "which 24h span". */
+function startOfDay(d: Date) {
+  return new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
+}
+
+/* One calculation, two renderings. `dueLabel` and `dueShort` each used to run
+   their own `Math.ceil` over raw milliseconds, and both inherited the same two
+   defects: a brief due in two hours rounded up to "Tomorrow", and a brief that
+   closed two hours ago rounded to -0, which is not < 0, so "Today" could only
+   ever describe a deadline that had already passed. */
+export function dueIn(w: Pick<Work, "dueAt">) {
+  const due = new Date(w.dueAt);
+  // Rounding the gap between two local midnights absorbs the 23- and 25-hour
+  // days a DST change creates, where the raw difference is not a whole number.
+  const days = Math.round((startOfDay(due) - startOfDay(new Date())) / day);
+  // A deadline that shut earlier today is closed, not "today". The day count
+  // alone cannot tell those apart, so the instant decides the last case.
+  if (days === 0 && due.getTime() < Date.now()) return -1;
+  return days;
+}
+
 export function dueLabel(w: Pick<Work, "dueAt">) {
-  const days = Math.ceil((new Date(w.dueAt).getTime() - Date.now()) / day);
+  const days = dueIn(w);
   if (days < 0) return "Closed";
   if (days === 0) return "Closes today";
   if (days === 1) return "Closes tomorrow";
   if (days < 30) return `Closes in ${days} days`;
   return `Closes ${new Date(w.dueAt).toLocaleDateString("en-GB", { day: "numeric", month: "short" })}`;
+}
+
+/* The card cell already sits under a `DEADLINE` label, so it must not repeat the
+   verb: "Closes in 14 days" is three times the width of the space a third of a
+   card gives it, and truncated to "Closes in 14 da…" it stops being a date and
+   starts being a bug. Same numbers, minus the sentence. */
+export function dueShort(w: Pick<Work, "dueAt">) {
+  const days = dueIn(w);
+  if (days < 0) return "Closed";
+  if (days === 0) return "Today";
+  if (days === 1) return "Tomorrow";
+  if (days < 30) return `${days} days`;
+  return new Date(w.dueAt).toLocaleDateString("en-GB", { day: "numeric", month: "short" });
 }
 
 export function postedLabel(w: Pick<Work, "postedAt">) {
