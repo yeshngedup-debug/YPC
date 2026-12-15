@@ -21,6 +21,31 @@ Capture mode (`?static`) lands in this change, so `.shots/` is regenerable on
 demand. Both paths are added to `.gitignore` in the same commit as the capture
 switch. No follow-up.
 
+### T-G · Nothing in the repo produces a URL — DONE (2026-12-15)
+
+The host turned out to already be Vercel: it deploys every pull request with
+`apps/asphalt` as the project root, which is where the branch preview lives.
+Two pieces were missing, and both are now checked in.
+
+- `apps/asphalt/vercel.json` — `routes` with `handle: filesystem`, so a real
+  file (`/assets/*`, `/fonts/*`, `/favicon.svg`) is served as itself and
+  anything else falls through to `/index.html`. A bare catch-all rewrite would
+  have answered the app's own CSS and font requests with HTML. That config
+  file lives next to the app because Vercel resolves it from the project root,
+  not the repository root.
+- `.github/workflows/ci.yml` — typecheck, build, unit and e2e on every pull
+  request, so the suites added with this change run somewhere other than a
+  laptop. It replaces nothing: the repo had no workflows at all.
+
+Verified by loading `/works/w-cafe-site` directly against a built `vite
+preview` server: 200, and the page rendered that brief's member gate rather
+than the marketing page. Clicking through from `/` could never have shown
+this, which is why T-G insisted on the direct load.
+
+Still open, and not a repo problem: preview deployments sit behind Vercel
+Authentication, so every preview path 302s to `vercel.com/sso-api` until the
+viewer signs in. That is a project setting in the Vercel dashboard.
+
 ---
 
 ## T-A · Footer links sit at 33×28, under the 44px target
@@ -141,26 +166,3 @@ during a motion fix — that is how a working animation gets broken for no gain.
 
 **Depends on.** A profile, or a second reason to touch `Reveal.tsx`.
 
----
-
-## T-G · Nothing in the repo produces a URL
-
-**What.** `vite build` writes `apps/asphalt/dist` and stops there. No
-`.github/workflows`, no host config, no SPA history fallback.
-
-**Why.** Two consequences, both real now that a match is scheduled: a pilot needs
-a link a student can open, and a client-rendered route loaded directly
-(`/works`, `/talent`) returns a 404 on any static host that does not rewrite
-unknown paths to `index.html`.
-
-**Pros.** One host config plus one rewrite rule. The app is already a static
-bundle with no server dependency.
-**Cons.** A host choice, a deploy credential, and a decision about preview URLs
-per branch.
-
-**Context.** Pick the boring option — any static host with an SPA rewrite — and
-add the rewrite rule as a checked-in config file so `dist` is never host-specific
-by memory. Verify by loading `/works` directly, not by clicking through from
-`/`: clicking never reveals a missing fallback.
-
-**Depends on.** The pilot date. Nothing in the code.
