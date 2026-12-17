@@ -12,11 +12,11 @@ import {
   kb,
   screeningReady,
   shortDate,
-  uid,
   type Certificate,
   type CvDoc,
 } from "../lib/domain/profile";
-import { splitSkills } from "../lib/stores/people";
+import { splitSkills } from "../lib/utils/splitList";
+import { uid } from "../lib/utils/uid";
 import { DISTRICTS } from "../lib/domain/boardModel";
 import { Avatar } from "../components/Avatar";
 import { VerifiedBadge } from "../components/VerifiedBadge";

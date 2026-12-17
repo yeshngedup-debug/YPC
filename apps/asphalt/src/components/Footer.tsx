@@ -1,5 +1,6 @@
 import { Link } from "../lib/router";
 import { YPC } from "../lib/brand";
+import { STEPS } from "../lib/steps";
 import { LogoMark } from "./Icons";
 
 const LINKS = [
@@ -10,12 +11,6 @@ const LINKS = [
   { to: "/crews/new", label: "Start a crew" },
   { to: "/signup", label: "Sign up free" },
   { to: "/login", label: "Sign in" },
-];
-
-const STEPS = [
-  { d: "01", n: "A brief goes up" },
-  { d: "02", n: "People and crews apply" },
-  { d: "03", n: "The poster picks" },
 ];
 
 export function Footer() {
@@ -48,9 +43,9 @@ export function Footer() {
             <p className="footer-col__title">How it works</p>
             <ul className="footer-list footer-list--runs">
               {STEPS.map((s) => (
-                <li key={s.d}>
-                  <b>{s.d}</b>
-                  <span>{s.n}</span>
+                <li key={s.n}>
+                  <b>{s.n}</b>
+                  <span>{s.footer}</span>
                 </li>
               ))}
             </ul>

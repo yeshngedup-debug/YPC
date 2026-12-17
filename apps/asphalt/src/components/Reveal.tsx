@@ -26,7 +26,7 @@ const FAILSAFE_MS = 2500;
  * keeps its animation for the moment it is actually looked at.
  */
 export function Reveal({ children, delay = 0, as, className = "", id, style }: RevealProps) {
-  const Tag: any = as ?? "div";
+  const Tag: ElementType = as ?? "div";
   const ref = useRef<HTMLElement | null>(null);
   const [shown, setShown] = useState(false);
   const step = Math.min(Math.max(delay, 0), MAX_STAGGER);

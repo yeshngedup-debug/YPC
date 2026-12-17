@@ -6,6 +6,7 @@ import { useBoard } from "../lib/stores/board";
 import { showToast } from "../lib/stores/toast";
 import { useUser } from "../lib/stores/session";
 import { DISTRICTS, type CrewKind } from "../lib/domain/boardModel";
+import { splitList } from "../lib/utils/splitList";
 import { Reveal } from "../components/Reveal";
 import { ArrowLeft, ArrowRight, Check, Plus } from "../components/Icons";
 
@@ -61,11 +62,6 @@ export function CreateCrew() {
       return setError("Open between one and twelve seats.");
 
     setError("");
-    const split = (s: string) =>
-      s
-        .split(",")
-        .map((x) => x.trim())
-        .filter(Boolean);
 
     const crew = createCrew(
       {
@@ -74,8 +70,8 @@ export function CreateCrew() {
         tagline: d.tagline,
         idea: d.idea,
         district: d.district,
-        offer: split(d.offer),
-        needs: split(d.needs),
+        offer: splitList(d.offer),
+        needs: splitList(d.needs),
         seats,
       },
       user.name,

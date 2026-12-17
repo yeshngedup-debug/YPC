@@ -6,7 +6,7 @@ export interface ToastMsg {
   msg: string;
 }
 
-const toastStore = makeStore<ToastMsg | null>("ypc.toast", null, false);
+const toastStore = makeStore<ToastMsg | null>("ypc.toast", null, { persist: false });
 let nextToastId = 1;
 
 export function showToast(msg: string) {

@@ -27,11 +27,7 @@ export interface CvDoc {
 /** Photos are downscaled to this edge before they are stored. */
 const PHOTO_EDGE = 480;
 /** A CV is stored whole, so cap it well below the localStorage quota. */
-export const MAX_CV_BYTES = 1.5 * 1024 * 1024;
-
-let seq = 0;
-export const uid = (prefix: string) =>
-  `${prefix}-${Date.now().toString(36)}-${seq++}-${Math.random().toString(36).slice(2, 6)}`;
+const MAX_CV_BYTES = 1.5 * 1024 * 1024;
 
 export const hasCv = (cv?: CvDoc | null) => Boolean(cv && (cv.data || cv.link));
 

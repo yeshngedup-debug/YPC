@@ -7,10 +7,9 @@ import { useMembers } from "../lib/stores/members";
 import { useUser } from "../lib/stores/session";
 import { showToast } from "../lib/stores/toast";
 import { safeNext } from "../lib/utils/safeNext";
+import { EMAIL_RE } from "../lib/utils/email";
 import { Reveal } from "../components/Reveal";
 import { ArrowRight, Check } from "../components/Icons";
-
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 export function Login() {
   const { user, signIn, signOut } = useUser();

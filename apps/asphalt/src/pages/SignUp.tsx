@@ -7,6 +7,7 @@ import { useMembers } from "../lib/stores/members";
 import { useUser } from "../lib/stores/session";
 import { showToast } from "../lib/stores/toast";
 import { safeNext } from "../lib/utils/safeNext";
+import { EMAIL_RE } from "../lib/utils/email";
 import { Reveal } from "../components/Reveal";
 import { ArrowRight, Bolt, Check, Layers, Mail, PenTool, Users } from "../components/Icons";
 
@@ -85,7 +86,7 @@ export function SignUp() {
     if (form.name.trim().length < 2) {
       found.name = "We need a name to put on your profile.";
     }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(form.email.trim())) {
+    if (!EMAIL_RE.test(form.email.trim())) {
       found.email = "That email does not look right. Check it and try again.";
     }
     setErrors(found);

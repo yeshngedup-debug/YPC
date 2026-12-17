@@ -24,14 +24,6 @@ const ROLE_LABEL: Record<string, string> = {
   founder: "Founder",
 };
 
-export function splitSkills(raw: string): string[] {
-  return raw
-    .split(",")
-    .map((s) => s.trim())
-    .filter(Boolean)
-    .slice(0, 8);
-}
-
 export function usePeople() {
   const { talent } = useBoard();
   const { members } = useMembers();

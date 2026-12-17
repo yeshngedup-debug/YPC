@@ -1,4 +1,5 @@
 import { useSyncExternalStore } from "react";
+import { initialsOf } from "../domain/boardModel";
 import { makeStore } from "./localStore";
 
 export interface User {
@@ -16,10 +17,6 @@ export function useUser() {
     signIn: (name: string, email: string) =>
       userStore.set({ name: name.trim() || "Builder", email: email.trim() }),
     signOut: () => userStore.set(null),
-    initials: (user?.name ?? "You")
-      .split(/\s+/)
-      .slice(0, 2)
-      .map((w) => w[0]?.toUpperCase() ?? "")
-      .join(""),
+    initials: initialsOf(user?.name ?? "You"),
   };
 }

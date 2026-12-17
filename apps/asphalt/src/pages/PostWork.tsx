@@ -6,6 +6,7 @@ import { useBoard } from "../lib/stores/board";
 import { showToast } from "../lib/stores/toast";
 import { useUser } from "../lib/stores/session";
 import { CATEGORIES, DISTRICTS, DURATIONS, type WorkCategory, type WorkMode } from "../lib/domain/boardModel";
+import { splitLines, splitList } from "../lib/utils/splitList";
 import { Reveal } from "../components/Reveal";
 import { ArrowLeft, Check, Plus } from "../components/Icons";
 
@@ -116,12 +117,6 @@ export function PostWork() {
       fields.current[first]?.focus();
       return;
     }
-    const split = (s: string) =>
-      s
-        .split(",")
-        .map((x) => x.trim())
-        .filter(Boolean);
-
     const work = postWork(
       {
         title: d.title,
@@ -129,11 +124,8 @@ export function PostWork() {
         org: d.org,
         blurb: d.blurb,
         brief: d.brief,
-        deliverables: d.deliverables
-          .split("\n")
-          .map((x) => x.replace(/^[-•]\s*/, "").trim())
-          .filter(Boolean),
-        skills: split(d.skills),
+        deliverables: splitLines(d.deliverables),
+        skills: splitList(d.skills),
         budgetMin: min,
         budgetMax: max,
         duration: d.duration,

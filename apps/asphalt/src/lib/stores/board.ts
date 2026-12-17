@@ -1,5 +1,7 @@
 import { useSyncExternalStore } from "react";
 import { SEED_APPLICATIONS, SEED_CREWS, SEED_TALENT, SEED_WORKS } from "../domain/seeds";
+import { uid } from "../utils/uid";
+import { makeStore } from "./localStore";
 import type {
   Application,
   Award,
@@ -46,40 +48,7 @@ const EMPTY: BoardState = {
   invites: {},
 };
 
-const read = (): BoardState => {
-  try {
-    const raw = localStorage.getItem(KEY);
-    if (!raw) return EMPTY;
-    return { ...EMPTY, ...(JSON.parse(raw) as Partial<BoardState>) };
-  } catch {
-    return EMPTY;
-  }
-};
-
-let state: BoardState = read();
-const subs = new Set<() => void>();
-
-function set(next: BoardState) {
-  state = next;
-  try {
-    localStorage.setItem(KEY, JSON.stringify(next));
-  } catch {
-    /* private mode: the session still works, it just will not persist */
-  }
-  subs.forEach((f) => f());
-}
-
-const subscribe = (cb: () => void) => {
-  subs.add(cb);
-  return () => {
-    subs.delete(cb);
-  };
-};
-
-const get = () => state;
-
-const makeId = (prefix: string) =>
-  `${prefix}-${Date.now().toString(36)}${Math.floor(Math.random() * 1e4).toString(36)}`;
+const boardStore = makeStore<BoardState>(KEY, EMPTY, { merge: true });
 
 /** Applications for one work: what this browser wrote, else the seed list. */
 const appsIn = (s: BoardState, workId: string): Application[] =>
@@ -158,14 +127,14 @@ export interface ApplyInput {
 /* ------------------------------------------------------------------- hook */
 
 export function useBoard() {
-  const snap = useSyncExternalStore(subscribe, get, get);
+  const snap = useSyncExternalStore(boardStore.subscribe, boardStore.get, boardStore.get);
 
   /**
    * Mutations read the live store rather than the render-time snapshot. Two
    * writes inside one action would otherwise each start from the same stale
    * copy, and the second would silently undo the first.
    */
-  const patch = (fn: (cur: BoardState) => BoardState) => set(fn(get()));
+  const patch = (fn: (cur: BoardState) => BoardState) => boardStore.set(fn(boardStore.get()));
 
   const allWorks = withAwards([...snap.works, ...SEED_WORKS], snap.awards);
   const allCrews = withMembers([...snap.crews, ...SEED_CREWS], snap.joined);
@@ -213,7 +182,7 @@ export function useBoard() {
 
     postWork(input: WorkInput, by: string): Work {
       const work: Work = {
-        id: makeId("w"),
+        id: uid("w"),
         title: input.title.trim(),
         category: input.category,
         org: input.org.trim(),
@@ -247,7 +216,7 @@ export function useBoard() {
       const rows = applicationsFor(workId);
       if (rows.some((a) => a.by === input.by)) return false;
       const application: Application = {
-        id: makeId("a"),
+        id: uid("a"),
         workId,
         kind: input.kind,
         name: input.kind === "crew" ? (input.crewName ?? input.by) : input.by,
@@ -351,7 +320,7 @@ export function useBoard() {
 
     createCrew(input: CrewInput, by: string): Crew {
       const crew: Crew = {
-        id: makeId("c"),
+        id: uid("c"),
         name: input.name.trim(),
         kind: input.kind,
         tagline: input.tagline.trim(),
@@ -381,7 +350,7 @@ export function useBoard() {
 
     inviteToCrew(crewId: string, name: string, skill: string) {
       const invite: Invite = {
-        id: makeId("i"),
+        id: uid("i"),
         name: name.trim(),
         skill: skill.trim() || "Generalist",
       };
@@ -403,5 +372,3 @@ export function useBoard() {
     },
   };
 }
-
-export type BoardStore = ReturnType<typeof useBoard>;

@@ -4,29 +4,12 @@ import { YPC } from "../lib/brand";
 import { IMG } from "../lib/images";
 import { useBoard } from "../lib/stores/board";
 import { budgetLabel, categoryOf } from "../lib/domain/boardModel";
+import { STEPS } from "../lib/steps";
 import { WorkCard } from "../components/WorkCard";
 import { CrewCard } from "../components/CrewCard";
 import { srcSet } from "../lib/utils/responsiveImage";
 import { Reveal } from "../components/Reveal";
 import { ArrowRight, Briefcase, Plus, Send, UserPlus, Users } from "../components/Icons";
-
-const STEPS = [
-  {
-    n: "01",
-    t: "A brief goes up",
-    d: "A business or a member writes down the work: what it is, what it pays, when it is due. Free to post, no commission.",
-  },
-  {
-    n: "02",
-    t: "People and crews apply",
-    d: "A builder applies alone. A crew applies together and names its lead. Every application is a short note and a plan, not a race to click first.",
-  },
-  {
-    n: "03",
-    t: "The poster picks the fit",
-    d: "The poster reads every application, compares the people and the crews, and chooses who takes the work. Nothing is awarded by speed.",
-  },
-];
 
 export function Home() {
   const { openWorks, crews } = useBoard();
@@ -180,8 +163,8 @@ export function Home() {
                 <div className="step" key={s.n}>
                   <span className="step__num">{s.n}</span>
                   <div>
-                    <p className="step__title">{s.t}</p>
-                    <p className="step__text">{s.d}</p>
+                    <p className="step__title">{s.title}</p>
+                    <p className="step__text">{s.detail}</p>
                   </div>
                 </div>
               ))}
