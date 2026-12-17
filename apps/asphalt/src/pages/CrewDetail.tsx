@@ -1,11 +1,12 @@
 import { useMemo, useState, type FormEvent } from "react";
 import { Link, useRouter } from "../lib/router";
-import { IMG } from "../lib/content";
-import { headImg } from "../lib/utils/head";
-import { useMarket } from "../lib/stores/market";
+import { IMG } from "../lib/images";
+import { headImg } from "../lib/utils/pageHead";
+import { useBoard } from "../lib/stores/board";
 import { usePeople } from "../lib/stores/people";
-import { showToast, useUser } from "../lib/stores/store";
-import { initialsOf } from "../lib/domain/works";
+import { showToast } from "../lib/stores/toast";
+import { useUser } from "../lib/stores/session";
+import { initialsOf } from "../lib/domain/boardModel";
 import { Avatar } from "../components/Avatar";
 import { VerifiedBadge } from "../components/VerifiedBadge";
 import { WorkCard } from "../components/WorkCard";
@@ -13,7 +14,7 @@ import { Reveal } from "../components/Reveal";
 import { ArrowLeft, ArrowRight, Send, UserPlus, Users } from "../components/Icons";
 
 export function CrewDetail({ id }: { id: string }) {
-  const { crewById, works, joinCrew, leaveCrew, inviteToCrew, removeInvite, invitesFor } = useMarket();
+  const { crewById, works, joinCrew, leaveCrew, inviteToCrew, removeInvite, invitesFor } = useBoard();
   const { profileOf } = usePeople();
   const { user } = useUser();
   const { navigate } = useRouter();

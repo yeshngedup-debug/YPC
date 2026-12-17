@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { Link } from "../lib/router";
-import { budgetLabel, categoryOf, coverOf, dueShort, MODE_LABEL, type Work } from "../lib/domain/works";
-import { useMarket } from "../lib/stores/market";
-import { srcSet } from "../lib/utils/img";
+import { budgetLabel, categoryOf, coverOf, dueShort, MODE_LABEL, type Work } from "../lib/domain/boardModel";
+import { useBoard } from "../lib/stores/board";
+import { srcSet } from "../lib/utils/responsiveImage";
 import { Bookmark, Users } from "./Icons";
 import { Reveal } from "./Reveal";
 
@@ -13,7 +13,7 @@ interface WorkCardProps {
 }
 
 export function WorkCard({ work, index = 0, compact = false }: WorkCardProps) {
-  const { isSaved, toggleSave, applicantCount } = useMarket();
+  const { isSaved, toggleSave, applicantCount } = useBoard();
   const cat = categoryOf(work.category);
   const saved = isSaved(work.id);
   const applicants = applicantCount(work.id);

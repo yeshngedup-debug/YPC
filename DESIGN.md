@@ -230,14 +230,14 @@ answer for one; silence is not.
 | State | Treatment | Must not claim |
 |---|---|---|
 | **loading** | not built — the store is synchronous | that the board is empty |
-| **empty** | `.market-empty` — icon, `d--3` headline, one recovery action | that something failed |
+| **empty** | `.board-empty` — icon, `d--3` headline, one recovery action | that something failed |
 | **error** | `Toast` for the action, inline text for the field | that it succeeded |
 | **partial** | render what resolved; never blank a section for one missing row | that all data arrived |
 | **success** | the thing the user asked for is visibly there | — |
 | **permission** | `MemberGate` — explain the gate, keep the page's shape | that the route does not exist |
 
-**`market-empty` means "there are no briefs", never "we do not know yet".** This
-is correct today only because `useMarket` hydrates synchronously from
+**`board-empty` means "there are no briefs", never "we do not know yet".** This
+is correct today only because `useBoard` hydrates synchronously from
 `localStorage` and no frame ever renders without data. The moment that store
 grows an `await`, a skeleton that reuses the work-card box metrics becomes
 mandatory — otherwise every grid announces an empty board while it is thinking.
@@ -305,7 +305,7 @@ The ramp is fixed geometry, not taste:
 
 - **Above 26px nothing is body type.** A size larger than 26px is a display
   headline and takes a `.d-*` step, or one of the page-specific hero clamps
-  already in `pages.css` / `market.css`.
+  already in `pages.css` / `board.css`.
 - **A new size must be a whole pixel already on the ladder.** A section that
   wants emphasis steps up a tier; it does not invent 17px or 11px.
 - **Legacy half-pixels.** 13 declarations ship at a half-step: `12.5px` (6),
@@ -452,8 +452,8 @@ flare.
   because the open drawer is an opaque modal surface over the whole viewport,
   not a second viewport (§1).
 - `MyBoard`: the hero `Post a brief` is the only flare. The profile nudge and
-  all four `.market-empty` recovery actions are ghost buttons. `.market-empty__body`
-  groups the icon-and-copy block and `.market-empty--wide > .btn` carries the
+  all four `.board-empty` recovery actions are ghost buttons. `.board-empty__body`
+  groups the icon-and-copy block and `.board-empty--wide > .btn` carries the
   14px cue; the crew empty state now offers one recovery action (§5).
 - `CrewDetail`: the hero `Join the crew` keeps the flare; the sidebar join door
   is ghost. The rail's facts list and the trailing `.take-facts` were removed

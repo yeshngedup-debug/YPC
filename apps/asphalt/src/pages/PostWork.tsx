@@ -1,10 +1,11 @@
 import { useRef, useState, type ChangeEvent, type FormEvent } from "react";
 import { Link, useRouter } from "../lib/router";
-import { IMG } from "../lib/content";
-import { headImg } from "../lib/utils/head";
-import { useMarket } from "../lib/stores/market";
-import { showToast, useUser } from "../lib/stores/store";
-import { CATEGORIES, DISTRICTS, DURATIONS, type WorkCategory, type WorkMode } from "../lib/domain/works";
+import { IMG } from "../lib/images";
+import { headImg } from "../lib/utils/pageHead";
+import { useBoard } from "../lib/stores/board";
+import { showToast } from "../lib/stores/toast";
+import { useUser } from "../lib/stores/session";
+import { CATEGORIES, DISTRICTS, DURATIONS, type WorkCategory, type WorkMode } from "../lib/domain/boardModel";
 import { Reveal } from "../components/Reveal";
 import { ArrowLeft, Check, Plus } from "../components/Icons";
 
@@ -49,7 +50,7 @@ const blank = (): Draft => ({
 });
 
 export function PostWork() {
-  const { postWork } = useMarket();
+  const { postWork } = useBoard();
   const { user } = useUser();
   const { navigate } = useRouter();
   const [d, setD] = useState<Draft>(blank);

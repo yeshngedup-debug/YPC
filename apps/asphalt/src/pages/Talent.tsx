@@ -1,13 +1,13 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "../lib/router";
-import { IMG } from "../lib/content";
-import { headImg } from "../lib/utils/head";
-import { useMarket } from "../lib/stores/market";
+import { IMG } from "../lib/images";
+import { headImg } from "../lib/utils/pageHead";
+import { useBoard } from "../lib/stores/board";
 import { usePeople } from "../lib/stores/people";
-import { fitOf, initialsOf } from "../lib/domain/works";
+import { fitOf, initialsOf } from "../lib/domain/boardModel";
 import { Avatar } from "../components/Avatar";
 import { VerifiedBadge } from "../components/VerifiedBadge";
-import { srcSet } from "../lib/utils/img";
+import { srcSet } from "../lib/utils/responsiveImage";
 import { Reveal } from "../components/Reveal";
 import { Briefcase, FileText, Flip, Plus, Search, ShieldCheck, Users } from "../components/Icons";
 
@@ -31,7 +31,7 @@ const shortStatus = (value: string) => firstPart(value).replace(/^From next /i, 
 const shortPlace = (value: string) => firstPart(value).split(/\s+/)[0];
 
 export function Talent() {
-  const { crews, openWorks } = useMarket();
+  const { crews, openWorks } = useBoard();
   const { people } = usePeople();
   const [q, setQ] = useState("");
   const [district, setDistrict] = useState("all");
@@ -185,7 +185,7 @@ export function Talent() {
 
       <section className="section section--tight">
         <div className="shell">
-          <div className="market-toolbar">
+          <div className="board-toolbar">
             <div className="search-box">
               <Search size={15} />
               <input
@@ -484,8 +484,8 @@ export function Talent() {
               })}
             </div>
           ) : (
-            <Reveal className="market-empty">
-              <span className="market-empty__icon">
+            <Reveal className="board-empty">
+              <span className="board-empty__icon">
                 <Search size={20} />
               </span>
               <h2 className="display d-3">Nobody matches that.</h2>

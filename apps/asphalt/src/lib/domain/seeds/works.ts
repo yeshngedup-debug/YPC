@@ -1,5 +1,5 @@
 import { isoAgo, isoAhead } from "../time";
-import { pexels, type Work } from "../works";
+import { pexels, type Work } from "../boardModel";
 
 /* ------------------------------------------------------------ seed works */
 

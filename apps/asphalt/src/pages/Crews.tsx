@@ -1,9 +1,9 @@
 import { useMemo, useState } from "react";
 import { Link } from "../lib/router";
-import { IMG } from "../lib/content";
-import { headImg } from "../lib/utils/head";
-import { useMarket } from "../lib/stores/market";
-import type { CrewKind } from "../lib/domain/works";
+import { IMG } from "../lib/images";
+import { headImg } from "../lib/utils/pageHead";
+import { useBoard } from "../lib/stores/board";
+import type { CrewKind } from "../lib/domain/boardModel";
 import { CrewCard } from "../components/CrewCard";
 import { Reveal } from "../components/Reveal";
 import { ArrowRight, Plus, Rocket, Search, Users } from "../components/Icons";
@@ -11,7 +11,7 @@ import { ArrowRight, Plus, Rocket, Search, Users } from "../components/Icons";
 type Filter = "all" | CrewKind;
 
 export function Crews() {
-  const { crews } = useMarket();
+  const { crews } = useBoard();
   const [kind, setKind] = useState<Filter>("all");
   const [q, setQ] = useState("");
   const [openOnly, setOpenOnly] = useState(true);
@@ -68,7 +68,7 @@ export function Crews() {
 
       <section className="section section--tight">
         <div className="shell">
-          <div className="market-toolbar">
+          <div className="board-toolbar">
             <div className="search-box">
               <Search size={15} />
               <input
@@ -118,8 +118,8 @@ export function Crews() {
               ))}
             </div>
           ) : (
-            <Reveal className="market-empty">
-              <span className="market-empty__icon">
+            <Reveal className="board-empty">
+              <span className="board-empty__icon">
                 <Users size={22} />
               </span>
               <h2 className="display d-3">No crew matches that.</h2>

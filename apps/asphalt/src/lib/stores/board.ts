@@ -10,9 +10,9 @@ import type {
   Work,
   WorkCategory,
   WorkMode,
-} from "../domain/works";
+} from "../domain/boardModel";
 
-interface MarketState {
+interface BoardState {
   /** works posted from this browser */
   works: Work[];
   /**
@@ -34,8 +34,9 @@ interface MarketState {
   invites: Record<string, Invite[]>;
 }
 
+/** Kept under its original name so boards saved before the rename still load. */
 const KEY = "ypc.market.v2";
-const EMPTY: MarketState = {
+const EMPTY: BoardState = {
   works: [],
   applications: {},
   awards: {},
@@ -45,20 +46,20 @@ const EMPTY: MarketState = {
   invites: {},
 };
 
-const read = (): MarketState => {
+const read = (): BoardState => {
   try {
     const raw = localStorage.getItem(KEY);
     if (!raw) return EMPTY;
-    return { ...EMPTY, ...(JSON.parse(raw) as Partial<MarketState>) };
+    return { ...EMPTY, ...(JSON.parse(raw) as Partial<BoardState>) };
   } catch {
     return EMPTY;
   }
 };
 
-let state: MarketState = read();
+let state: BoardState = read();
 const subs = new Set<() => void>();
 
-function set(next: MarketState) {
+function set(next: BoardState) {
   state = next;
   try {
     localStorage.setItem(KEY, JSON.stringify(next));
@@ -81,7 +82,7 @@ const makeId = (prefix: string) =>
   `${prefix}-${Date.now().toString(36)}${Math.floor(Math.random() * 1e4).toString(36)}`;
 
 /** Applications for one work: what this browser wrote, else the seed list. */
-const appsIn = (s: MarketState, workId: string): Application[] =>
+const appsIn = (s: BoardState, workId: string): Application[] =>
   s.applications[workId] ?? SEED_APPLICATIONS[workId] ?? [];
 
 /* --------------------------------------------------------------- resolves */
@@ -156,7 +157,7 @@ export interface ApplyInput {
 
 /* ------------------------------------------------------------------- hook */
 
-export function useMarket() {
+export function useBoard() {
   const snap = useSyncExternalStore(subscribe, get, get);
 
   /**
@@ -164,7 +165,7 @@ export function useMarket() {
    * writes inside one action would otherwise each start from the same stale
    * copy, and the second would silently undo the first.
    */
-  const patch = (fn: (cur: MarketState) => MarketState) => set(fn(get()));
+  const patch = (fn: (cur: BoardState) => BoardState) => set(fn(get()));
 
   const allWorks = withAwards([...snap.works, ...SEED_WORKS], snap.awards);
   const allCrews = withMembers([...snap.crews, ...SEED_CREWS], snap.joined);
@@ -403,4 +404,4 @@ export function useMarket() {
   };
 }
 
-export type Market = ReturnType<typeof useMarket>;
+export type BoardStore = ReturnType<typeof useBoard>;

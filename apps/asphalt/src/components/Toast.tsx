@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { clearToast, useToastState } from "../lib/stores/store";
+import { clearToast, useToastState } from "../lib/stores/toast";
 import { usePresence } from "../lib/hooks/usePresence";
 
 const EXIT_MS = 400;

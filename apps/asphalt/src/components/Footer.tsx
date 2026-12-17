@@ -1,5 +1,5 @@
 import { Link } from "../lib/router";
-import { YPC } from "../lib/content";
+import { YPC } from "../lib/brand";
 import { LogoMark } from "./Icons";
 
 const LINKS = [

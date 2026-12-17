@@ -6,9 +6,9 @@
    ------------------------------------------------------------------ */
 
 import { useMemo } from "react";
-import { useMarket } from "./market";
-import { useMembers, type Member } from "./store";
-import type { Talent } from "../domain/works";
+import { useBoard } from "./board";
+import { useMembers, type Member } from "./members";
+import type { Talent } from "../domain/boardModel";
 
 export interface Person extends Talent {
   member?: Member;
@@ -33,7 +33,7 @@ export function splitSkills(raw: string): string[] {
 }
 
 export function usePeople() {
-  const { talent } = useMarket();
+  const { talent } = useBoard();
   const { members } = useMembers();
 
   const { people, directory } = useMemo(() => {

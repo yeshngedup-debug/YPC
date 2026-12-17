@@ -1,9 +1,12 @@
 import { useState, type ChangeEvent, type FormEvent } from "react";
 import { Link, useRouter } from "../lib/router";
-import { IMG, YPC } from "../lib/content";
-import { headImg } from "../lib/utils/head";
-import { showToast, useMembers, useUser } from "../lib/stores/store";
-import { safeNext } from "../lib/utils/next";
+import { YPC } from "../lib/brand";
+import { IMG } from "../lib/images";
+import { headImg } from "../lib/utils/pageHead";
+import { useMembers } from "../lib/stores/members";
+import { useUser } from "../lib/stores/session";
+import { showToast } from "../lib/stores/toast";
+import { safeNext } from "../lib/utils/safeNext";
 import { Reveal } from "../components/Reveal";
 import { ArrowRight, Check } from "../components/Icons";
 

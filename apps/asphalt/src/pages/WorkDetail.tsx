@@ -1,8 +1,8 @@
 import { useMemo, useRef, useState } from "react";
 import { Link, useRouter } from "../lib/router";
-import { IMG } from "../lib/content";
-import { headImg } from "../lib/utils/head";
-import { useMarket } from "../lib/stores/market";
+import { IMG } from "../lib/images";
+import { headImg } from "../lib/utils/pageHead";
+import { useBoard } from "../lib/stores/board";
 import { usePeople } from "../lib/stores/people";
 import {
   budgetLabel,
@@ -12,8 +12,9 @@ import {
   MODE_LABEL,
   postedLabel,
   type Application,
-} from "../lib/domain/works";
-import { showToast, useUser } from "../lib/stores/store";
+} from "../lib/domain/boardModel";
+import { showToast } from "../lib/stores/toast";
+import { useUser } from "../lib/stores/session";
 import { WorkCard } from "../components/WorkCard";
 import { Avatar } from "../components/Avatar";
 import { VerifiedBadge } from "../components/VerifiedBadge";
@@ -45,7 +46,7 @@ export function WorkDetail({ id }: { id: string }) {
     works,
     crewById,
     crews,
-  } = useMarket();
+  } = useBoard();
   const { people, profileOf } = usePeople();
   const { user } = useUser();
   const { navigate } = useRouter();

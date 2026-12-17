@@ -1,11 +1,12 @@
 import { useMemo } from "react";
 import { Link } from "../lib/router";
-import { IMG, YPC } from "../lib/content";
-import { useMarket } from "../lib/stores/market";
-import { budgetLabel, categoryOf } from "../lib/domain/works";
+import { YPC } from "../lib/brand";
+import { IMG } from "../lib/images";
+import { useBoard } from "../lib/stores/board";
+import { budgetLabel, categoryOf } from "../lib/domain/boardModel";
 import { WorkCard } from "../components/WorkCard";
 import { CrewCard } from "../components/CrewCard";
-import { srcSet } from "../lib/utils/img";
+import { srcSet } from "../lib/utils/responsiveImage";
 import { Reveal } from "../components/Reveal";
 import { ArrowRight, Briefcase, Plus, Send, UserPlus, Users } from "../components/Icons";
 
@@ -28,7 +29,7 @@ const STEPS = [
 ];
 
 export function Home() {
-  const { openWorks, crews } = useMarket();
+  const { openWorks, crews } = useBoard();
   const featured = useMemo(() => openWorks.slice(0, 3), [openWorks]);
   const openCrews = useMemo(() => crews.filter((c) => c.seats > 0).slice(0, 2), [crews]);
 
@@ -244,8 +245,8 @@ export function Home() {
               ))}
             </div>
           ) : (
-            <Reveal className="market-empty">
-              <span className="market-empty__icon">
+            <Reveal className="board-empty">
+              <span className="board-empty__icon">
                 <Briefcase size={22} />
               </span>
               <h3 className="display d-3">The board is clear.</h3>

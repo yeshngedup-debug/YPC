@@ -1,10 +1,11 @@
 import { Link } from "../lib/router";
-import { IMG } from "../lib/content";
-import { headImg } from "../lib/utils/head";
-import { useMarket } from "../lib/stores/market";
+import { IMG } from "../lib/images";
+import { headImg } from "../lib/utils/pageHead";
+import { useBoard } from "../lib/stores/board";
 import { hasCv } from "../lib/domain/profile";
-import { useMembers, useUser } from "../lib/stores/store";
-import { budgetLabel, categoryOf, dueLabel, postedLabel } from "../lib/domain/works";
+import { useMembers } from "../lib/stores/members";
+import { useUser } from "../lib/stores/session";
+import { budgetLabel, categoryOf, dueLabel, postedLabel } from "../lib/domain/boardModel";
 import { WorkCard } from "../components/WorkCard";
 import { VerifiedBadge } from "../components/VerifiedBadge";
 import { Reveal } from "../components/Reveal";
@@ -27,7 +28,7 @@ export function MyBoard() {
     savedWorks,
     works,
     applicantCount,
-  } = useMarket();
+  } = useBoard();
 
   // App renders MemberGate for signed-out visitors on /me; this is only a type
   // guard so the rest of the page can rely on `user`.
@@ -167,11 +168,11 @@ export function MyBoard() {
                 })}
               </div>
             ) : (
-              <Reveal className="market-empty market-empty--wide">
-                <span className="market-empty__icon">
+              <Reveal className="board-empty board-empty--wide">
+                <span className="board-empty__icon">
                   <Briefcase size={20} />
                 </span>
-                <div className="market-empty__body">
+                <div className="board-empty__body">
                   <h3 className="display d-3">No briefs posted yet.</h3>
                   <p className="body-sm">
                     If you have work that needs doing, put it on the board. A scoped brief with a budget gets
@@ -221,11 +222,11 @@ export function MyBoard() {
                 })}
               </div>
             ) : (
-              <Reveal className="market-empty market-empty--wide">
-                <span className="market-empty__icon">
+              <Reveal className="board-empty board-empty--wide">
+                <span className="board-empty__icon">
                   <Send size={20} />
                 </span>
-                <div className="market-empty__body">
+                <div className="board-empty__body">
                   <h3 className="display d-3">Nothing applied for yet.</h3>
                   <p className="body-sm">
                     Open briefs are on the board right now, some scoped for one person, some for a crew. Apply
@@ -267,11 +268,11 @@ export function MyBoard() {
                 ))}
               </div>
             ) : (
-              <Reveal className="market-empty market-empty--wide">
-                <span className="market-empty__icon">
+              <Reveal className="board-empty board-empty--wide">
+                <span className="board-empty__icon">
                   <Check size={20} />
                 </span>
-                <div className="market-empty__body">
+                <div className="board-empty__body">
                   <h3 className="display d-3">Nothing awarded yet.</h3>
                   <p className="body-sm">
                     A poster reads every application before choosing. Keep your note short and your plan
@@ -319,11 +320,11 @@ export function MyBoard() {
                 ))}
               </div>
             ) : (
-              <Reveal className="market-empty market-empty--wide">
-                <span className="market-empty__icon">
+              <Reveal className="board-empty board-empty--wide">
+                <span className="board-empty__icon">
                   <Users size={20} />
                 </span>
-                <div className="market-empty__body">
+                <div className="board-empty__body">
                   <h3 className="display d-3">Not in a crew yet.</h3>
                   <p className="body-sm">
                     Crews take the bigger briefs: the ones scoped for two or three people, and as many as the

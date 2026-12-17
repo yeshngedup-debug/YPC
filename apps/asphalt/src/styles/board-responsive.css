@@ -50,11 +50,11 @@
 }
 
 @media (max-width: 620px) {
-  .market-toolbar {
+  .board-toolbar {
     align-items: stretch;
     flex-direction: column;
   }
-  .market-toolbar .search-box .input {
+  .board-toolbar .search-box .input {
     width: 100%;
   }
   .board-stats {

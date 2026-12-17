@@ -409,7 +409,7 @@
 /* ------------------------------------------------------ touch / no hover */
 /* A tap leaves :hover stuck on a touch screen, so every lift, nudge and zoom
    would freeze half-way. Keep the palette changes, drop the movement. Declared
-   here because market.css is the last stylesheet imported. */
+   here because profile.css is the last stylesheet imported. */
 @media (hover: none) {
   .btn:hover .btn__arw,
   .link-arrow:hover .link-arrow__arw,

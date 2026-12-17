@@ -1,4 +1,4 @@
-import { initialsOf } from "../lib/domain/works";
+import { initialsOf } from "../lib/domain/boardModel";
 
 /**
  * A person's photo, or their initials when they have not added one. The photo

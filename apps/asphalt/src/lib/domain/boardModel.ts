@@ -1,7 +1,7 @@
 /* ------------------------------------------------------------------
    Works board + crews. Bhutan-first: districts, Ngultrum budgets and
    briefs that actually exist in a small network. Seed rows are static;
-   anything a visitor posts lives in localStorage (see lib/market.ts).
+   anything a visitor posts lives in localStorage (see lib/stores/board.ts).
    ------------------------------------------------------------------ */
 
 import { DAY_MS } from "./time";

@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { budgetLabel, dueIn, dueLabel, dueShort } from "./works";
+import { budgetLabel, dueIn, dueLabel, dueShort } from "./boardModel";
 
 /* "Today" is the only date word the board renders that can be wrong without
    looking wrong, so it is pinned to a fixed clock rather than to whenever CI

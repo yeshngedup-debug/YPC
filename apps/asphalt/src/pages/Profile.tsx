@@ -1,8 +1,10 @@
 import { useEffect, useState, type ChangeEvent, type FormEvent } from "react";
 import { Link } from "../lib/router";
-import { IMG } from "../lib/content";
-import { headImg } from "../lib/utils/head";
-import { showToast, useMembers, useUser, type Member } from "../lib/stores/store";
+import { IMG } from "../lib/images";
+import { headImg } from "../lib/utils/pageHead";
+import { useMembers, type Member } from "../lib/stores/members";
+import { useUser } from "../lib/stores/session";
+import { showToast } from "../lib/stores/toast";
 import {
   fileToCv,
   fileToPhoto,
@@ -15,7 +17,7 @@ import {
   type CvDoc,
 } from "../lib/domain/profile";
 import { splitSkills } from "../lib/stores/people";
-import { DISTRICTS } from "../lib/domain/works";
+import { DISTRICTS } from "../lib/domain/boardModel";
 import { Avatar } from "../components/Avatar";
 import { VerifiedBadge } from "../components/VerifiedBadge";
 import { Reveal } from "../components/Reveal";

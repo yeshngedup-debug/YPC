@@ -1,5 +1,5 @@
 import { isoAgo } from "../time";
-import type { Application } from "../works";
+import type { Application } from "../boardModel";
 
 /* ------------------------------------------------------ seed applications
    A few briefs already have applications so the poster side has something to

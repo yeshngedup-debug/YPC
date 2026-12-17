@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link } from "../lib/router";
-import { crewCoverOf, initialsOf, type Crew } from "../lib/domain/works";
-import { srcSet } from "../lib/utils/img";
+import { crewCoverOf, initialsOf, type Crew } from "../lib/domain/boardModel";
+import { srcSet } from "../lib/utils/responsiveImage";
 import { Reveal } from "./Reveal";
 
 export function CrewCard({ crew, index = 0 }: { crew: Crew; index?: number }) {

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   MARKET — work board, crews, my board
+   BOARD — work board, crews, my board
    Shares the Dawn Runners tokens from base.css. Nothing here redefines them.
    ========================================================================== */
 
@@ -58,7 +58,7 @@
 }
 
 /* ------------------------------------------------------------- toolbar */
-.market-toolbar {
+.board-toolbar {
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
@@ -66,7 +66,7 @@
   gap: 16px;
   margin-bottom: 20px;
 }
-.market-toolbar .search-box .input {
+.board-toolbar .search-box .input {
   width: min(340px, 70vw);
 }
 .board-stats {
@@ -100,7 +100,7 @@
   transform: translateY(-50%);
 }
 
-.market-toolbar + .filters {
+.board-toolbar + .filters {
   margin-bottom: 22px;
 }
 
@@ -617,7 +617,7 @@
 }
 
 /* ------------------------------------------------------------- empties */
-.market-empty {
+.board-empty {
   border: 1px dashed var(--line-2);
   border-radius: var(--radius-card);
   padding: 44px 28px;
@@ -628,18 +628,18 @@
   gap: 8px;
   background: rgba(21, 21, 24, 0.3);
 }
-.market-empty--wide {
+.board-empty--wide {
   max-width: none;
 }
-.market-empty__body {
+.board-empty__body {
   display: grid;
   justify-items: center;
   gap: 8px;
 }
-.market-empty--wide > .btn {
+.board-empty--wide > .btn {
   margin-top: 14px;
 }
-.market-empty__icon {
+.board-empty__icon {
   width: 46px;
   height: 46px;
   display: grid;
@@ -650,11 +650,11 @@
   color: var(--flare);
   margin-bottom: 6px;
 }
-.market-empty h2,
-.market-empty h3 {
+.board-empty h2,
+.board-empty h3 {
   color: var(--bone);
 }
-.market-empty p {
+.board-empty p {
   max-width: 46ch;
 }
 

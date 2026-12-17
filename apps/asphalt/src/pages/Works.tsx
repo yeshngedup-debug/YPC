@@ -1,9 +1,9 @@
 import { useMemo, useState } from "react";
 import { Link } from "../lib/router";
-import { IMG } from "../lib/content";
-import { headImg } from "../lib/utils/head";
-import { useMarket } from "../lib/stores/market";
-import { CATEGORIES, type WorkCategory } from "../lib/domain/works";
+import { IMG } from "../lib/images";
+import { headImg } from "../lib/utils/pageHead";
+import { useBoard } from "../lib/stores/board";
+import { CATEGORIES, type WorkCategory } from "../lib/domain/boardModel";
 import { WorkCard } from "../components/WorkCard";
 import { Reveal } from "../components/Reveal";
 import { Briefcase, Plus, Search, Users } from "../components/Icons";
@@ -18,7 +18,7 @@ const SORTS: { id: Sort; label: string }[] = [
 ];
 
 export function Works() {
-  const { works, openWorks } = useMarket();
+  const { works, openWorks } = useBoard();
   const [cat, setCat] = useState<Filter>("all");
   const [q, setQ] = useState("");
   const [openOnly, setOpenOnly] = useState(true);
@@ -82,7 +82,7 @@ export function Works() {
 
       <section className="section section--tight">
         <div className="shell">
-          <div className="market-toolbar">
+          <div className="board-toolbar">
             <div className="search-box">
               <Search size={15} />
               <input
@@ -152,8 +152,8 @@ export function Works() {
               ))}
             </div>
           ) : (
-            <Reveal className="market-empty">
-              <span className="market-empty__icon">
+            <Reveal className="board-empty">
+              <span className="board-empty__icon">
                 <Briefcase size={22} />
               </span>
               <h2 className="display d-3">Nothing matches that.</h2>

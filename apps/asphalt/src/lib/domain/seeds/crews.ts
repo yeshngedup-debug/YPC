@@ -1,4 +1,4 @@
-import { pexels, type Crew } from "../works";
+import { pexels, type Crew } from "../boardModel";
 
 /* ----------------------------------------------------------- seed crews */
 

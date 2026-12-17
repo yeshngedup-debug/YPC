@@ -1,10 +1,7 @@
 /* ------------------------------------------------------------------
-   YPC shared data. Only the images and the copy that the work board,
-   the crews and the auth pages need. Everything else is live state in
-   lib/market.ts and lib/store.ts.
+   Page-head and card photo URLs. Every page reads its cover still from
+   here; live visitor state lives in lib/stores/*.ts.
    ------------------------------------------------------------------ */
-
-/* ---------------------------------------------------------------- images */
 
 export const IMG = {
   hero: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=2000&q=80",
@@ -19,16 +16,4 @@ export const IMG = {
   postWork: "https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&fit=crop&w=1600&q=80",
   createCrew: "https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=1600&q=80",
   login: "https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=1600&q=80",
-};
-
-/* ------------------------------------------------------------------ copy */
-
-export const YPC = {
-  name: "YPC",
-  full: "YPC",
-  slice: "BHUTAN",
-  tagline: "Find Work. Build Teams. Create Startups.",
-  founded: "2025",
-  city: "Thimphu",
-  country: "Bhutan",
 };

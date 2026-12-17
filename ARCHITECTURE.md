@@ -28,30 +28,32 @@ YPC/
 │  │  │  ├─ base.css         design tokens, reset, type, buttons, forms
 │  │  │  ├─ components.css   shell, header, footer, cards, panels
 │  │  │  ├─ pages.css        per-page layout classes
-│  │  │  ├─ market.css       barrel: imports the five slices in order
-│  │  │  └─ market/
-│  │  │     ├─ board.css     tags, toolbar, grids, work/crew cards, empties
-│  │  │     ├─ detail.css    work/crew detail, post form, my board, home card
-│  │  │     ├─ responsive.css
-│  │  │     ├─ brief.css     member wall, brief, apply, talent
-│  │  │     └─ profile.css   profile, screening, chips, touch
+│  │  │  ├─ board.css        tags, toolbar, grids, work/crew cards, empties
+│  │  │  ├─ detail.css       work/crew detail, post form, my board, home card
+│  │  │  ├─ board-responsive.css  media queries for the board slices
+│  │  │  ├─ brief-talent.css member wall, brief, apply, talent
+│  │  │  └─ profile.css      profile, screening, chips, touch
 │  │  └─ lib/
 │  │     ├─ router.tsx       RouterProvider, useRouter, Link, matchPath
-│  │     ├─ content.ts       brand copy (YPC) and page-head photos (IMG)
+│  │     ├─ brand.ts         brand copy (YPC)
+│  │     ├─ images.ts        page-head photos (IMG)
 │  │     ├─ domain/          pure model + rules, no React
-│  │     │  ├─ works.ts      types, taxonomy, covers, formatters, fitOf
+│  │     │  ├─ boardModel.ts types, taxonomy, covers, formatters, fitOf
 │  │     │  ├─ profile.ts    Certificate/CvDoc types, image/CV helpers
 │  │     │  ├─ time.ts       DAY_MS, isoAgo, isoAhead
-│  │     │  ├─ works.test.ts unit tests for the date/budget formatters
+│  │     │  ├─ boardModel.test.ts  unit tests for the date/budget formatters
 │  │     │  └─ seeds/        static demo fixtures (works, crews, talent, applications)
 │  │     ├─ stores/          reactive state over localStorage
-│  │     │  ├─ store.ts      user session, member registry, toast
-│  │     │  ├─ market.ts     board: posts, applications, awards, crews, saves
-│  │     │  └─ people.ts     directory selector joining market + members
+│  │     │  ├─ localStore.ts tiny localStorage store helper
+│  │     │  ├─ session.ts    signed-in user session
+│  │     │  ├─ members.ts    profiles created in this browser
+│  │     │  ├─ toast.ts      transient toast message
+│  │     │  ├─ board.ts      board: posts, applications, awards, crews, saves
+│  │     │  └─ people.ts     directory selector joining board + members
 │  │     ├─ utils/           small stateless helpers
-│  │     │  ├─ head.ts       page-head photo → --head-img custom property
-│  │     │  ├─ img.ts        image URL helpers
-│  │     │  └─ next.ts       safe internal ?next= parsing
+│  │     │  ├─ pageHead.ts   page-head photo → --head-img custom property
+│  │     │  ├─ responsiveImage.ts  responsive srcset for CDN photos
+│  │     │  └─ safeNext.ts   safe internal ?next= parsing
 │  │     └─ hooks/
 │  │        └─ usePresence.ts mount-through-exit helper
 │  ├─ public/                favicon + self-hosted woff2 fonts
@@ -72,7 +74,7 @@ pages ──▶ components ──▶ stores ──▶ domain
 
 | Layer | May import | Must not import |
 |---|---|---|
-| `lib/domain/` | domain siblings (`./works`, `./profile`, `./time`) | React, stores, components, pages |
+| `lib/domain/` | domain siblings (`./boardModel`, `./profile`, `./time`) | React, stores, components, pages |
 | `lib/stores/` | React, `lib/domain/*`, sibling stores | components, pages |
 | `lib/utils/` | React types only where needed | domain, stores, components, pages |
 | `lib/hooks/` | React | domain, stores, components, pages |
@@ -85,7 +87,7 @@ Rules of thumb:
 - **Domain is pure.** No hooks, no `localStorage`, no JSX. If it needs React
   state it belongs in `stores/`.
 - **Seeds are read-only fixtures.** `domain/seeds/*` never reads or writes
-  visitor state; `stores/market.ts` layers what the browser did on top of them.
+  visitor state; `stores/board.ts` layers what the browser did on top of them.
 - **One route, one page file.** Cross-page pieces live in `components/`.
 - **No page imports another page.** Shared UI moves down into `components/`.
 
@@ -95,25 +97,25 @@ Rules of thumb:
 2. `App.tsx` calls `renderRoute(path)` to pick a page, applies the member gate
    to non-public routes, and sets `document.title`.
 3. Pages read state from `lib/stores/*` hooks and render `components/*`.
-4. `stores/market.ts` merges `domain/seeds/*` with the browser's `localStorage`
+4. `stores/board.ts` merges `domain/seeds/*` with the browser's `localStorage`
    state and writes mutations back atomically.
 
 Persistence keys:
 
 | Key | Owner | Contents |
 |---|---|---|
-| `ypc.market.v2` | `stores/market.ts` | posted briefs, crews, applications, awards, saves, invites, joins |
-| `ypc.members.v1` | `stores/store.ts` | profiles created in this browser |
-| `ypc.user.v1` | `stores/store.ts` | currently signed-in user |
-| `ypc.toast` | `stores/store.ts` | in-memory only (not persisted) |
+| `ypc.market.v2` | `stores/board.ts` | posted briefs, crews, applications, awards, saves, invites, joins (key name kept for saved-board compatibility) |
+| `ypc.members.v1` | `stores/members.ts` | profiles created in this browser |
+| `ypc.user.v1` | `stores/session.ts` | currently signed-in user |
+| `ypc.toast` | `stores/toast.ts` | in-memory only (not persisted) |
 
 ## Styles
 
 - Import order is cascade order, set once in `src/index.css`:
-  `tailwindcss` → `fonts` → `base` → `components` → `pages` → `market`.
-- `styles/market.css` is a barrel over `styles/market/{board,detail,responsive,brief,profile}.css`.
-  The five slices are contiguous ranges of the old single file and must be
-  imported in that order.
+  `tailwindcss` → `fonts` → `base` → `components` → `pages` → `board` →
+  `detail` → `board-responsive` → `brief-talent` → `profile`.
+- The five board stylesheets are contiguous slices of what used to be one
+  stylesheet and must be imported in that order.
 - Tokens live only in `base.css`. Components consume tokens; they do not
   redefine them. See `DESIGN.md` for the rules behind each token.
 
@@ -123,12 +125,12 @@ Persistence keys:
 |---|---|---|
 | a route / page | `pages/<Name>.tsx` | `App.tsx` (`renderRoute`, `TITLES`), route table in `README.md` |
 | a shared widget | `components/<Name>.tsx` | — |
-| a field on a brief, crew or person | `lib/domain/works.ts` (type) | seeds, `stores/market.ts` input type, forms |
+| a field on a brief, crew or person | `lib/domain/boardModel.ts` (type) | seeds, `stores/board.ts` input type, forms |
 | a demo row | `lib/domain/seeds/<kind>.ts` | — |
 | reactive state | `lib/stores/<name>.ts` | localStorage key, document it above |
 | a stateless helper | `lib/utils/<name>.ts` | — |
 | a React hook | `lib/hooks/use<Name>.ts` | — |
-| board/detail/talent CSS | the matching `styles/market/*.css` slice | — |
+| board/detail/talent CSS | `styles/board.css`, `detail.css`, `brief-talent.css` | — |
 | other page CSS | `styles/pages.css` | — |
 
 ## Checks

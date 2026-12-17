@@ -70,7 +70,7 @@
   --radius: 2px;
   --radius-card: 12px;
   /* The step between a control (2px) and a card (12px): a row or an inline
-     alert nested inside a card. It is defined because two panels in market.css
+     alert nested inside a card. It is defined because two panels in brief-talent.css
      asked for it and the token did not exist — the declaration was dropped as
      invalid and both rendered square while every sibling had 2px. */
   --radius-sm: 4px;

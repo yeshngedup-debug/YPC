@@ -1,5 +1,5 @@
 import type { Certificate, CvDoc } from "../profile";
-import type { Talent } from "../works";
+import type { Talent } from "../boardModel";
 
 /* ---------------------------------------------------------- talent directory
    People a poster can read and pick directly. Not every brief gets a good

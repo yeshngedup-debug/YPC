@@ -69,9 +69,9 @@ recommendation. On a phone they are the smallest tappable thing on the page.
 
 ## T-B · No loading state exists anywhere, by construction
 
-**What.** Neither market grid has a skeleton or spinner.
+**What.** Neither board grid has a skeleton or spinner.
 
-**Why.** This is currently correct, not a bug: `useMarket` (`src/lib/stores/market.ts`)
+**Why.** This is currently correct, not a bug: `useBoard` (`src/lib/stores/board.ts`)
 hydrates synchronously from `localStorage`, so no frame ever renders without
 data. The debt is latent — if the store becomes async (an API, IndexedDB,
 Supabase), every grid silently ships an empty state where a loading state
@@ -86,12 +86,12 @@ real network is a bug report.
 **Cons.** Nothing to build yet.
 
 **Context.** The invariant is now written down in `DESIGN.md` §5 State matrix:
-`market-empty` means "there are no briefs", never "we do not know yet". When
-`market.ts` gains an `await`, that section becomes the build instruction — add a
-`market-skeleton` that reuses the work-card box metrics so the grid does not jump,
+`board-empty` means "there are no briefs", never "we do not know yet". When
+`board.ts` gains an `await`, that section becomes the build instruction — add a
+`board-skeleton` that reuses the work-card box metrics so the grid does not jump,
 carrying `aria-busy` and honouring `--t-4` plus reduce-motion.
 
-**Depends on.** Any decision to move `market.ts` off synchronous storage.
+**Depends on.** Any decision to move `board.ts` off synchronous storage.
 
 ---
 
