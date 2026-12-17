@@ -1,0 +1,1137 @@
+/* --------------------------------------------------------- member wall */
+.gate {
+  min-height: 66vh;
+  display: grid;
+  align-items: center;
+  padding-block: clamp(56px, 8vw, 104px);
+}
+.gate .page-head__lead {
+  max-width: 56ch;
+}
+.gate-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 6px;
+}
+.gate-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  margin-top: 30px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+  width: min(100%, 560px);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted-2);
+}
+.gate-facts span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.gate-facts span::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--flare);
+  flex: none;
+}
+
+@media (max-width: 620px) {
+  .gate {
+    min-height: 0;
+    padding-block: 56px 64px;
+  }
+  .gate .btn {
+    flex: 1 1 100%;
+  }
+}
+
+/* ------------------------------------------------ brief: applications */
+.app-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.app-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: rgba(21, 21, 24, 0.4);
+  transition: border-color var(--t-2) var(--ease-2);
+}
+.app-row.is-picked {
+  border-color: rgba(255, 90, 31, 0.45);
+  background: rgba(255, 90, 31, 0.06);
+}
+.app-row .avatar {
+  margin-top: 2px;
+}
+.app-row__body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.app-row__top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.app-row__top b {
+  font-size: 14px;
+  color: var(--bone);
+}
+.app-row__note {
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--bone-2);
+}
+.app-row__plan {
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+.app-row__plan b {
+  color: var(--volt);
+  font-weight: 600;
+}
+.app-row > .btn {
+  flex: none;
+  align-self: center;
+}
+
+/* ------------------------------------------------------ brief: best fits */
+.fit-list {
+  display: flex;
+  flex-direction: column;
+}
+.fit-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+}
+.fit-row:last-child {
+  border-bottom: 0;
+}
+.fit-row__body {
+  flex: 1;
+  min-width: 0;
+}
+.fit-row__top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.fit-row__top b {
+  font-size: 14px;
+  color: var(--bone);
+}
+.fit-row__sub {
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--muted);
+  margin-top: 4px;
+}
+.fit-row > .btn {
+  flex: none;
+  align-self: center;
+}
+
+/* -------------------------------------------------------- brief: apply form */
+.apply-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.apply-form .input {
+  margin-bottom: 4px;
+}
+.apply-toggle {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+.apply-toggle .chip {
+  flex: 1;
+}
+.apply-error {
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--bone);
+  background: rgba(255, 90, 31, 0.12);
+  border: 1px solid rgba(255, 90, 31, 0.4);
+  border-radius: var(--radius-sm);
+  padding: 8px 10px;
+}
+
+@media (max-width: 620px) {
+  .app-row,
+  .fit-row {
+    flex-wrap: wrap;
+  }
+  .app-row > .btn,
+  .fit-row > .btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+/* ------------------------------------------------------ talent directory
+   A card is a fixed-height two-sided plate. The front is the scan — who they
+   are, what they do, what they charge. The back is the evidence — the same
+   person's rate, the paperwork, and the brief they already fit. Both faces
+   share one footprint, so turning a card never moves the grid; the height is
+   explicit rather than derived from content, so every row is equal at any
+   column count, on a phone as well as a desktop. */
+
+/* Teaches the turn before anyone has to guess at it. */
+.board-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  margin: 14px 0 16px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  color: var(--muted-2);
+}
+.board-note svg {
+  flex: none;
+  margin-top: 2px;
+  color: var(--flare);
+}
+
+/* ------------------------------------------------------------ talent cards
+   A directory card reads as a poster: a name in flare, the three numbers a
+   poster compares, then a portrait plate and one way in. Turned over it is the
+   same person as a bone-backed dossier: identity over the plate, then about
+   and proof on two reads.
+   ------------------------------------------------------------------------- */
+
+.talent-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 18px;
+  /* The floor is set by the narrowest 4-up column (~290px), where the About
+     read needs one more line than it does at 1440. Staying at 430px there
+     pushed the last CV row under the sheet's edge. */
+  --talent-h: clamp(446px, 30vw, 470px);
+}
+
+.talent-card {
+  position: relative;
+  height: var(--talent-h);
+  perspective: 1400px;
+  cursor: pointer;
+  /* The lift is a movement clock, not a colour fade: 340ms lets the plate rise
+     without feeling like it is being dragged. */
+  transition: transform var(--t-3) var(--ease);
+}
+.talent-card:hover {
+  transform: translateY(-4px);
+}
+.talent-card:active {
+  transform: translateY(-1px) scale(0.996);
+  transition-duration: var(--t-1);
+}
+
+.talent-card__inner {
+  position: relative;
+  height: 100%;
+  transform-style: preserve-3d;
+  /* Long enough to read as a turn, not a fade, and eased so the plate settles
+     into its second face instead of stopping dead. */
+  transition: transform 620ms var(--ease);
+}
+.talent-card[data-flipped="true"] .talent-card__inner {
+  transform: rotateY(180deg);
+}
+
+/* ---- choreography of the turn
+   The plate is the movement; its contents arrive after it has mostly landed.
+   While the card is face down the front copy steps aside, so turning it back
+   up re-settles the poster instead of snapping stale pixels into place. */
+.talent-card__bar,
+.talent-card__head > *,
+.talent-card__stats,
+.talent-card__media,
+.talent-card__backhead > *:not(.talent-card__ghost),
+.talent-card__panel > * {
+  transition:
+    opacity 300ms var(--ease),
+    transform 420ms var(--ease);
+}
+.talent-card[data-flipped="true"] .talent-card__bar,
+.talent-card[data-flipped="true"] .talent-card__head > *,
+.talent-card[data-flipped="true"] .talent-card__stats,
+.talent-card[data-flipped="true"] .talent-card__media {
+  opacity: 0;
+  transform: translateY(-6px);
+}
+.talent-card__backhead > *:not(.talent-card__ghost),
+.talent-card__panel > * {
+  opacity: 0;
+  transform: translateY(9px);
+}
+.talent-card[data-flipped="true"] .talent-card__backhead > *:not(.talent-card__ghost),
+.talent-card[data-flipped="true"] .talent-card__panel > * {
+  opacity: 1;
+  transform: none;
+}
+/* 240ms is just past the halfway point of the turn; each line lands 55ms after
+   the one above it, so the dossier assembles from the name down. */
+.talent-card[data-flipped="true"] .talent-card__backhead > :nth-child(2) {
+  transition-delay: 240ms;
+}
+.talent-card[data-flipped="true"] .talent-card__backhead > :nth-child(3) {
+  transition-delay: 290ms;
+}
+.talent-card[data-flipped="true"] .talent-card__backhead > :nth-child(4) {
+  transition-delay: 335ms;
+}
+.talent-card[data-flipped="true"] .talent-card__backhead > :nth-child(5) {
+  transition-delay: 370ms;
+}
+.talent-card[data-flipped="true"] .talent-card__backhead > :nth-child(6) {
+  transition-delay: 400ms;
+}
+.talent-card[data-flipped="true"] .talent-card__backhead > :nth-child(7) {
+  transition-delay: 425ms;
+}
+.talent-card[data-flipped="true"] .talent-card__panel > :nth-child(1) {
+  transition-delay: 300ms;
+}
+.talent-card[data-flipped="true"] .talent-card__panel > :nth-child(2) {
+  transition-delay: 360ms;
+}
+.talent-card[data-flipped="true"] .talent-card__panel > :nth-child(3) {
+  transition-delay: 430ms;
+}
+
+.talent-card__face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  background: var(--ink);
+  box-shadow:
+    0 30px 60px -46px rgba(0, 0, 0, 0.95),
+    inset 0 1px 0 rgba(243, 239, 230, 0.04);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transition:
+    border-color var(--t-2) var(--ease-2),
+    box-shadow var(--t-3) var(--ease);
+}
+.talent-card:hover .talent-card__face {
+  border-color: var(--line-2);
+  box-shadow:
+    0 34px 70px -44px rgba(0, 0, 0, 1),
+    inset 0 1px 0 rgba(243, 239, 230, 0.06);
+}
+
+/* ---- front: the poster */
+.talent-card__face--front {
+  gap: 0;
+  padding: 0;
+  /* The lower layer is the plate's own light: an orange spill rising from the
+     foot, over a grey that darkens toward the edge. */
+  background:
+    radial-gradient(120% 72% at 50% 106%, rgba(255, 90, 31, 0.12), transparent 62%),
+    linear-gradient(180deg, #19191e 0%, #111114 62%, var(--asphalt) 100%);
+}
+/* The cursor flare is its own layer so it can be dark at rest: a card nobody is
+   pointing at should not look lit. --mx/--my come from the pointer handler. */
+.talent-card__face--front::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: radial-gradient(
+    320px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(255, 90, 31, 0.18),
+    transparent 66%
+  );
+  opacity: 0;
+  transition: opacity var(--t-3) var(--ease);
+  pointer-events: none;
+}
+.talent-card:hover .talent-card__face--front::before {
+  opacity: 1;
+}
+/* Everything sits above that light. */
+.talent-card__bar,
+.talent-card__head,
+.talent-card__stats {
+  position: relative;
+  z-index: 1;
+}
+
+.talent-card__bar {
+  padding: 13px 18px 0;
+}
+.talent-card__kicker {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted-2);
+}
+
+.talent-card__head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 9px 18px 0;
+  text-align: center;
+}
+.talent-card__name {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  flex-wrap: wrap;
+  max-width: 100%;
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(21px, 1.2vw + 12px, 26px);
+  font-weight: 400;
+  line-height: 1.02;
+  letter-spacing: 0.015em;
+  text-transform: uppercase;
+  /* The name used to be flare with an orange glow, permanently. Thirteen cards
+     on screen meant thirteen accent-coloured headlines: the same failure the
+     board fixed when it stopped tinting category pills, and a breach of §1 —
+     flare is the action colour, and a person's name is not an action. It now
+     behaves like .work-card__title: bone at rest, flare on the one card under
+     the pointer. The glow went with it; a text-shadow is paint, and §3 spends
+     the animation budget on transform and opacity only. */
+  color: var(--bone);
+  transition: color var(--t-2) var(--ease-2);
+}
+.talent-card:hover .talent-card__name,
+.talent-card:focus-within .talent-card__name {
+  color: var(--flare);
+}
+.talent-card__role {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--bone-2);
+}
+/* Three skills do not fit one line: "Product design · Responsive design ·
+   Design systems" measures 392px in the 279px the card gives it, and the
+   single-line ellipsis cut six of the twelve people mid-word. Two lines hold
+   the full set, so the front reads as a complete list rather than a broken
+   string. The plate below absorbs the extra line. */
+.talent-card__skills {
+  max-width: 100%;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.5;
+  letter-spacing: 0.03em;
+  color: var(--muted-2);
+}
+
+/* Three numbers, divided like the reference: value over a tiny label. */
+.talent-card__stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 13px 18px 0;
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+/* Three numbers, divided like the reference: value over a tiny label. The DOM
+   keeps dt before dd — the label describes the value — and the flex order
+   puts the number on top where the eye expects it. */
+.talent-card__stats > div {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 3px;
+  min-width: 0;
+  /* 7px of side padding left the label column at 79px, and "rate / day" needs
+     82px at 12px mono — so every card in the grid read "RATE / D…". */
+  padding: 0 5px;
+  text-align: center;
+}
+.talent-card__stats > div + div {
+  border-left: 1px solid var(--line);
+}
+.talent-card__stats dd {
+  overflow: hidden;
+  margin: 0;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.2;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--bone);
+}
+/* Availability reads before it is read: a volt dot for open, a dead one for
+   the rest. The rate and district carry no lamp. */
+.talent-card__status::before {
+  content: "";
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  margin-right: 5px;
+  border-radius: 50%;
+  vertical-align: 1px;
+  background: var(--muted-2);
+  opacity: 0.55;
+}
+/* The lamp is the fill, not a halo. A zero-offset glow is a second signal for
+   the same fact, and here the fact is already written in words beside the dot —
+   "Open" sits in the same row. The crew seat dot keeps its halo (see
+   .seat-dot.is-open): there the dot is the only tell, so the glow carries the
+   state alone. Two lamps, one rule: a halo only where nothing else says it. */
+.talent-card__status.is-open::before {
+  background: var(--volt);
+  opacity: 1;
+}
+.talent-card__stats dt {
+  overflow: hidden;
+  font-family: var(--font-mono);
+  /* It was dropped to 11px to stop "rate / day" outgrowing its column, which
+     put the only caption on the card under the 12px floor. The 5px cell padding
+     since widened the label column to 83px, so the label holds at 12px with
+     0.04em tracking instead — still clear of the edge, and no smaller than the
+     rest of the system. */
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--muted-2);
+}
+
+/* The plate under the numbers: a full-bleed portrait when there is one, a
+   monogram medallion when there is not, and the way in at its foot. */
+.talent-card__media {
+  position: relative;
+  flex: 1;
+  display: grid;
+  justify-items: center;
+  align-items: end;
+  min-height: 0;
+  margin-top: 4px;
+  padding-bottom: 44px;
+  overflow: hidden;
+}
+.talent-card__media::before {
+  content: "";
+  position: absolute;
+  top: 56%;
+  left: 50%;
+  width: min(96%, 340px);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 90, 31, 0.2), rgba(255, 90, 31, 0) 70%);
+  pointer-events: none;
+}
+/* Fades the plate into the card so the pill sits on a stable ground. */
+.talent-card__media::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 86px;
+  background: linear-gradient(180deg, transparent, rgba(13, 13, 15, 0.92));
+  pointer-events: none;
+}
+.talent-card__photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+  filter: grayscale(1) contrast(1.08) brightness(0.92);
+  /* The plate has no frame, so the portrait's top edge would cut a hard line
+     under the numbers. Two dozen pixels of fade lets it come out of the card. */
+  -webkit-mask-image: linear-gradient(180deg, transparent 0, var(--ink-0) 26px);
+  mask-image: linear-gradient(180deg, transparent 0, var(--ink-0) 26px);
+  transition:
+    filter var(--t-4) var(--ease),
+    transform var(--t-4) var(--ease);
+}
+.talent-card:hover .talent-card__photo {
+  transform: scale(1.03);
+  filter: grayscale(0.2) contrast(1.05) brightness(0.98);
+}
+/* The photo already lifts on hover; the monogram is the same plate without a
+   portrait, so it should answer the pointer the same way. */
+.talent-card:hover .talent-card__monogram {
+  transform: translateY(-5px) scale(1.015);
+}
+.talent-card__monogram {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  /* A 214px disc inside a 316px card left 40px of dead plate between the ring
+     and the card edge, and the grid read as twelve identical records. 190px
+     keeps the portrait weight and hands the space back to the name. */
+  width: clamp(148px, 13vw, 190px);
+  aspect-ratio: 1;
+  border: 1px solid rgba(243, 239, 230, 0.16);
+  border-radius: 50%;
+  background: radial-gradient(120% 120% at 50% 14%, var(--ink-5) 0%, #1b1b20 52%, #111114 100%);
+  box-shadow:
+    0 30px 56px -28px rgba(0, 0, 0, 0.98),
+    inset 0 1px 0 rgba(243, 239, 230, 0.1);
+  outline: 7px solid rgba(243, 239, 230, 0.03);
+  font-family: var(--font-display);
+  font-size: clamp(54px, 5vw, 78px);
+  letter-spacing: 0.04em;
+  color: rgba(243, 239, 230, 0.86);
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.7);
+  transition:
+    transform var(--t-3) var(--ease),
+    color var(--t-2) var(--ease);
+}
+/* A hairline orbit with one flare arc. It turns once a minute, so it reads as
+   light on the plate rather than as a loading spinner. Held still until the
+   card is near the viewport (`.is-near`, set by the grid's observer): thirteen
+   cards rotating a conic gradient are thirteen paints a frame for rings nobody
+   is looking at. */
+.talent-card__monogram::before {
+  content: "";
+  position: absolute;
+  inset: -15px;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg 326deg,
+    rgba(255, 90, 31, 0.85) 344deg,
+    transparent 360deg
+  );
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 1.5px), var(--ink-0) calc(100% - 1px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 1.5px), var(--ink-0) calc(100% - 1px));
+  animation: talent-orbit 48s linear infinite;
+  animation-play-state: paused;
+  pointer-events: none;
+}
+.talent-card.is-near .talent-card__monogram::before {
+  animation-play-state: running;
+}
+.talent-card__monogram::after {
+  content: "";
+  position: absolute;
+  inset: -15px;
+  border: 1px solid rgba(243, 239, 230, 0.09);
+  border-radius: 50%;
+  pointer-events: none;
+}
+@keyframes talent-orbit {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.talent-card:hover .talent-card__monogram {
+  transform: translateY(-2px);
+  color: var(--bone);
+}
+
+/* Twelve identical orange pills, one per card, said the same three words
+   louder than any name on the page — a primary button repeated into
+   wallpaper. The door stays visible, but it is drawn as a quiet plate on the
+   photo and only takes the flare when the card or the button is under the
+   pointer. */
+.talent-card__more {
+  position: absolute;
+  left: 50%;
+  bottom: 15px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 18px;
+  border: 1px solid var(--line-2);
+  border-radius: 99px;
+  background: rgba(13, 13, 15, 0.72);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: var(--bone-2);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transform: translateX(-50%);
+  box-shadow: 0 10px 24px -16px rgba(0, 0, 0, 0.95);
+  transition:
+    background var(--t-1) var(--ease-2),
+    border-color var(--t-1) var(--ease-2),
+    color var(--t-1) var(--ease-2),
+    transform var(--t-2) var(--ease),
+    box-shadow var(--t-2) var(--ease);
+}
+.talent-card:hover .talent-card__more,
+.talent-card__more:focus-visible {
+  border-color: rgba(255, 90, 31, 0.5);
+  color: var(--flare);
+}
+.talent-card__more svg {
+  transition: transform var(--t-4) var(--ease);
+}
+.talent-card__more:hover {
+  border-color: transparent;
+  background: var(--flare);
+  color: var(--flare-ink);
+  transform: translateX(-50%) translateY(-2px);
+  box-shadow:
+    0 16px 30px -12px rgba(255, 90, 31, 0.85),
+    inset 0 1px 0 rgba(255, 255, 255, 0.32);
+}
+.talent-card__more:hover svg {
+  transform: rotate(180deg);
+}
+.talent-card__more:active {
+  transform: translateX(-50%) scale(0.97);
+}
+
+/* The only control that lives outside both faces: it survives the turn, so
+   focus is never dropped, and it never mirrors with the plate. */
+.talent-card__flip {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: 1px solid var(--line-2);
+  border-radius: 50%;
+  background: rgba(21, 21, 24, 0.72);
+  color: var(--muted-2);
+  cursor: pointer;
+  transition:
+    color var(--t-1) var(--ease),
+    border-color var(--t-1) var(--ease),
+    background var(--t-1) var(--ease);
+}
+.talent-card:hover .talent-card__flip {
+  color: var(--bone-2);
+  border-color: var(--line-3);
+  background: rgba(21, 21, 24, 0.9);
+}
+.talent-card__flip svg {
+  transition: transform 520ms var(--ease);
+}
+.talent-card:hover .talent-card__flip svg,
+.talent-card__flip:focus-visible svg {
+  transform: rotate(180deg);
+}
+.talent-card__flip:hover {
+  color: var(--bone);
+}
+.talent-card__flip[aria-expanded="true"] {
+  border-color: rgba(255, 90, 31, 0.55);
+  background: rgba(255, 90, 31, 0.14);
+  color: var(--flare);
+}
+
+/* ---- back: the dossier */
+.talent-card__face--back {
+  gap: 0;
+  padding: 0;
+  transform: rotateY(180deg);
+  background: var(--ink);
+}
+/* a flare rule along the top, so which side you are on reads in a screenshot */
+.talent-card__face--back::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  z-index: 2;
+  height: 2px;
+  background: linear-gradient(90deg, var(--flare), rgba(255, 90, 31, 0));
+}
+
+.talent-card__backhead {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  flex: 0 0 auto;
+  padding: 14px 18px 16px;
+  overflow: hidden;
+  text-align: center;
+}
+.talent-card__ghost {
+  position: absolute;
+  top: -6px;
+  right: -8px;
+  font-family: var(--font-display);
+  font-size: 116px;
+  line-height: 0.8;
+  letter-spacing: 0.02em;
+  color: rgba(243, 239, 230, 0.055);
+  pointer-events: none;
+  user-select: none;
+}
+.talent-card__eyebrow {
+  position: relative;
+  z-index: 1;
+  align-self: flex-start;
+  padding-right: 34px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--flare);
+}
+.talent-card__backhead .talent-card__portrait {
+  position: relative;
+  z-index: 1;
+  width: 62px;
+  height: 62px;
+  margin-top: 2px;
+  border: 2px solid rgba(243, 239, 230, 0.82);
+  background: var(--ink-2);
+  color: var(--bone-2);
+  font-family: var(--font-display);
+  font-size: 18px;
+  letter-spacing: 0.04em;
+  box-shadow:
+    0 0 0 5px rgba(243, 239, 230, 0.05),
+    0 18px 30px -18px rgba(0, 0, 0, 0.95);
+}
+.talent-card__backname {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 19px;
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  color: var(--bone);
+}
+.talent-card__backrole {
+  position: relative;
+  z-index: 1;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.talent-card__ratepill {
+  position: relative;
+  z-index: 1;
+  margin-top: 3px;
+  padding: 5px 13px;
+  border-radius: 99px;
+  background: var(--flare);
+  color: var(--flare-ink);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.talent-card__backmeta {
+  position: relative;
+  z-index: 1;
+  max-width: 100%;
+  overflow: hidden;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--muted-2);
+}
+
+/* Bone panel: the reverse of the dark poster, and the only light surface on
+   the page, so the evidence always looks like a different read. */
+.talent-card__panel {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 0;
+  padding: 12px 16px 13px;
+  background: var(--bone);
+  color: var(--asphalt);
+  overflow: hidden;
+}
+
+.talent-card__tabs {
+  display: flex;
+  gap: 20px;
+  border-bottom: 1px solid rgba(13, 13, 15, 0.14);
+}
+.talent-card__tabs button {
+  position: relative;
+  margin-bottom: -1px;
+  padding: 0 0 7px;
+  border: 0;
+  background: none;
+  color: rgba(13, 13, 15, 0.52);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: color var(--t-1) var(--ease-2);
+}
+/* The selected read is marked by a rule that grows from the left rather than
+   by an instant border, so switching tabs feels like one object moving. */
+.talent-card__tabs button::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: -1px;
+  left: 0;
+  height: 2px;
+  background: var(--flare);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--t-2) var(--ease);
+}
+.talent-card__tabs button:hover {
+  color: var(--asphalt);
+}
+.talent-card__tabs button[aria-pressed="true"] {
+  color: var(--asphalt);
+}
+.talent-card__tabs button[aria-pressed="true"]::after {
+  transform: scaleX(1);
+}
+.talent-card__tabs button span {
+  font-size: 12px;
+  vertical-align: super;
+  color: rgba(13, 13, 15, 0.45);
+}
+
+.talent-card__read {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(13, 13, 15, 0.25) transparent;
+  animation: talent-read 260ms var(--ease);
+}
+/* Never let a line be squeezed to make the column fit: the sheet scrolls
+   instead, so a CV row is either fully there or not on screen at all. */
+.talent-card__read > * {
+  flex: 0 0 auto;
+}
+/* No fill-mode on purpose: once the read has arrived its opacity belongs to the
+   turn choreography again, so flipping the card back can still fade it out. */
+@keyframes talent-read {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.talent-card__read::-webkit-scrollbar {
+  width: 3px;
+}
+.talent-card__read::-webkit-scrollbar-thumb {
+  border-radius: 3px;
+  background: rgba(13, 13, 15, 0.22);
+}
+/* The back is the full read, so nothing is trimmed here: the panel scrolls on
+   the rare profile long enough to need it, and the front's clamp is where the
+   short form lives. */
+.talent-card__about {
+  font-size: 12px;
+  line-height: 1.48;
+  color: rgba(13, 13, 15, 0.78);
+}
+.talent-card__facts {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-top: auto;
+  padding-top: 7px;
+  border-top: 1px solid rgba(13, 13, 15, 0.12);
+}
+.talent-card__facts > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+.talent-card__facts dt {
+  flex: none;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(13, 13, 15, 0.5);
+}
+.talent-card__facts dd {
+  margin: 0;
+  overflow: hidden;
+  font-size: 12px;
+  line-height: 1.3;
+  text-align: right;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--asphalt);
+}
+
+.talent-card__cv {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  overflow: hidden;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.02em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: rgba(13, 13, 15, 0.72);
+}
+.talent-card__cv svg {
+  flex: none;
+  color: rgba(13, 13, 15, 0.5);
+}
+.talent-card__certs {
+  display: grid;
+  gap: 7px;
+}
+.talent-card__certs p {
+  margin: 0;
+}
+.talent-card__certs b {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--asphalt);
+}
+.talent-card__certs span {
+  display: block;
+  margin-top: 1px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.02em;
+  color: rgba(13, 13, 15, 0.55);
+}
+.talent-card__more-certs,
+.talent-card__empty {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.5;
+  color: rgba(13, 13, 15, 0.55);
+}
+/* The proof read usually has room left under the paperwork, so the last thing
+   on the sheet is the full skill list — the one part of the pitch the front
+   only had space to truncate. Pinned to the foot like the facts on About. */
+.talent-card__proofskills {
+  margin-top: auto;
+  padding-top: 6px;
+  border-top: 1px solid rgba(13, 13, 15, 0.12);
+}
+.talent-card__prooflabel {
+  margin: 0 0 5px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(13, 13, 15, 0.45);
+}
+.talent-card__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+  margin: 0;
+}
+.talent-card__tags span {
+  padding: 2px 6px;
+  border: 1px solid rgba(13, 13, 15, 0.16);
+  border-radius: 99px;
+  background: rgba(13, 13, 15, 0.03);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: rgba(13, 13, 15, 0.72);
+}
+/* The overflow counter is a note, not another skill, so it drops its pill. */
+.talent-card__tags-more {
+  padding-right: 0;
+  border-color: transparent;
+  background: none;
+  color: rgba(13, 13, 15, 0.45);
+}
+
+.talent-card__backfoot {
+  margin-top: auto;
+  padding-top: 9px;
+  border-top: 1px solid rgba(13, 13, 15, 0.12);
+}
+.talent-card__panel .link-arrow {
+  padding-bottom: 0;
+  border-bottom: 0;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: var(--asphalt);
+}
+.talent-card__panel .link-arrow:hover {
+  color: var(--flare-lo);
+}
+.talent-card__nofit {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.5;
+  letter-spacing: 0.03em;
+  color: rgba(13, 13, 15, 0.55);
+}
+

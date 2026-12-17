@@ -1,0 +1,49 @@
+/* ------------------------------------------------------------------
+   Self-hosted Latin subsets. Four files, ~95 KB total, served from our
+   own origin: no third-party connection on the critical path, no
+   render-blocking cross-origin stylesheet, and only the two Barlow
+   weights the design actually uses (400 body, 600 emphasis).
+   Anton and JetBrains Mono are single files each. Licences: OFL.
+   ------------------------------------------------------------------ */
+
+@font-face {
+  font-family: "Anton";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/anton-400.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Barlow";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/barlow-400.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Barlow";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/fonts/barlow-600.woff2") format("woff2");
+}
+
+/* 500 and 700 resolve to the same variable file from the upstream CDN, so
+   declare two faces over one binary: the browser fetches it once. */
+@font-face {
+  font-family: "JetBrains Mono";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/fonts/jetbrainsmono.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/fonts/jetbrainsmono.woff2") format("woff2");
+}

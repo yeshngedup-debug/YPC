@@ -10,13 +10,48 @@
     />
     <meta name="theme-color" content="#0d0d0f" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="preconnect" href="https://images.unsplash.com" />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap"
-      rel="stylesheet"
-    />
+
+    <!-- Fonts are self-hosted (src/styles/fonts.css). Preload only the two that
+         paint in the first viewport: the display face and body text. -->
+    <link rel="preload" href="/fonts/anton-400.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin />
+
+    <!-- Scroll-reveal is opt-in. Content is visible by default; the animation
+         only turns on when the browser can actually run it, so a failed bundle,
+         a disabled script or a crawler never sees a blank page. -->
+    <script>
+      (function (d, w) {
+        var h = d.documentElement;
+
+        /* Capture mode. `?static` is what a screenshot run or a shared link
+           asks for: every reveal is already settled, so the frame never lands
+           mid-transition. The flag then leaves the address bar, otherwise it
+           would ride along in the next link the visitor shares, or survive a
+           reload that no longer means "capture". */
+        if (/[?&]static(?:=[^&]*)?(?=&|$)/.test(w.location.search)) {
+          var qs = w.location.search.replace(/[?&]static(?:=[^&]*)?(?=&|$)/, "");
+          if (qs === "?") qs = "";
+          else if (qs.charAt(0) === "&") qs = "?" + qs.slice(1);
+          if (w.history && w.history.replaceState) {
+            w.history.replaceState(null, "", w.location.pathname + qs + w.location.hash);
+          }
+          return;
+        }
+
+        if (!("IntersectionObserver" in w)) return;
+        if (w.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        h.classList.add("js-reveal");
+        /* A thrown module leaves the waiting content at opacity:0 forever, so a
+           single uncaught error gives the whole page back. Nothing here runs on
+           a timer any more: a global 4s switch-off also killed the animation
+           for every block that had not been scrolled to yet. The failsafe for
+           a block already on screen lives in Reveal, where it can tell which
+           block it is rescuing. */
+        w.addEventListener("error", function () {
+          h.classList.remove("js-reveal");
+        });
+      })(document, window);
+    </script>
   </head>
   <body>
     <div id="root"></div>
