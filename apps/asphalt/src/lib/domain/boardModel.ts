@@ -86,7 +86,7 @@ export interface Work {
 
 export type CrewKind = "crew" | "startup";
 
-export interface CrewMember {
+interface CrewMember {
   name: string;
   role: string;
   lead?: boolean;
@@ -137,7 +137,7 @@ export const pexels = (id: number, w = 900) =>
   `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=${w}`;
 
 /** Card photo per brief category, used when a poster did not choose one. */
-export const CATEGORY_COVER: Record<WorkCategory, string> = {
+const CATEGORY_COVER: Record<WorkCategory, string> = {
   website: pexels(31071253),
   design: pexels(7315755),
   brand: pexels(6634458),
@@ -148,7 +148,7 @@ export const CATEGORY_COVER: Record<WorkCategory, string> = {
 };
 
 /** Card photo per crew kind, used when a crew was started without one. */
-export const KIND_COVER: Record<CrewKind, string> = {
+const KIND_COVER: Record<CrewKind, string> = {
   crew: pexels(6326260),
   startup: pexels(41369948),
 };

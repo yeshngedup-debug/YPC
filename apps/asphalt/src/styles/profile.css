@@ -289,11 +289,6 @@
 }
 
 /* avatar sizes the profile and directory use */
-.avatar--md {
-  width: 56px;
-  height: 56px;
-  font-size: 15px;
-}
 .avatar--lg {
   width: 42px;
   height: 42px;
@@ -413,7 +408,6 @@
 @media (hover: none) {
   .btn:hover .btn__arw,
   .link-arrow:hover .link-arrow__arw,
-  .mosaic__item:hover img,
   .work-card:hover,
   .crew-card:hover,
   .talent-card:hover,

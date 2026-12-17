@@ -84,7 +84,7 @@ function withMembers(crews: Crew[], joined: Record<string, string>): Crew[] {
 
 /* ------------------------------------------------------------------ input */
 
-export interface WorkInput {
+interface WorkInput {
   title: string;
   category: WorkCategory;
   org: string;
@@ -102,7 +102,7 @@ export interface WorkInput {
   dueAt: string;
 }
 
-export interface CrewInput {
+interface CrewInput {
   name: string;
   kind: CrewKind;
   tagline: string;
@@ -113,7 +113,7 @@ export interface CrewInput {
   seats: number;
 }
 
-export interface ApplyInput {
+interface ApplyInput {
   kind: "person" | "crew";
   /** signed-in member writing the application */
   by: string;

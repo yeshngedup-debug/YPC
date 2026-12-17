@@ -1,7 +1,7 @@
 import { useSyncExternalStore } from "react";
 import { makeStore } from "./localStore";
 
-export interface ToastMsg {
+interface ToastMsg {
   id: number;
   msg: string;
 }

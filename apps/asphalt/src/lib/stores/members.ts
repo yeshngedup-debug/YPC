@@ -25,7 +25,7 @@ export interface Member {
   verifiedAt?: string;
 }
 
-export interface SignUpInput {
+interface SignUpInput {
   name: string;
   email: string;
   role?: string;

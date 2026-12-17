@@ -37,6 +37,7 @@ YPC/
 │  │     ├─ router.tsx       RouterProvider, useRouter, Link, matchPath
 │  │     ├─ brand.ts         brand copy (YPC)
 │  │     ├─ images.ts        page-head photos (IMG)
+│  │     ├─ steps.ts         three-step loop copy (STEPS)
 │  │     ├─ domain/          pure model + rules, no React
 │  │     │  ├─ boardModel.ts types, taxonomy, covers, formatters, fitOf
 │  │     │  ├─ profile.ts    Certificate/CvDoc types, image/CV helpers
@@ -51,9 +52,12 @@ YPC/
 │  │     │  ├─ board.ts      board: posts, applications, awards, crews, saves
 │  │     │  └─ people.ts     directory selector joining board + members
 │  │     ├─ utils/           small stateless helpers
+│  │     │  ├─ email.ts      shared email-address pattern (EMAIL_RE)
 │  │     │  ├─ pageHead.ts   page-head photo → --head-img custom property
 │  │     │  ├─ responsiveImage.ts  responsive srcset for CDN photos
-│  │     │  └─ safeNext.ts   safe internal ?next= parsing
+│  │     │  ├─ safeNext.ts   safe internal ?next= parsing
+│  │     │  ├─ splitList.ts  comma/line/skill list parsers
+│  │     │  └─ uid.ts        session-unique prefixed ids
 │  │     └─ hooks/
 │  │        └─ usePresence.ts mount-through-exit helper
 │  ├─ public/                favicon + self-hosted woff2 fonts

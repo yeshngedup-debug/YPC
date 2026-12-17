@@ -87,15 +87,6 @@
 .take-state .tag {
   justify-self: start;
 }
-.take-team {
-  display: grid;
-  gap: 8px;
-  padding-top: 14px;
-  border-top: 1px solid var(--line);
-}
-.take-team .mono-sm {
-  color: var(--muted);
-}
 
 .btn.is-saved {
   border-color: rgba(255, 178, 122, 0.5);

@@ -13,7 +13,7 @@ export function Avatar({
 }: {
   name: string;
   photo?: string;
-  size?: "md" | "lg" | "xl";
+  size?: "lg" | "xl";
   className?: string;
 }) {
   const cls = ["avatar", size ? `avatar--${size}` : "", className].filter(Boolean).join(" ");

@@ -348,7 +348,7 @@ The scale has four tokens and three literal shapes with a fixed job:
 
 | Shape | Value | Where it is allowed |
 |---|---|---|
-| tile | `1px` | `.mosaic__item` — a tile cut tight against the clip-path mosaic |
+| tile | `1px` | retired with the unused mosaic block — no current user, do not add a new one |
 | `--radius` | `2px` | controls, buttons, panels, inputs |
 | panel | `3px` | the account dropdown `.account__menu` and the thin `.talent-card__read` scrollbar thumb |
 | `--radius-sm` | `4px` | a row or inline alert nested inside a card |

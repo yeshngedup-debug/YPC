@@ -1,12 +1,11 @@
 /*------------------------------------------------------------------
-   Brand copy every page shell renders (name, tagline, location).
+   Brand copy every page shell renders (name, location, founding year).
    ------------------------------------------------------------------ */
 
 export const YPC = {
   name: "YPC",
   full: "YPC",
   slice: "BHUTAN",
-  tagline: "Find Work. Build Teams. Create Startups.",
   founded: "2025",
   city: "Thimphu",
   country: "Bhutan",
