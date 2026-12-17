@@ -309,7 +309,7 @@ export function Profile() {
                         Download
                       </a>
                     )}
-                    <label className="btn btn--flare btn--sm file-pick">
+                    <label className="btn btn--ghost btn--sm file-pick">
                       {cvFile ? "Replace" : "Choose file"}
                       <input type="file" accept=".pdf,.doc,.docx" hidden onChange={pickCv} />
                     </label>
@@ -600,7 +600,7 @@ export function Profile() {
               ) : (
                 <button
                   type="button"
-                  className="btn btn--flare btn--block btn--sm"
+                  className="btn btn--ghost btn--block btn--sm"
                   onClick={submitScreening}
                   disabled={!ready}
                   title={ready ? "Send your profile for screening" : "Photo and CV are needed first"}

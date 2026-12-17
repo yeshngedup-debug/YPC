@@ -102,6 +102,7 @@ export function Talent() {
         .includes(needle);
     });
   }, [people, q, district, onlyVerified]);
+
   // The orbit ring is the only infinite animation on this page, and a card
   // keeps painting it while scrolled away. `is-near` is the only thing that
   // starts it, so a card that never enters the viewport never animates at all.
@@ -150,7 +151,7 @@ export function Talent() {
 
   return (
     <>
-      <section className="page-head page-head--compact" style={headImg(IMG.crews)}>
+      <section className="page-head page-head--compact" style={headImg(IMG.people)}>
         <span className="page-head__ghost" aria-hidden="true">
           People
         </span>

@@ -47,7 +47,7 @@ export function WorkCard({ work, index = 0, compact = false }: WorkCardProps) {
         </Link>
 
         <div className="work-card__top">
-          <span className="tag tag--flare">{cat.label}</span>
+          <span className="tag tag--kind">{cat.label}</span>
           <span className="tag tag--ghost">{MODE_LABEL[work.mode]}</span>
           <button
             type="button"
@@ -85,13 +85,7 @@ export function WorkCard({ work, index = 0, compact = false }: WorkCardProps) {
         </div>
 
         <div className="work-card__foot">
-          <div className="tag-row">
-            {work.skills.slice(0, 2).map((s) => (
-              <span className="tag tag--ghost" key={s}>
-                {s}
-              </span>
-            ))}
-          </div>
+          <p className="work-card__skills">{work.skills.slice(0, 2).join(" · ")}</p>
           {/* The applicant count is a fact about the card, not a second CTA.
               This slot used to hold a link labelled "Apply" that went to the
               same detail page as the title and the media — a third tab stop

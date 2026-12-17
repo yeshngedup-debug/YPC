@@ -25,6 +25,15 @@
   background: rgba(255, 90, 31, 0.12);
   color: var(--flare);
 }
+/* A taxonomy tag — a category, a crew kind, a skill. It answers "what is this",
+   not "what should you do", so it stays neutral. Nine orange pills in one grid
+   read as nine primary actions, which is what made the board look busy. Flare
+   is now spent only on a status ("Picked", "Applied", "Your brief") and on the
+   one action a surface offers. */
+.tag--kind {
+  border-color: var(--line-2);
+  color: var(--bone-2);
+}
 .tag--volt {
   border-color: rgba(255, 178, 122, 0.45);
   background: rgba(255, 178, 122, 0.14);
@@ -107,6 +116,111 @@
   gap: 18px;
 }
 
+/* ------------------------------------------------------- the open slot */
+/* Two cards in a three-column row leave a hole that reads as a grid still
+   loading, not as a design. Where a section has one, the empty cell becomes
+   the action the section is missing — dashed so it is obviously a door and not
+   a card, and full height because it is a grid item like any other. */
+/* The tile is as tall as the cards beside it, and its copy is three lines.
+   Pinned to the top it left two thirds of the cell empty and read as a card
+   still loading; anchored inside, the pitch sits in the optical middle with the
+   door held on a hairline that mirrors the cards' own dividers. */
+.slot-cta {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 22px;
+  height: 100%;
+  padding: 22px;
+  border: 1px dashed var(--line-2);
+  border-radius: var(--radius-card);
+  background: linear-gradient(180deg, rgba(30, 30, 35, 0.28), rgba(21, 21, 24, 0.1));
+  color: var(--bone-2);
+  text-decoration: none;
+  transition:
+    border-color var(--t-2) var(--ease),
+    background var(--t-2) var(--ease),
+    transform var(--t-2) var(--ease);
+}
+.slot-cta:hover {
+  border-color: rgba(255, 90, 31, 0.42);
+  background: linear-gradient(180deg, rgba(255, 90, 31, 0.055), rgba(21, 21, 24, 0.12));
+}
+@media (hover: hover) and (pointer: fine) {
+  .slot-cta:hover {
+    transform: translateY(-2px);
+  }
+}
+.slot-cta__kicker {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted-2);
+}
+.slot-cta__title {
+  margin-top: 10px;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  line-height: 0.98;
+  letter-spacing: 0.005em;
+  text-transform: uppercase;
+  color: var(--bone);
+  transition: color var(--t-2) var(--ease-2);
+}
+.slot-cta:hover .slot-cta__title {
+  color: var(--flare);
+}
+.slot-cta__note {
+  margin-top: 10px;
+  max-width: 30ch;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--bone-2);
+}
+.slot-cta__go {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  align-self: stretch;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--flare);
+}
+.slot-cta__go svg {
+  transition: transform var(--t-2) var(--ease);
+}
+.slot-cta:hover .slot-cta__go svg {
+  transform: translateX(3px);
+}
+/* Between 1100 and 761 the grids go two-up. A lone third tile would then open
+   a row with a hole beside it, so it spans the width and turns into a banner:
+   the pitch on the left, the door held to the right. */
+@media (max-width: 1100px) and (min-width: 761px) {
+  .slot-cta {
+    grid-column: 1 / -1;
+    height: auto;
+    flex-direction: row;
+    align-items: center;
+    gap: 22px;
+    padding: 18px 22px;
+  }
+  .slot-cta__note {
+    max-width: 46ch;
+  }
+  .slot-cta__go {
+    flex: none;
+    align-self: center;
+    margin-left: auto;
+    padding-top: 0;
+    border-top: 0;
+  }
+}
+
 /* ---------------------------------------------------------- work cards */
 .work-card {
   border: 1px solid var(--line);
@@ -143,6 +257,7 @@
 .work-card__top {
   display: flex;
   align-items: center;
+  min-width: 0;
   gap: 6px;
 }
 .work-card__top .save-btn {
@@ -155,6 +270,11 @@
   display: grid;
   place-items: center;
   flex: none;
+  /* The grid track inside a 28px content box holds a 14px glyph, yet the
+     button still reported 8px of scroll overflow — enough to push the card's
+     tag row 7px past its own edge and give every brief card a phantom
+     horizontal scroll. Nothing here is meant to escape the border. */
+  overflow: hidden;
   border: 1px solid var(--line-2);
   border-radius: var(--radius);
   background: transparent;
@@ -194,7 +314,7 @@
 .work-card__org {
   font-family: var(--font-mono);
   font-size: 12px;
-  letter-spacing: 0.09em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--muted);
   margin-top: 7px;
@@ -248,15 +368,22 @@
   justify-content: space-between;
   gap: 10px;
 }
-.work-card__foot .tag-row {
+/* The stack, one quiet line. It used to be two pills, and the pair could not
+   both fit the foot: the second was cut through its own border ("Responsive
+   desi…" beside "✕ 3 applied"). A mono line truncates at a character, which
+   reads as a shorter list rather than as a broken pill, and the two pills up
+   top already carry the category and the hiring mode. */
+.work-card__foot .work-card__skills {
+  flex: 1 1 auto;
   min-width: 0;
   overflow: hidden;
-  flex-wrap: nowrap;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.03em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--muted-2);
 }
-.work-card__foot .tag-row .tag {
-  flex: none;
-}
-.work-card__foot .link-arrow,
 .work-card__foot .tag--taken {
   flex: none;
 }
@@ -438,7 +565,9 @@
 .avatar--sm {
   width: 26px;
   height: 26px;
-  font-size: 11px;
+  /* Two initials fit a 26px plate at the 12px floor: "KD" measures 14.4px in
+     the layout font, so the smallest avatar does not have to break §6. */
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.01em;
   color: var(--bone);
@@ -450,7 +579,12 @@
 }
 .avatar-stack .avatar {
   border: 1.5px solid var(--asphalt);
-  margin-left: -8px;
+  /* -8px left the stack only 18px of each 26px plate, and the next plate's
+     own background painted over the tail of the second initial — the four
+     members of a crew read as "KC PC TK ST". -4px keeps the overlap that says
+     "a stack, not a list" while leaving 22px clear, which is the 14.4px a pair
+     of initials needs at the 12px floor and 7.6px of air around it. */
+  margin-left: -4px;
 }
 .avatar-stack .avatar:first-child {
   margin-left: 0;
@@ -496,6 +630,14 @@
 }
 .market-empty--wide {
   max-width: none;
+}
+.market-empty__body {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+}
+.market-empty--wide > .btn {
+  margin-top: 14px;
 }
 .market-empty__icon {
   width: 46px;
@@ -1380,7 +1522,7 @@
      foot, over a grey that darkens toward the edge. */
   background:
     radial-gradient(120% 72% at 50% 106%, rgba(255, 90, 31, 0.12), transparent 62%),
-    linear-gradient(180deg, #19191e 0%, #111114 62%, #0d0d0f 100%);
+    linear-gradient(180deg, #19191e 0%, #111114 62%, var(--asphalt) 100%);
 }
 /* The cursor flare is its own layer so it can be dark at rest: a card nobody is
    pointing at should not look lit. --mx/--my come from the pointer handler. */
@@ -1443,10 +1585,19 @@
   line-height: 1.02;
   letter-spacing: 0.015em;
   text-transform: uppercase;
+  /* The name used to be flare with an orange glow, permanently. Thirteen cards
+     on screen meant thirteen accent-coloured headlines: the same failure the
+     board fixed when it stopped tinting category pills, and a breach of §1 —
+     flare is the action colour, and a person's name is not an action. It now
+     behaves like .work-card__title: bone at rest, flare on the one card under
+     the pointer. The glow went with it; a text-shadow is paint, and §3 spends
+     the animation budget on transform and opacity only. */
+  color: var(--bone);
+  transition: color var(--t-2) var(--ease-2);
+}
+.talent-card:hover .talent-card__name,
+.talent-card:focus-within .talent-card__name {
   color: var(--flare);
-  /* A tight glow, not a halo: at 26px blur the name lit the whole head area
-     and read as haze behind the card rather than light on the letters. */
-  text-shadow: 0 0 14px rgba(255, 90, 31, 0.3);
 }
 .talent-card__role {
   font-family: var(--font-mono);
@@ -1456,14 +1607,21 @@
   text-transform: uppercase;
   color: var(--bone-2);
 }
+/* Three skills do not fit one line: "Product design · Responsive design ·
+   Design systems" measures 392px in the 279px the card gives it, and the
+   single-line ellipsis cut six of the twelve people mid-word. Two lines hold
+   the full set, so the front reads as a complete list rather than a broken
+   string. The plate below absorbs the extra line. */
 .talent-card__skills {
   max-width: 100%;
   overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
   font-family: var(--font-mono);
   font-size: 12px;
-  letter-spacing: 0.04em;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  line-height: 1.5;
+  letter-spacing: 0.03em;
   color: var(--muted-2);
 }
 
@@ -1484,7 +1642,9 @@
   flex-direction: column-reverse;
   gap: 3px;
   min-width: 0;
-  padding: 0 7px;
+  /* 7px of side padding left the label column at 79px, and "rate / day" needs
+     82px at 12px mono — so every card in the grid read "RATE / D…". */
+  padding: 0 5px;
   text-align: center;
 }
 .talent-card__stats > div + div {
@@ -1513,16 +1673,25 @@
   background: var(--muted-2);
   opacity: 0.55;
 }
+/* The lamp is the fill, not a halo. A zero-offset glow is a second signal for
+   the same fact, and here the fact is already written in words beside the dot —
+   "Open" sits in the same row. The crew seat dot keeps its halo (see
+   .seat-dot.is-open): there the dot is the only tell, so the glow carries the
+   state alone. Two lamps, one rule: a halo only where nothing else says it. */
 .talent-card__status.is-open::before {
   background: var(--volt);
   opacity: 1;
-  box-shadow: 0 0 9px rgba(255, 178, 122, 0.34);
 }
 .talent-card__stats dt {
   overflow: hidden;
   font-family: var(--font-mono);
+  /* It was dropped to 11px to stop "rate / day" outgrowing its column, which
+     put the only caption on the card under the 12px floor. The 5px cell padding
+     since widened the label column to 83px, so the label holds at 12px with
+     0.04em tracking instead — still clear of the edge, and no smaller than the
+     rest of the system. */
   font-size: 12px;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -1573,8 +1742,8 @@
   filter: grayscale(1) contrast(1.08) brightness(0.92);
   /* The plate has no frame, so the portrait's top edge would cut a hard line
      under the numbers. Two dozen pixels of fade lets it come out of the card. */
-  -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 26px);
-  mask-image: linear-gradient(180deg, transparent 0, #000 26px);
+  -webkit-mask-image: linear-gradient(180deg, transparent 0, var(--ink-0) 26px);
+  mask-image: linear-gradient(180deg, transparent 0, var(--ink-0) 26px);
   transition:
     filter var(--t-4) var(--ease),
     transform var(--t-4) var(--ease);
@@ -1583,16 +1752,24 @@
   transform: scale(1.03);
   filter: grayscale(0.2) contrast(1.05) brightness(0.98);
 }
+/* The photo already lifts on hover; the monogram is the same plate without a
+   portrait, so it should answer the pointer the same way. */
+.talent-card:hover .talent-card__monogram {
+  transform: translateY(-5px) scale(1.015);
+}
 .talent-card__monogram {
   position: relative;
   z-index: 1;
   display: grid;
   place-items: center;
-  width: clamp(158px, 14.5vw, 214px);
+  /* A 214px disc inside a 316px card left 40px of dead plate between the ring
+     and the card edge, and the grid read as twelve identical records. 190px
+     keeps the portrait weight and hands the space back to the name. */
+  width: clamp(148px, 13vw, 190px);
   aspect-ratio: 1;
   border: 1px solid rgba(243, 239, 230, 0.16);
   border-radius: 50%;
-  background: radial-gradient(120% 120% at 50% 14%, #34343b 0%, #1b1b20 52%, #111114 100%);
+  background: radial-gradient(120% 120% at 50% 14%, var(--ink-5) 0%, #1b1b20 52%, #111114 100%);
   box-shadow:
     0 30px 56px -28px rgba(0, 0, 0, 0.98),
     inset 0 1px 0 rgba(243, 239, 230, 0.1);
@@ -1622,8 +1799,8 @@
     rgba(255, 90, 31, 0.85) 344deg,
     transparent 360deg
   );
-  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 1.5px), #000 calc(100% - 1px));
-  mask: radial-gradient(farthest-side, transparent calc(100% - 1.5px), #000 calc(100% - 1px));
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 1.5px), var(--ink-0) calc(100% - 1px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 1.5px), var(--ink-0) calc(100% - 1px));
   animation: talent-orbit 48s linear infinite;
   animation-play-state: paused;
   pointer-events: none;
@@ -1649,6 +1826,11 @@
   color: var(--bone);
 }
 
+/* Twelve identical orange pills, one per card, said the same three words
+   louder than any name on the page — a primary button repeated into
+   wallpaper. The door stays visible, but it is drawn as a quiet plate on the
+   photo and only takes the flare when the card or the button is under the
+   pointer. */
 .talent-card__more {
   position: absolute;
   left: 50%;
@@ -1658,10 +1840,12 @@
   align-items: center;
   gap: 7px;
   padding: 8px 18px;
-  border: 0;
+  border: 1px solid var(--line-2);
   border-radius: 99px;
-  background: var(--flare);
-  color: var(--flare-ink);
+  background: rgba(13, 13, 15, 0.72);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: var(--bone-2);
   font-family: var(--font-mono);
   font-size: 12px;
   font-weight: 700;
@@ -1669,19 +1853,26 @@
   text-transform: uppercase;
   cursor: pointer;
   transform: translateX(-50%);
-  box-shadow:
-    0 12px 26px -12px rgba(255, 90, 31, 0.75),
-    inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  box-shadow: 0 10px 24px -16px rgba(0, 0, 0, 0.95);
   transition:
     background var(--t-1) var(--ease-2),
+    border-color var(--t-1) var(--ease-2),
+    color var(--t-1) var(--ease-2),
     transform var(--t-2) var(--ease),
     box-shadow var(--t-2) var(--ease);
+}
+.talent-card:hover .talent-card__more,
+.talent-card__more:focus-visible {
+  border-color: rgba(255, 90, 31, 0.5);
+  color: var(--flare);
 }
 .talent-card__more svg {
   transition: transform var(--t-4) var(--ease);
 }
 .talent-card__more:hover {
-  background: var(--flare-2);
+  border-color: transparent;
+  background: var(--flare);
+  color: var(--flare-ink);
   transform: translateX(-50%) translateY(-2px);
   box-shadow:
     0 16px 30px -12px rgba(255, 90, 31, 0.85),
@@ -2100,7 +2291,7 @@
   color: var(--asphalt);
 }
 .talent-card__panel .link-arrow:hover {
-  color: #a83608;
+  color: var(--flare-lo);
 }
 .talent-card__nofit {
   display: block;
@@ -2442,11 +2633,21 @@
   letter-spacing: 0.08em;
   text-transform: uppercase;
   cursor: pointer;
-  transition: color var(--t-2) var(--ease-2), border-color var(--t-2) var(--ease-2), background var(--t-2) var(--ease-2);
+  transition:
+    color var(--t-2) var(--ease-2),
+    border-color var(--t-2) var(--ease-2),
+    background var(--t-2) var(--ease-2),
+    transform var(--t-1) var(--ease);
 }
 .chip:hover {
   color: var(--bone);
   border-color: var(--line-3);
+}
+/* A chip answers on press. Nothing in the filter row moved between the click
+   and the grid re-filtering, so the row read as static text. */
+.chip:active {
+  transform: scale(0.965);
+  transition-duration: var(--t-1);
 }
 .chip[aria-pressed="true"] {
   color: var(--flare);
@@ -2535,8 +2736,13 @@
     transform: none;
     filter: grayscale(1) contrast(1.08) brightness(0.92);
   }
+  .talent-card:hover .talent-card__more,
   .talent-card__more:hover {
     transform: translateX(-50%);
+    border-color: var(--line-2);
+    background: rgba(13, 13, 15, 0.72);
+    color: var(--bone-2);
+    box-shadow: 0 10px 24px -16px rgba(0, 0, 0, 0.95);
   }
   .talent-card:hover .talent-card__monogram {
     transform: none;

@@ -159,8 +159,10 @@ export function Header() {
                 Sign in
               </Link>
             )}
+            {/* The header persists across every scroll, so its Join control stays
+                neutral: the page's own CTA holds the viewport's one flare (§1). */}
             {!user && (
-              <Link to="/signup" className="btn btn--flare btn--sm">
+              <Link to="/signup" className="btn btn--ghost btn--sm">
                 Join · free
               </Link>
             )}

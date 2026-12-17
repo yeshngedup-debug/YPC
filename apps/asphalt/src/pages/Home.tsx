@@ -115,7 +115,13 @@ export function Home() {
                 )}
               </div>
 
-              <Link to="/works" className="btn btn--flare btn--block">
+              {/* Two solid-flare controls shared the first fold — this one and
+                  the hero's "See open briefs" — and both pointed at the same
+                  board. DESIGN.md §1 allows one per viewport: the hero keeps
+                  the flare because it is the page's action, and the card's door
+                  is drawn as the outline it is, so the card no longer competes
+                  with the button it duplicates. */}
+              <Link to="/works" className="btn btn--ghost btn--block">
                 Browse the board <span className="btn__arw">→</span>
               </Link>
 
@@ -151,10 +157,17 @@ export function Home() {
             <p className="eyebrow">
               <span className="eyebrow__tick" /> How the board works
             </p>
+            {/* The break after "by" used to be left to the wrap, and "clicking
+                first." at 86px needs 856px in a 674px column: it split after
+                "clicking" and left "FIRST." alone on the third line. Three
+                explicit lines keep the sentence intact and hand the final
+                clause — the one that carries the flare — a line of its own. */}
             <h2 className="display d-2" style={{ marginBlock: "14px 16px" }}>
               Nobody wins
               <br />
-              a brief by <span className="flare">clicking first.</span>
+              a brief by
+              <br />
+              <span className="flare">clicking first.</span>
             </h2>
             <p className="lead" style={{ marginBottom: 24 }}>
               A brief is not a ticket that disappears the moment someone touches it. It stays open while
@@ -207,9 +220,11 @@ export function Home() {
         <div className="shell">
           <Reveal className="section-head">
             <div className="section-head__title">
-              <p className="eyebrow">
-                <span className="eyebrow__tick" /> Open now · the work board
-              </p>
+              {/* The eyebrow used to read "Open now · the work board" above a
+                  headline that already says "Real briefs." — a second, quieter
+                  label for the same fact, and the fifth such label on the page.
+                  The section opens on the headline now; the count on the board
+                  itself carries "open", and the filter row carries "only". */}
               <h2 className="display d-2">
                 Real briefs.
                 <br />
@@ -265,9 +280,6 @@ export function Home() {
         <div className="shell">
           <Reveal className="section-head">
             <div className="section-head__title">
-              <p className="eyebrow">
-                <span className="eyebrow__tick" /> Crews &amp; startups
-              </p>
               <h2 className="display d-2">
                 Build a crew.
                 <br />
@@ -286,6 +298,28 @@ export function Home() {
               {openCrews.map((c, i) => (
                 <CrewCard crew={c} index={i} key={c.id} />
               ))}
+              {/* The heading promises "or build your own thing" and the row had
+                  no door for it — two cards left a third of the grid empty. */}
+              {openCrews.length % 3 !== 0 && (
+                <Reveal delay={openCrews.length}>
+                  <Link to="/crews/new" className="slot-cta">
+                    <div>
+                      <p className="slot-cta__kicker">Your own</p>
+                      <p className="slot-cta__title">
+                        Start a crew
+                        <br />
+                        or a startup.
+                      </p>
+                      <p className="slot-cta__note">
+                        A name, a district, a list of who you need. The briefs are already open.
+                      </p>
+                    </div>
+                    <span className="slot-cta__go">
+                      Start one <ArrowRight size={13} />
+                    </span>
+                  </Link>
+                </Reveal>
+              )}
             </div>
           )}
 

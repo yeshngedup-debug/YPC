@@ -93,7 +93,7 @@ export function MyBoard() {
                   on this board works the same without it.
                 </p>
               </div>
-              <Link to="/me/profile" className="btn btn--flare btn--sm">
+              <Link to="/me/profile" className="btn btn--ghost btn--sm">
                 {hasPhoto || hasPapers ? "Finish your profile" : "Add photo and CV"} <ArrowRight size={13} />
               </Link>
             </Reveal>
@@ -171,12 +171,14 @@ export function MyBoard() {
                 <span className="market-empty__icon">
                   <Briefcase size={20} />
                 </span>
-                <h3 className="display d-3">No briefs posted yet.</h3>
-                <p className="body-sm">
-                  If you have work that needs doing, put it on the board. A scoped brief with a budget gets
-                  good applications faster than a round of DMs.
-                </p>
-                <Link to="/works/new" className="btn btn--flare btn--sm" style={{ marginTop: 14 }}>
+                <div className="market-empty__body">
+                  <h3 className="display d-3">No briefs posted yet.</h3>
+                  <p className="body-sm">
+                    If you have work that needs doing, put it on the board. A scoped brief with a budget gets
+                    good applications faster than a round of DMs.
+                  </p>
+                </div>
+                <Link to="/works/new" className="btn btn--ghost btn--sm">
                   Post the first one
                 </Link>
               </Reveal>
@@ -223,12 +225,14 @@ export function MyBoard() {
                 <span className="market-empty__icon">
                   <Send size={20} />
                 </span>
-                <h3 className="display d-3">Nothing applied for yet.</h3>
-                <p className="body-sm">
-                  Open briefs are on the board right now, some scoped for one person, some for a crew. Apply
-                  with a short note and a plan, and it shows up here.
-                </p>
-                <Link to="/works" className="btn btn--flare btn--sm" style={{ marginTop: 14 }}>
+                <div className="market-empty__body">
+                  <h3 className="display d-3">Nothing applied for yet.</h3>
+                  <p className="body-sm">
+                    Open briefs are on the board right now, some scoped for one person, some for a crew. Apply
+                    with a short note and a plan, and it shows up here.
+                  </p>
+                </div>
+                <Link to="/works" className="btn btn--ghost btn--sm">
                   See open briefs
                 </Link>
               </Reveal>
@@ -267,12 +271,14 @@ export function MyBoard() {
                 <span className="market-empty__icon">
                   <Check size={20} />
                 </span>
-                <h3 className="display d-3">Nothing awarded yet.</h3>
-                <p className="body-sm">
-                  A poster reads every application before choosing. Keep your note short and your plan
-                  specific, and the next one is likelier to land.
-                </p>
-                <Link to="/works" className="btn btn--flare btn--sm" style={{ marginTop: 14 }}>
+                <div className="market-empty__body">
+                  <h3 className="display d-3">Nothing awarded yet.</h3>
+                  <p className="body-sm">
+                    A poster reads every application before choosing. Keep your note short and your plan
+                    specific, and the next one is likelier to land.
+                  </p>
+                </div>
+                <Link to="/works" className="btn btn--ghost btn--sm">
                   See open briefs
                 </Link>
               </Reveal>
@@ -317,19 +323,16 @@ export function MyBoard() {
                 <span className="market-empty__icon">
                   <Users size={20} />
                 </span>
-                <h3 className="display d-3">Not in a crew yet.</h3>
-                <p className="body-sm">
-                  Crews take the bigger briefs: the ones scoped for two or three people, and as many as the
-                  crew can handle at once. Join one that needs your skill, or start one and recruit the gap.
-                </p>
-                <div style={{ display: "flex", gap: 10, flexWrap: "wrap", marginTop: 14 }}>
-                  <Link to="/crews" className="btn btn--flare btn--sm">
-                    Browse crews
-                  </Link>
-                  <Link to="/crews/new" className="btn btn--ghost btn--sm">
-                    Start one
-                  </Link>
+                <div className="market-empty__body">
+                  <h3 className="display d-3">Not in a crew yet.</h3>
+                  <p className="body-sm">
+                    Crews take the bigger briefs: the ones scoped for two or three people, and as many as the
+                    crew can handle at once. Join one that needs your skill, or start one from your board.
+                  </p>
                 </div>
+                <Link to="/crews" className="btn btn--ghost btn--sm">
+                  Browse crews
+                </Link>
               </Reveal>
             )}
           </div>

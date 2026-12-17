@@ -10,7 +10,7 @@ import { Avatar } from "../components/Avatar";
 import { VerifiedBadge } from "../components/VerifiedBadge";
 import { WorkCard } from "../components/WorkCard";
 import { Reveal } from "../components/Reveal";
-import { ArrowLeft, ArrowRight, Check, Pin, Send, UserPlus, Users } from "../components/Icons";
+import { ArrowLeft, ArrowRight, Send, UserPlus, Users } from "../components/Icons";
 
 export function CrewDetail({ id }: { id: string }) {
   const { crewById, works, joinCrew, leaveCrew, inviteToCrew, removeInvite, invitesFor } = useMarket();
@@ -279,25 +279,9 @@ export function CrewDetail({ id }: { id: string }) {
                 <span>{isStartup ? "not a contract" : "agreed before work"}</span>
               </div>
 
-              <dl className="rail-card__facts">
-                <div>
-                  <dt>Members</dt>
-                  <dd>{crew.members.length}</dd>
-                </div>
-                <div>
-                  <dt>Seats</dt>
-                  <dd>{crew.seats > 0 ? `${crew.seats} open` : "Full"}</dd>
-                </div>
-                <div>
-                  <dt>District</dt>
-                  <dd>{crew.district}</dd>
-                </div>
-                <div>
-                  <dt>Since</dt>
-                  <dd>{crew.founded}</dd>
-                </div>
-              </dl>
-
+              {/* The hero above already carries the crew's facts and the page's
+                  one flare; the rail repeats only the arrangement and the door,
+                  and its button stays neutral so the two never compete (§1). */}
               {isMember ? (
                 <p className="body-sm" style={{ marginTop: 4 }}>
                   You are in. Open briefs this crew could take are below. A brief is awarded to the crew,
@@ -305,7 +289,7 @@ export function CrewDetail({ id }: { id: string }) {
                 </p>
               ) : (
                 <>
-                  <button className="btn btn--flare btn--block" onClick={join}>
+                  <button className="btn btn--ghost btn--block" onClick={join}>
                     {user ? "Join the crew" : "Create a profile to join"} <ArrowRight size={14} />
                   </button>
                   <p className="mono-sm" style={{ textAlign: "center" }}>
@@ -323,18 +307,6 @@ export function CrewDetail({ id }: { id: string }) {
                 Ask three things: who leads the client conversation, how the invoice splits, and what happens
                 if one person does most of the work. If the answers are vague, the crew is vague.
               </p>
-            </Reveal>
-
-            <Reveal className="take-facts" delay={2}>
-              <div>
-                <Pin size={14} /> {crew.district}
-              </div>
-              <div>
-                <Users size={14} /> {crew.members.length} member{crew.members.length === 1 ? "" : "s"}
-              </div>
-              <div>
-                <Check size={14} /> {isStartup ? "Recruiting co-founders" : "Taking briefs"}
-              </div>
             </Reveal>
           </aside>
         </div>

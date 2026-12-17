@@ -33,9 +33,7 @@ export function CrewCard({ crew, index = 0 }: { crew: Crew; index?: number }) {
         </Link>
 
         <div className="crew-card__top">
-          <span className={`tag ${crew.kind === "startup" ? "tag--volt" : "tag--flare"}`}>
-            {crew.kind === "startup" ? "Startup" : "Crew"}
-          </span>
+          <span className="tag tag--kind">{crew.kind === "startup" ? "Startup" : "Crew"}</span>
           <span className="mono-sm">{crew.district}</span>
         </div>
 

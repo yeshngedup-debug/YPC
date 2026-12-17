@@ -714,6 +714,29 @@ export function WorkDetail({ id }: { id: string }) {
               {related.map((w, i) => (
                 <WorkCard work={w} index={i} key={w.id} />
               ))}
+              {/* A brief is the best prompt for the next one. When the category
+                  runs out before the row does, the empty cell asks the reader
+                  who just read a brief end to end to post their own. */}
+              {related.length < 3 && (
+                <Reveal delay={related.length}>
+                  <Link to="/works/new" className="slot-cta">
+                    <div>
+                      <p className="slot-cta__kicker">Have similar work?</p>
+                      <p className="slot-cta__title">
+                        Post a brief
+                        <br />
+                        like this.
+                      </p>
+                      <p className="slot-cta__note">
+                        Same shape, your brief. Posting is free and every application reaches you.
+                      </p>
+                    </div>
+                    <span className="slot-cta__go">
+                      Post a brief <ArrowRight size={13} />
+                    </span>
+                  </Link>
+                </Reveal>
+              )}
             </div>
           </div>
         </section>

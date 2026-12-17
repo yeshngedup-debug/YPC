@@ -81,6 +81,15 @@
   align-items: flex-start;
   gap: 16px;
   max-width: 860px;
+  /* The head is full-bleed (it carries the photo and the scrim), so this column
+     has to reproduce the shell's inset itself. `margin-inline: auto` centred an
+     860 box inside a 1430 head: the masthead sat at x=285 on a brief and x=325
+     on the board, while the grid it introduces starts at x=55 — every page read
+     with two left axes. Anchoring the left margin to the same expression `.shell`
+     uses gives the head one shared edge with the content below it, and keeps the
+     860px cap as the measure it was meant to be. */
+  margin-left: max(var(--gutter), (100% - var(--shell-w)) / 2);
+  margin-right: var(--gutter);
 }
 
 .page-head__title {
@@ -606,7 +615,10 @@
   display: grid;
   place-items: center;
   font-family: var(--font-mono);
-  font-size: 10.5px;
+  /* Two initials in a 26px plate: 12px is the floor (§6) and two characters
+     measure 14.4px, so the smallest avatar does not have to break the contract.
+     The --sm plate in market.css carries the same size for the same reason. */
+  font-size: 12px;
   color: var(--bone-2);
   flex: none;
   border: 1px solid var(--line);
