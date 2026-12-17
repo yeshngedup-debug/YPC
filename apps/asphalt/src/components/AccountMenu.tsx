@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useRouter } from "../lib/router";
-import { useUser } from "../lib/store";
-import { usePresence } from "../lib/usePresence";
+import { useUser } from "../lib/stores/store";
+import { usePresence } from "../lib/hooks/usePresence";
 import { ArrowUpRight } from "./Icons";
 
 /**

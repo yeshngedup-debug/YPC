@@ -1,5 +1,5 @@
 import { useSyncExternalStore } from "react";
-import type { Certificate, CvDoc } from "./profile";
+import type { Certificate, CvDoc } from "../domain/profile";
 
 export interface User {
   name: string;

@@ -21,7 +21,7 @@ type, orange accent); the brand, copy, briefs and people are original.
 | UI | React 19 + TypeScript (strict) |
 | Styling | Tailwind v4 via `@tailwindcss/vite`, plus hand-written CSS layers |
 | Routing | Small hand-rolled router (`src/lib/router.tsx`) — no dependency |
-| State | `localStorage` + a tiny pub/sub store (`src/lib/store.ts`) |
+| State | `localStorage` + tiny pub/sub stores (`src/lib/stores/`) |
 
 This is an npm workspace. The site lives in `apps/asphalt/` and is published as
 `@ypc/site`; the root scripts proxy to it.
@@ -48,22 +48,33 @@ apps/asphalt/
       base.css           design tokens, reset, typography, buttons, forms
       components.css     header, footer, hero, cards, panels, CTA
       pages.css          per-page layout classes
-      market.css         work board, applications, people, crews
+      market.css         barrel for the five slices in styles/market/
+      market/            board, detail, responsive, brief, profile
     lib/
-      data.ts            page-head images and the YPC brand copy
-      head.ts            page-head photo → `--head-img` custom property
-      works.ts           types, categories, districts, fit scoring, seed briefs,
-                         seed people and seed applications
-      market.ts          board store (applications, awards, crews, invites, saves)
-      usePresence.ts     mount-through-exit helper for menus and toasts
-      next.ts            safe `?next=` parsing for the auth pages
       router.tsx         RouterProvider, useRouter, Link, matchPath
-      store.ts           member registry, signed-in user, toasts
+      content.ts         page-head images (IMG) and the YPC brand copy
+      domain/
+        works.ts         types, categories, districts, formatting, fit scoring
+        profile.ts       Certificate/CvDoc types, photo and CV helpers
+        time.ts          DAY_MS, isoAgo, isoAhead
+        seeds/           SEED_WORKS, SEED_CREWS, SEED_TALENT, SEED_APPLICATIONS
+      stores/
+        market.ts        board store (applications, awards, crews, invites, saves)
+        store.ts         member registry, signed-in user, toasts
+        people.ts        directory selector joining market + members
+      utils/
+        head.ts          page-head photo → `--head-img` custom property
+        img.ts           image URL helpers
+        next.ts          safe `?next=` parsing for the auth pages
+      hooks/
+        usePresence.ts   mount-through-exit helper for menus and toasts
     components/          Header, Footer, Layout, WorkCard, CrewCard,
                          MemberGate, Reveal, Toast, Icons
     pages/               Home, SignUp, Login, Works, WorkDetail, PostWork,
                          Talent, Crews, CreateCrew, CrewDetail, MyBoard
 ```
+
+See `ARCHITECTURE.md` for the layer rules and where new files belong.
 
 ## Design tokens
 
@@ -81,8 +92,8 @@ Defined once in `apps/asphalt/src/styles/base.css`:
 Type: **Anton** for display, **Barlow** for body, **JetBrains Mono** for eyebrows,
 metadata and numerals.
 
-Every page head carries a photo from `IMG` in `lib/data.ts`, handed to the
-section by `headImg()` in `lib/head.ts` as a `--head-img` custom property. One
+Every page head carries a photo from `IMG` in `lib/content.ts`, handed to the
+section by `headImg()` in `lib/utils/head.ts` as a `--head-img` custom property. One
 rule in `pages.css` paints it under a two-axis scrim, heavier on phones, so the
 headline keeps its contrast on any image. Each photo drifts with a slow
 `head-drift` push-in, and a `.scroll-progress` bar in the sticky header tracks
@@ -95,9 +106,10 @@ There is no backend. Everything a visitor does is layered over seed data in
 
 ### Briefs, people and crews
 
-`apps/asphalt/src/lib/works.ts` holds the taxonomy — categories (website,
+`apps/asphalt/src/lib/domain/works.ts` holds the taxonomy — categories (website,
 design, brand identity, mobile app, content & copy, photo & video, startup
-build), durations, the twenty districts — plus three sets of seeds:
+build), durations, the twenty districts — and the scoring helpers. The three
+sets of seeds live beside it in `lib/domain/seeds/`:
 
 - **briefs** written as if posted by local businesses and members, some already
   awarded;
@@ -123,7 +135,7 @@ face on it.
 
 ### The board store
 
-`apps/asphalt/src/lib/market.ts` is a small store over `localStorage` key
+`apps/asphalt/src/lib/stores/market.ts` is a small store over `localStorage` key
 `ypc.market.v2`. It layers what the visitor does on top of the seeds:
 
 - posted briefs and started crews are prepended to the seeds;
@@ -161,7 +173,7 @@ Sign-up writes a profile to a small registry (`ypc.members.v1`) and signs you
 in. Sign-in asks for the email you joined with, looks that profile up and signs
 you in under its saved name — no password, because there is no server to check
 one against. An unknown email says so and offers the sign-up page. Both pages
-honour `?next=` (internal paths only, via `lib/next.ts`, so neither can bounce
+honour `?next=` (internal paths only, via `lib/utils/next.ts`, so neither can bounce
 anyone off-site) and return you to the page that sent you there, with a toast.
 
 The gate check lives in one place, `App.tsx`: `renderRoute()` returns `null` for

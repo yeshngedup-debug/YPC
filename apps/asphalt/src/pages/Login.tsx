@@ -1,9 +1,9 @@
 import { useState, type ChangeEvent, type FormEvent } from "react";
 import { Link, useRouter } from "../lib/router";
-import { IMG, YPC } from "../lib/data";
-import { headImg } from "../lib/head";
-import { showToast, useMembers, useUser } from "../lib/store";
-import { safeNext } from "../lib/next";
+import { IMG, YPC } from "../lib/content";
+import { headImg } from "../lib/utils/head";
+import { showToast, useMembers, useUser } from "../lib/stores/store";
+import { safeNext } from "../lib/utils/next";
 import { Reveal } from "../components/Reveal";
 import { ArrowRight, Check } from "../components/Icons";
 

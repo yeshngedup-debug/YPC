@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { Link } from "../lib/router";
-import { budgetLabel, categoryOf, coverOf, dueShort, MODE_LABEL, type Work } from "../lib/works";
-import { useMarket } from "../lib/market";
-import { srcSet } from "../lib/img";
+import { budgetLabel, categoryOf, coverOf, dueShort, MODE_LABEL, type Work } from "../lib/domain/works";
+import { useMarket } from "../lib/stores/market";
+import { srcSet } from "../lib/utils/img";
 import { Bookmark, Users } from "./Icons";
 import { Reveal } from "./Reveal";
 

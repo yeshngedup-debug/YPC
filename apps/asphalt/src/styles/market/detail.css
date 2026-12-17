@@ -1,0 +1,423 @@
+/* --------------------------------------------------------- work detail */
+.work-meta,
+.crew-facts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-top: 22px;
+  border-top: 1px solid var(--line);
+}
+.work-meta > div,
+.crew-facts > div {
+  padding: 12px 14px 12px 0;
+  border-bottom: 1px solid var(--line);
+  min-width: 0;
+}
+.work-meta dt,
+.crew-facts dt {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted-2);
+  margin-bottom: 5px;
+}
+.work-meta dd,
+.crew-facts dd {
+  font-size: 13.5px;
+  color: var(--bone);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.rail-card {
+  display: grid;
+  gap: 16px;
+  padding: 20px;
+  border: 1px solid var(--line);
+  background: linear-gradient(180deg, rgba(30, 30, 35, 0.5), rgba(21, 21, 24, 0.2));
+  border-radius: var(--radius);
+}
+.rail-card__price b {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 26px;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  color: var(--bone);
+}
+.rail-card__price span {
+  display: block;
+  margin-top: 5px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted-2);
+}
+.rail-card__facts {
+  display: grid;
+  gap: 9px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+.rail-card__facts > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 14px;
+}
+.rail-card__facts dt {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted-2);
+}
+.rail-card__facts dd {
+  font-size: 13px;
+  color: var(--bone);
+  text-align: right;
+}
+.take-state {
+  display: grid;
+  gap: 10px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+.take-state .tag {
+  justify-self: start;
+}
+.take-team {
+  display: grid;
+  gap: 8px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+.take-team .mono-sm {
+  color: var(--muted);
+}
+
+.btn.is-saved {
+  border-color: rgba(255, 178, 122, 0.5);
+  color: var(--volt);
+}
+
+.poster-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 14px;
+}
+.poster-row b {
+  display: block;
+  font-size: 14px;
+  color: var(--bone);
+}
+.poster-row .mono-sm {
+  margin-top: 3px;
+  color: var(--muted);
+}
+
+.take-facts {
+  display: grid;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.05em;
+  color: var(--bone-2);
+}
+.take-facts > div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.take-facts svg {
+  color: var(--flare);
+  flex: none;
+}
+
+/* --------------------------------------------------------- crew detail */
+.member-list {
+  display: flex;
+  flex-direction: column;
+}
+.member-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+.member-row:first-child {
+  border-top: 1px solid var(--line);
+}
+.member-row b {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: var(--bone);
+}
+.member-row .mono-sm {
+  margin-top: 2px;
+  color: var(--muted);
+}
+.lead-badge {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 2px 6px;
+  border: 1px solid rgba(255, 90, 31, 0.5);
+  color: var(--flare);
+}
+
+.invite-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 10px;
+  margin-top: 16px;
+}
+.invite-form .btn {
+  height: 40px;
+}
+
+.invite-list {
+  list-style: none;
+  margin: 14px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.invite-list li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.invite-list b {
+  display: block;
+  font-size: 13px;
+  color: var(--bone);
+}
+.invite-list small {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.invite-list .link-quiet {
+  margin-left: auto;
+}
+
+.link-quiet {
+  border: 0;
+  background: none;
+  padding: 0;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  cursor: pointer;
+  transition: color var(--t-2) var(--ease-2);
+}
+.link-quiet:hover {
+  color: var(--flare);
+}
+
+/* ------------------------------------------------------------ post form */
+.post-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  align-items: start;
+  gap: 44px;
+}
+
+.form-error {
+  margin-top: 16px;
+  padding: 11px 14px;
+  border-left: 2px solid var(--flare);
+  background: rgba(255, 90, 31, 0.1);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.03em;
+  line-height: 1.6;
+  color: var(--flare-2);
+}
+
+.check-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 0;
+  font-size: 13px;
+  color: var(--bone-2);
+  cursor: pointer;
+}
+.check-row input {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--flare);
+  flex: none;
+}
+
+/* ------------------------------------------------------------ my board */
+.board-metrics {
+  display: grid;
+  /* Five figures, five columns: at four the last one dropped to a row of its
+     own and the block read as an unfinished table. */
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: rgba(21, 21, 24, 0.4);
+}
+.board-metric {
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  border-right: 1px solid var(--line);
+}
+.board-metric:last-child {
+  border-right: 0;
+}
+.board-metric b {
+  font-family: var(--font-display);
+  font-size: 2.3rem;
+  line-height: 0.9;
+  font-weight: 400;
+  color: var(--bone);
+}
+.board-metric span {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--flare);
+}
+.board-metric small {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.board-section {
+  margin-top: 46px;
+}
+.board-section .section-head {
+  margin-bottom: 18px;
+}
+
+.board-list {
+  border-top: 1px solid var(--line);
+}
+.board-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 8px;
+  border-bottom: 1px solid var(--line);
+  color: inherit;
+  text-decoration: none;
+  transition: background-color var(--t-2) var(--ease-2);
+}
+.board-row:hover {
+  background: rgba(243, 239, 230, 0.03);
+}
+.board-row > .tag {
+  flex: none;
+}
+.board-row__main {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+  flex: 1;
+}
+.board-row__main b {
+  font-size: 14.5px;
+  color: var(--bone);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.board-row__main small {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.board-row__arw {
+  flex: none;
+  color: var(--muted-2);
+  transition: transform var(--t-2) var(--ease), color var(--t-2) var(--ease-2);
+}
+.board-row:hover .board-row__arw {
+  color: var(--flare);
+}
+@media (hover: hover) and (pointer: fine) {
+  .board-row:hover .board-row__arw {
+    transform: translateX(3px);
+  }
+}
+/* Background-only press cue: the row is tappable, so it should answer the
+   finger without moving its content. */
+.board-row:active {
+  background: rgba(243, 239, 230, 0.06);
+}
+
+/* ------------------------------------------------- home: live board card */
+/* The hero card on the landing page. Reuses .next-card's frame so the hero
+   needs no second visual language; only the row list is new. */
+.board-live__list {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--line);
+  margin-top: 2px;
+}
+.board-live__row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--line);
+  transition: opacity var(--t-2) var(--ease);
+}
+.board-live__title {
+  font-family: var(--font-display);
+  font-size: 1.02rem;
+  line-height: 1.1;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  color: var(--bone);
+  transition: color var(--t-2) var(--ease-2);
+}
+.board-live__meta {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+@media (hover: hover) and (pointer: fine) {
+  .board-live__row:hover {
+    opacity: 0.72;
+  }
+  .board-live__row:hover .board-live__title {
+    color: var(--flare);
+  }
+}
+

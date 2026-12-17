@@ -1,13 +1,13 @@
-﻿import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "../lib/router";
-import { IMG } from "../lib/data";
-import { headImg } from "../lib/head";
-import { useMarket } from "../lib/market";
-import { usePeople } from "../lib/people";
-import { fitOf, initialsOf } from "../lib/works";
+import { IMG } from "../lib/content";
+import { headImg } from "../lib/utils/head";
+import { useMarket } from "../lib/stores/market";
+import { usePeople } from "../lib/stores/people";
+import { fitOf, initialsOf } from "../lib/domain/works";
 import { Avatar } from "../components/Avatar";
 import { VerifiedBadge } from "../components/VerifiedBadge";
-import { srcSet } from "../lib/img";
+import { srcSet } from "../lib/utils/img";
 import { Reveal } from "../components/Reveal";
 import { Briefcase, FileText, Flip, Plus, Search, ShieldCheck, Users } from "../components/Icons";
 

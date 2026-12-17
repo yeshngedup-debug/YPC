@@ -1,6 +1,6 @@
 import { Link } from "../lib/router";
-import { IMG } from "../lib/data";
-import { headImg } from "../lib/head";
+import { IMG } from "../lib/content";
+import { headImg } from "../lib/utils/head";
 import { ArrowRight } from "./Icons";
 
 interface Gate {

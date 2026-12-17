@@ -1,11 +1,11 @@
-﻿import { useMemo } from "react";
+import { useMemo } from "react";
 import { Link } from "../lib/router";
-import { IMG, YPC } from "../lib/data";
-import { useMarket } from "../lib/market";
-import { budgetLabel, categoryOf } from "../lib/works";
+import { IMG, YPC } from "../lib/content";
+import { useMarket } from "../lib/stores/market";
+import { budgetLabel, categoryOf } from "../lib/domain/works";
 import { WorkCard } from "../components/WorkCard";
 import { CrewCard } from "../components/CrewCard";
-import { srcSet } from "../lib/img";
+import { srcSet } from "../lib/utils/img";
 import { Reveal } from "../components/Reveal";
 import { ArrowRight, Briefcase, Plus, Send, UserPlus, Users } from "../components/Icons";
 

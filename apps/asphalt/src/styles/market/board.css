@@ -1,0 +1,660 @@
+/* ==========================================================================
+   MARKET — work board, crews, my board
+   Shares the Dawn Runners tokens from base.css. Nothing here redefines them.
+   ========================================================================== */
+
+/* ------------------------------------------------------------------ tags */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 9px;
+  border: 1px solid var(--line-2);
+  border-radius: 99px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  line-height: 1.1;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--bone-2);
+}
+.tag--flare {
+  border-color: rgba(255, 90, 31, 0.45);
+  background: rgba(255, 90, 31, 0.12);
+  color: var(--flare);
+}
+/* A taxonomy tag — a category, a crew kind, a skill. It answers "what is this",
+   not "what should you do", so it stays neutral. Nine orange pills in one grid
+   read as nine primary actions, which is what made the board look busy. Flare
+   is now spent only on a status ("Picked", "Applied", "Your brief") and on the
+   one action a surface offers. */
+.tag--kind {
+  border-color: var(--line-2);
+  color: var(--bone-2);
+}
+.tag--volt {
+  border-color: rgba(255, 178, 122, 0.45);
+  background: rgba(255, 178, 122, 0.14);
+  color: var(--volt);
+}
+.tag--ghost {
+  border-color: var(--line-2);
+  color: var(--muted);
+}
+.tag--taken {
+  border-style: dashed;
+  border-color: var(--line-3);
+  background: transparent;
+  color: var(--muted-2);
+  text-decoration: line-through;
+}
+
+.tag-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+/* ------------------------------------------------------------- toolbar */
+.market-toolbar {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+.market-toolbar .search-box .input {
+  width: min(340px, 70vw);
+}
+.board-stats {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 18px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.board-stats b {
+  color: var(--bone);
+  font-weight: 700;
+}
+.board-stats span + span {
+  position: relative;
+  padding-left: 18px;
+}
+.board-stats span + span::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--line-3);
+  transform: translateY(-50%);
+}
+
+.market-toolbar + .filters {
+  margin-bottom: 22px;
+}
+
+/* --------------------------------------------------------------- grids */
+.work-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+.crew-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+/* ------------------------------------------------------- the open slot */
+/* Two cards in a three-column row leave a hole that reads as a grid still
+   loading, not as a design. Where a section has one, the empty cell becomes
+   the action the section is missing — dashed so it is obviously a door and not
+   a card, and full height because it is a grid item like any other. */
+/* The tile is as tall as the cards beside it, and its copy is three lines.
+   Pinned to the top it left two thirds of the cell empty and read as a card
+   still loading; anchored inside, the pitch sits in the optical middle with the
+   door held on a hairline that mirrors the cards' own dividers. */
+.slot-cta {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 22px;
+  height: 100%;
+  padding: 22px;
+  border: 1px dashed var(--line-2);
+  border-radius: var(--radius-card);
+  background: linear-gradient(180deg, rgba(30, 30, 35, 0.28), rgba(21, 21, 24, 0.1));
+  color: var(--bone-2);
+  text-decoration: none;
+  transition:
+    border-color var(--t-2) var(--ease),
+    background var(--t-2) var(--ease),
+    transform var(--t-2) var(--ease);
+}
+.slot-cta:hover {
+  border-color: rgba(255, 90, 31, 0.42);
+  background: linear-gradient(180deg, rgba(255, 90, 31, 0.055), rgba(21, 21, 24, 0.12));
+}
+@media (hover: hover) and (pointer: fine) {
+  .slot-cta:hover {
+    transform: translateY(-2px);
+  }
+}
+.slot-cta__kicker {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted-2);
+}
+.slot-cta__title {
+  margin-top: 10px;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  line-height: 0.98;
+  letter-spacing: 0.005em;
+  text-transform: uppercase;
+  color: var(--bone);
+  transition: color var(--t-2) var(--ease-2);
+}
+.slot-cta:hover .slot-cta__title {
+  color: var(--flare);
+}
+.slot-cta__note {
+  margin-top: 10px;
+  max-width: 30ch;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--bone-2);
+}
+.slot-cta__go {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  align-self: stretch;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--flare);
+}
+.slot-cta__go svg {
+  transition: transform var(--t-2) var(--ease);
+}
+.slot-cta:hover .slot-cta__go svg {
+  transform: translateX(3px);
+}
+/* Between 1100 and 761 the grids go two-up. A lone third tile would then open
+   a row with a hole beside it, so it spans the width and turns into a banner:
+   the pitch on the left, the door held to the right. */
+@media (max-width: 1100px) and (min-width: 761px) {
+  .slot-cta {
+    grid-column: 1 / -1;
+    height: auto;
+    flex-direction: row;
+    align-items: center;
+    gap: 22px;
+    padding: 18px 22px;
+  }
+  .slot-cta__note {
+    max-width: 46ch;
+  }
+  .slot-cta__go {
+    flex: none;
+    align-self: center;
+    margin-left: auto;
+    padding-top: 0;
+    border-top: 0;
+  }
+}
+
+/* ---------------------------------------------------------- work cards */
+.work-card {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  background: linear-gradient(180deg, rgba(30, 30, 35, 0.6), rgba(21, 21, 24, 0.5));
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  height: 100%;
+  box-shadow: inset 0 1px 0 rgba(243, 239, 230, 0.045);
+  transition:
+    border-color var(--t-2) var(--ease),
+    transform var(--t-2) var(--ease),
+    background-color var(--t-2) var(--ease),
+    box-shadow var(--t-3) var(--ease);
+}
+.work-card:hover {
+  border-color: var(--line-3);
+}
+@media (hover: hover) and (pointer: fine) {
+  .work-card:hover {
+    transform: translateY(-2px);
+    box-shadow:
+      inset 0 1px 0 rgba(243, 239, 230, 0.07),
+      0 20px 44px -26px rgba(0, 0, 0, 0.95);
+  }
+}
+.work-card--compact {
+  padding: 16px;
+  gap: 11px;
+}
+
+.work-card__top {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  gap: 6px;
+}
+.work-card__top .save-btn {
+  margin-left: auto;
+}
+
+.save-btn {
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  flex: none;
+  /* The grid track inside a 28px content box holds a 14px glyph, yet the
+     button still reported 8px of scroll overflow — enough to push the card's
+     tag row 7px past its own edge and give every brief card a phantom
+     horizontal scroll. Nothing here is meant to escape the border. */
+  overflow: hidden;
+  border: 1px solid var(--line-2);
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--muted);
+  transition: color var(--t-2) var(--ease-2), border-color var(--t-2) var(--ease-2), background-color var(--t-2) var(--ease-2), transform var(--t-1) var(--ease);
+}
+.save-btn:hover {
+  color: var(--bone);
+  border-color: var(--line-3);
+}
+.save-btn:active {
+  transform: scale(0.9);
+}
+.save-btn.is-on {
+  border-color: rgba(255, 178, 122, 0.5);
+  background: rgba(255, 178, 122, 0.14);
+  color: var(--volt);
+}
+
+.work-card__body {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+.work-card__title {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  line-height: 0.98;
+  letter-spacing: 0.005em;
+  text-transform: uppercase;
+  color: var(--bone);
+  transition: color var(--t-2) var(--ease-2);
+}
+.work-card:hover .work-card__title {
+  color: var(--flare);
+}
+.work-card__org {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-top: 7px;
+}
+.work-card__blurb {
+  margin-top: 10px;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--bone-2);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.work-card__meta {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  padding-block: 12px;
+  border-block: 1px solid var(--line);
+  margin-top: auto;
+}
+.work-card__meta > span {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+.work-card__meta b {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--bone);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.work-card__meta small {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted-2);
+}
+
+.work-card__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+/* The stack, one quiet line. It used to be two pills, and the pair could not
+   both fit the foot: the second was cut through its own border ("Responsive
+   desi…" beside "✕ 3 applied"). A mono line truncates at a character, which
+   reads as a shorter list rather than as a broken pill, and the two pills up
+   top already carry the category and the hiring mode. */
+.work-card__foot .work-card__skills {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.03em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--muted-2);
+}
+.work-card__foot .tag--taken {
+  flex: none;
+}
+.work-card__foot .work-card__applied {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  color: var(--muted-2);
+}
+
+/* ------------------------------------------------------- card cover photo */
+/* The still is full-bleed: it cancels the card padding so the photo runs to
+   the edge, and the type sits on the surface below it. One crop, one grade,
+   so a grid of briefs reads as a contact sheet rather than a stock montage. */
+.work-card__media,
+.crew-card__media {
+  position: relative;
+  display: block;
+  flex: none;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  margin: -18px -18px 0;
+  border-radius: calc(var(--radius-card) - 1px) calc(var(--radius-card) - 1px) 0 0;
+  background: linear-gradient(140deg, var(--ink-2), var(--ink));
+}
+.work-card--compact .work-card__media {
+  margin: -16px -16px 0;
+}
+.work-card__media img,
+.crew-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(0.86) contrast(1.06) brightness(0.9);
+  transition: transform var(--t-4) var(--ease), filter var(--t-4) var(--ease-2);
+}
+
+/* When a cover 404s or the photo host is unreachable the card used to keep a
+   blank gradient block that read as a loading bug. This stands in for the
+   picture: the same frame, a hatch, and the one thing that is still true. */
+.media-fallback {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 6px;
+  width: 100%;
+  height: 100%;
+  padding: 16px;
+  background-image: repeating-linear-gradient(
+    -45deg,
+    transparent 0 6px,
+    rgba(243, 239, 230, 0.05) 6px 7px
+  );
+  text-align: center;
+}
+.media-fallback span {
+  font-family: var(--font-display);
+  font-size: 26px;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--bone-2);
+}
+.media-fallback small {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+/* A hair of shade top and bottom keeps the photo from glowing against the
+   card edge without turning it into a gradient sandwich. */
+.work-card__media::after,
+.crew-card__media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(13, 13, 15, 0.22), transparent 38%, rgba(13, 13, 15, 0.34));
+}
+@media (hover: hover) and (pointer: fine) {
+  .work-card:hover .work-card__media img,
+  .crew-card:hover .crew-card__media img {
+    transform: scale(1.045);
+    filter: saturate(1) contrast(1.03) brightness(1);
+  }
+}
+
+/* ---------------------------------------------------------- crew cards */
+.crew-card {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  background: linear-gradient(180deg, rgba(30, 30, 35, 0.6), rgba(21, 21, 24, 0.5));
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  height: 100%;
+  box-shadow: inset 0 1px 0 rgba(243, 239, 230, 0.045);
+  transition:
+    border-color var(--t-2) var(--ease),
+    transform var(--t-2) var(--ease),
+    box-shadow var(--t-3) var(--ease);
+}
+.crew-card:hover {
+  border-color: var(--line-3);
+}
+@media (hover: hover) and (pointer: fine) {
+  .crew-card:hover {
+    transform: translateY(-2px);
+    box-shadow:
+      inset 0 1px 0 rgba(243, 239, 230, 0.07),
+      0 20px 44px -26px rgba(0, 0, 0, 0.95);
+  }
+}
+
+.crew-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.crew-card__top .mono-sm {
+  color: var(--muted);
+}
+
+.crew-card__body {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+.crew-card__name {
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  line-height: 0.98;
+  text-transform: uppercase;
+  color: var(--bone);
+  transition: color var(--t-2) var(--ease-2);
+}
+.crew-card:hover .crew-card__name {
+  color: var(--flare);
+}
+.crew-card__tag {
+  margin-top: 8px;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--bone-2);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.crew-card__needs {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  margin-top: auto;
+}
+.crew-card__needs .mono-sm {
+  color: var(--muted-2);
+}
+
+.crew-card__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+.avatar--sm {
+  width: 26px;
+  height: 26px;
+  /* Two initials fit a 26px plate at the 12px floor: "KD" measures 14.4px in
+     the layout font, so the smallest avatar does not have to break §6. */
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: var(--bone);
+  border-color: var(--line-2);
+}
+.avatar-stack {
+  display: flex;
+  align-items: center;
+}
+.avatar-stack .avatar {
+  border: 1.5px solid var(--asphalt);
+  /* -8px left the stack only 18px of each 26px plate, and the next plate's
+     own background painted over the tail of the second initial — the four
+     members of a crew read as "KC PC TK ST". -4px keeps the overlap that says
+     "a stack, not a list" while leaving 22px clear, which is the 14.4px a pair
+     of initials needs at the 12px floor and 7.6px of air around it. */
+  margin-left: -4px;
+}
+.avatar-stack .avatar:first-child {
+  margin-left: 0;
+}
+
+.seat-dot {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted-2);
+  white-space: nowrap;
+}
+.seat-dot::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--line-3);
+}
+.seat-dot.is-open {
+  color: var(--volt);
+}
+.seat-dot.is-open::before {
+  background: var(--volt);
+  box-shadow: 0 0 10px rgba(255, 178, 122, 0.34);
+}
+
+/* ------------------------------------------------------------- empties */
+.market-empty {
+  border: 1px dashed var(--line-2);
+  border-radius: var(--radius-card);
+  padding: 44px 28px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+  background: rgba(21, 21, 24, 0.3);
+}
+.market-empty--wide {
+  max-width: none;
+}
+.market-empty__body {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+}
+.market-empty--wide > .btn {
+  margin-top: 14px;
+}
+.market-empty__icon {
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 90, 31, 0.35);
+  background: rgba(255, 90, 31, 0.1);
+  color: var(--flare);
+  margin-bottom: 6px;
+}
+.market-empty h2,
+.market-empty h3 {
+  color: var(--bone);
+}
+.market-empty p {
+  max-width: 46ch;
+}
+

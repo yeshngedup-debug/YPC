@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useRouter } from "../lib/router";
-import { YPC } from "../lib/data";
-import { useUser } from "../lib/store";
-import { usePresence } from "../lib/usePresence";
+import { YPC } from "../lib/content";
+import { useUser } from "../lib/stores/store";
+import { usePresence } from "../lib/hooks/usePresence";
 import { AccountMenu } from "./AccountMenu";
 import { LogoMark } from "./Icons";
 

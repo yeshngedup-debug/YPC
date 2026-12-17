@@ -1,10 +1,10 @@
 import { useEffect, useState, type ChangeEvent, type FormEvent } from "react";
 import { Link, useRouter } from "../lib/router";
-import { IMG } from "../lib/data";
-import { headImg } from "../lib/head";
-import { useMarket } from "../lib/market";
-import { showToast, useUser } from "../lib/store";
-import { DISTRICTS, type CrewKind } from "../lib/works";
+import { IMG } from "../lib/content";
+import { headImg } from "../lib/utils/head";
+import { useMarket } from "../lib/stores/market";
+import { showToast, useUser } from "../lib/stores/store";
+import { DISTRICTS, type CrewKind } from "../lib/domain/works";
 import { Reveal } from "../components/Reveal";
 import { ArrowLeft, ArrowRight, Check, Plus } from "../components/Icons";
 

@@ -1,19 +1,16 @@
 import { useSyncExternalStore } from "react";
-import {
-  SEED_APPLICATIONS,
-  SEED_CREWS,
-  SEED_TALENT,
-  SEED_WORKS,
-  type Application,
-  type Award,
-  type Crew,
-  type CrewKind,
-  type Invite,
-  type Talent,
-  type Work,
-  type WorkCategory,
-  type WorkMode,
-} from "./works";
+import { SEED_APPLICATIONS, SEED_CREWS, SEED_TALENT, SEED_WORKS } from "../domain/seeds";
+import type {
+  Application,
+  Award,
+  Crew,
+  CrewKind,
+  Invite,
+  Talent,
+  Work,
+  WorkCategory,
+  WorkMode,
+} from "../domain/works";
 
 interface MarketState {
   /** works posted from this browser */

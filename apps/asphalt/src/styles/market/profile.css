@@ -1,0 +1,605 @@
+/* ------------------------------------------------- profile & screening */
+.profile-card {
+  display: grid;
+  gap: 16px;
+  padding: clamp(18px, 2.4vw, 24px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: linear-gradient(180deg, rgba(30, 30, 35, 0.5), rgba(21, 21, 24, 0.2));
+}
+.profile-card__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+/* photo */
+.photo-row {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+.photo-row__body {
+  display: grid;
+  gap: 10px;
+  flex: 1;
+  min-width: 0;
+}
+.photo-row__actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.file-pick {
+  cursor: pointer;
+}
+
+/* CV */
+.cv-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding: 14px;
+  border: 1px solid var(--line-2);
+  border-radius: var(--radius);
+  background: rgba(21, 21, 24, 0.45);
+}
+.cv-row__icon {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  flex: none;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: rgba(255, 90, 31, 0.08);
+  color: var(--flare);
+}
+.cv-row__body {
+  display: grid;
+  gap: 3px;
+  flex: 1;
+  min-width: 0;
+}
+.cv-row__body b {
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--bone);
+  overflow-wrap: anywhere;
+}
+.cv-row__body small {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.cv-row__actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+/* certificates */
+.cert-list {
+  display: grid;
+  gap: 8px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.cert-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: rgba(21, 21, 24, 0.4);
+}
+.cert-row__icon {
+  flex: none;
+  margin-top: 2px;
+  color: var(--volt);
+}
+.cert-row__body {
+  display: grid;
+  gap: 3px;
+  flex: 1;
+  min-width: 0;
+}
+.cert-row__body b {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--bone);
+  overflow-wrap: anywhere;
+}
+.cert-row__body small {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.cert-form {
+  display: grid;
+  gap: 12px;
+  padding-top: 14px;
+  border-top: 1px dashed var(--line-2);
+}
+.cert-form > .btn {
+  justify-self: start;
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.icon-btn {
+  width: 26px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  flex: none;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  transition: color var(--t-2) var(--ease-2), border-color var(--t-2) var(--ease-2);
+}
+.icon-btn:hover {
+  color: var(--flare);
+  border-color: rgba(255, 90, 31, 0.5);
+}
+
+/* save row */
+.profile-save {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
+/* screening rail */
+.screening-status {
+  display: grid;
+  gap: 10px;
+  justify-items: start;
+}
+.check-list {
+  display: grid;
+  gap: 8px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+.check-list li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.check-list li svg {
+  flex: none;
+  color: var(--muted-2);
+}
+.check-list li.is-done {
+  color: var(--bone-2);
+}
+.check-list li.is-done svg {
+  color: var(--volt);
+}
+
+/* the card that shows how the profile looks in the directory */
+.profile-preview {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.profile-preview > div {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+.profile-preview b {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--bone);
+}
+.profile-preview small {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--flare);
+}
+
+/* the "finish your profile" strip on My board */
+.profile-nudge {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+  padding: 16px 18px;
+  margin-bottom: 22px;
+  border: 1px solid var(--line-2);
+  border-left: 2px solid var(--flare);
+  border-radius: var(--radius);
+  background: linear-gradient(90deg, rgba(255, 90, 31, 0.08), rgba(21, 21, 24, 0.4));
+}
+.profile-nudge > div {
+  display: grid;
+  gap: 5px;
+  max-width: 62ch;
+}
+
+/* screening badge — informational only, never a gate */
+.vbadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 8px;
+  border: 1px solid var(--line-2);
+  border-radius: 99px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  line-height: 1.1;
+  text-transform: uppercase;
+  white-space: nowrap;
+  vertical-align: middle;
+  flex: none;
+}
+.vbadge.is-yes {
+  color: var(--volt);
+  border-color: rgba(255, 178, 122, 0.45);
+  background: rgba(255, 178, 122, 0.13);
+}
+.vbadge.is-no {
+  color: var(--muted);
+  border-color: var(--line-2);
+  background: rgba(243, 239, 230, 0.03);
+}
+.vbadge--icon {
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  justify-content: center;
+  border-radius: 50%;
+}
+.vbadge--icon.is-no {
+  color: var(--muted-2);
+}
+
+/* avatar sizes the profile and directory use */
+.avatar--md {
+  width: 56px;
+  height: 56px;
+  font-size: 15px;
+}
+.avatar--lg {
+  width: 42px;
+  height: 42px;
+  font-size: 12px;
+}
+.avatar--xl {
+  width: 84px;
+  height: 84px;
+  font-size: 20px;
+}
+.avatar {
+  overflow: hidden;
+}
+.avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* ------------------------------------------------- chips and segments */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border: 1px solid var(--line-2);
+  border-radius: 99px;
+  background: transparent;
+  color: var(--bone-2);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    color var(--t-2) var(--ease-2),
+    border-color var(--t-2) var(--ease-2),
+    background var(--t-2) var(--ease-2),
+    transform var(--t-1) var(--ease);
+}
+.chip:hover {
+  color: var(--bone);
+  border-color: var(--line-3);
+}
+/* A chip answers on press. Nothing in the filter row moved between the click
+   and the grid re-filtering, so the row read as static text. */
+.chip:active {
+  transform: scale(0.965);
+  transition-duration: var(--t-1);
+}
+.chip[aria-pressed="true"] {
+  color: var(--flare);
+  border-color: rgba(255, 90, 31, 0.5);
+  background: rgba(255, 90, 31, 0.1);
+}
+.chip--check[aria-pressed="true"] {
+  color: var(--volt);
+  border-color: rgba(255, 178, 122, 0.45);
+  background: rgba(255, 178, 122, 0.13);
+}
+/* Declared after the generic pressed rule so the volt state wins at equal
+   specificity. */
+.chip--toggle[aria-pressed="false"] {
+  border-style: dashed;
+}
+.chip--toggle[aria-pressed="true"] {
+  color: var(--volt);
+  border-color: rgba(255, 178, 122, 0.45);
+  background: rgba(255, 178, 122, 0.13);
+}
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+/* Sorting does not narrow the list, only reorders it, so it sits apart from the
+   filter chips and takes the far end of the row. */
+.filters__sort {
+  margin-left: auto;
+}
+@media (max-width: 620px) {
+  .filters__sort {
+    margin-left: 0;
+    width: 100%;
+  }
+  .filters__sort .chip {
+    flex: 1;
+    justify-content: center;
+  }
+}
+.seg {
+  display: inline-flex;
+  justify-self: start;
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  background: rgba(21, 21, 24, 0.5);
+}
+.seg .chip {
+  border-color: transparent;
+}
+.seg .chip[aria-pressed="true"] {
+  border-color: rgba(255, 90, 31, 0.5);
+}
+
+/* compact work card used inside rails */
+.work-card--compact .work-card__title {
+  font-size: 15px;
+}
+
+/* ------------------------------------------------------ touch / no hover */
+/* A tap leaves :hover stuck on a touch screen, so every lift, nudge and zoom
+   would freeze half-way. Keep the palette changes, drop the movement. Declared
+   here because market.css is the last stylesheet imported. */
+@media (hover: none) {
+  .btn:hover .btn__arw,
+  .link-arrow:hover .link-arrow__arw,
+  .mosaic__item:hover img,
+  .work-card:hover,
+  .crew-card:hover,
+  .talent-card:hover,
+  .board-row:hover .board-row__arw {
+    transform: none;
+  }
+  /* The photo zoom would freeze mid-scale after a tap. */
+  .work-card:hover .work-card__media img,
+  .crew-card:hover .crew-card__media img {
+    transform: none;
+    filter: saturate(0.86) contrast(1.06) brightness(0.9);
+  }
+  /* The plate's portrait lifts and loses its grey on hover; on a finger that
+     reads as a stuck half-state, so keep the pressed look off. */
+  .talent-card:hover .talent-card__photo {
+    transform: none;
+    filter: grayscale(1) contrast(1.08) brightness(0.92);
+  }
+  .talent-card:hover .talent-card__more,
+  .talent-card__more:hover {
+    transform: translateX(-50%);
+    border-color: var(--line-2);
+    background: rgba(13, 13, 15, 0.72);
+    color: var(--bone-2);
+    box-shadow: 0 10px 24px -16px rgba(0, 0, 0, 0.95);
+  }
+  .talent-card:hover .talent-card__monogram {
+    transform: none;
+  }
+  /* The lift shadow would freeze on after a tap; keep only the inset rim. */
+  .work-card:hover,
+  .crew-card:hover,
+  .next-card:hover,
+  .talent-card:hover .talent-card__face {
+    box-shadow: inset 0 1px 0 rgba(243, 239, 230, 0.045);
+  }
+  .talent-card:hover .talent-card__face {
+    border-color: var(--line);
+  }
+  /* The corner button would stay lit after a tap; only the open state may
+     look different under a finger. */
+  .talent-card:hover .talent-card__flip,
+  .talent-card__flip:hover:not([aria-expanded="true"]) {
+    color: var(--muted-2);
+    border-color: var(--line-2);
+    background: rgba(21, 21, 24, 0.72);
+  }
+}
+
+/* ==========================================================================
+   TOUCH TARGETS
+   The drawn control stays compact; the area that accepts a finger does not.
+   44px is the smallest target a thumb lands on reliably, and most of these
+   controls are drawn at 26–36px so they keep their weight in the layout.
+   Pseudo-elements take part in their parent's hit testing, so a centred
+   ::after grows the tap area without moving a pixel.
+   ========================================================================== */
+/* Only the in-flow controls get `position: relative`. The ones that are
+   already absolute — the flip and the turn-over pill — are containing blocks
+   for their own pseudo-element, and resetting their position would tear them
+   out of the card corner. */
+.save-btn,
+.talent-card__tabs button,
+.account__btn {
+  position: relative;
+}
+.save-btn::after,
+.talent-card__more::after,
+.talent-card__flip::after,
+.talent-card__tabs button::after,
+.account__btn::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: max(100%, 44px);
+  height: max(100%, 44px);
+  transform: translate(-50%, -50%);
+  border-radius: inherit;
+}
+/* Chips sit shoulder to shoulder in a filter row, so a pseudo-element would
+   overlap its neighbour and swallow taps meant for it. They grow for real
+   instead. The narrow breakpoint is what matters: a 375px layout is a thumb
+   layout whether or not the browser admits to a coarse pointer, and desktop
+   Chrome at that width still reports `pointer: fine`. */
+@media (max-width: 620px), (hover: none) and (pointer: coarse) {
+  .chip {
+    min-height: 44px;
+    padding-block: 0;
+  }
+  .seg .chip {
+    min-height: 44px;
+  }
+  /* The segmented control's own padding would add to that 44 and make the
+     sort pill 52px tall for no gain. */
+  .seg {
+    padding-block: 0;
+  }
+}
+/* Text-only controls grow for real: they sit in their own row, so a taller
+   line breaks nothing. */
+.link-quiet,
+.brand {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+/* The arrow link draws its rule 4px under the words, so growing the box would
+   peel the underline away from its text. The hit area grows vertically only:
+   horizontal growth would let it steal taps from a link beside it. */
+.link-arrow {
+  position: relative;
+}
+.link-arrow::before {
+  content: "";
+  position: absolute;
+  inset: -11px 0;
+  border-radius: 4px;
+}
+/* Links that are legitimately inline among other text — a breadcrumb, a
+   footer column — get WCAG 2.2 AA's 24px floor rather than 44. Padding is
+   cancelled by an equal negative margin, so the line box does not move. */
+.crumb a,
+.footer-list a {
+  display: inline-block;
+  padding-block: 5px;
+  margin-block: -5px;
+}
+
+/* ==========================================================================
+   PHONE COMPOSITION
+   The board is one card per row under 760px, so the card's own height decides
+   how far the page scrolls. Same facts, less vertical drag: a wider crop, a
+   two-line summary instead of three, tighter padding.
+   ========================================================================== */
+@media (max-width: 620px) {
+  .work-card,
+  .crew-card {
+    padding: 14px;
+  }
+  .work-card__media,
+  .crew-card__media {
+    aspect-ratio: 2 / 1;
+    margin: -14px -14px 0;
+  }
+  .work-card__blurb,
+  .crew-card__tag {
+    -webkit-line-clamp: 2;
+    margin-top: 8px;
+  }
+  .work-card__meta {
+    gap: 6px;
+    padding-block: 10px;
+  }
+  .work-grid,
+  .crew-grid {
+    gap: 14px;
+  }
+
+  /* The portrait plate is the one element that scaled off the card rather
+     than off the screen: at 158px in a 343px card it read as a badge, not a
+     person. It now follows the column. */
+  .talent-grid {
+    --talent-h: clamp(440px, 117vw, 452px);
+  }
+  .talent-card__monogram {
+    width: clamp(118px, 40vw, 164px);
+    font-size: clamp(40px, 11vw, 58px);
+  }
+  .talent-card__media {
+    padding-bottom: 40px;
+  }
+}
+
+/* ==========================================================================
+   HERO LOCKUP
+   A 12px tracked label sitting directly on a 115px headline reads as a speck
+   above a wall. The first words on the site get their own step and a little
+   air, so the eye reads the label as a label and the headline as the headline.
+   ========================================================================== */
+.hero__copy .eyebrow {
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  margin-bottom: 4px;
+}
+.page-head__inner .eyebrow {
+  font-size: 13px;
+  letter-spacing: 0.1em;
+}

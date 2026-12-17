@@ -1,9 +1,9 @@
 import { useMemo, useState } from "react";
 import { Link } from "../lib/router";
-import { IMG } from "../lib/data";
-import { headImg } from "../lib/head";
-import { useMarket } from "../lib/market";
-import { CATEGORIES, type WorkCategory } from "../lib/works";
+import { IMG } from "../lib/content";
+import { headImg } from "../lib/utils/head";
+import { useMarket } from "../lib/stores/market";
+import { CATEGORIES, type WorkCategory } from "../lib/domain/works";
 import { WorkCard } from "../components/WorkCard";
 import { Reveal } from "../components/Reveal";
 import { Briefcase, Plus, Search, Users } from "../components/Icons";

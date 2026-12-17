@@ -18,7 +18,7 @@ Run from the repo root or `apps/asphalt`:
 ## Layout
 
 - `apps/asphalt/src/styles/` — `base.css` holds the tokens; `components.css`,
-  `pages.css`, `market.css` consume them and never redefine them.
+  `pages.css`, `market.css` (+ `market/*`) consume them and never redefine them.
 - `apps/asphalt/src/components/`, `src/pages/` — UI and routes.
 - `DESIGN.md` — the design contract (§1–§13).
 - `TODOS.md` — known, tracked debt.

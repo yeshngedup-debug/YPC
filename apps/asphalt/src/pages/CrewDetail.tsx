@@ -1,11 +1,11 @@
 import { useMemo, useState, type FormEvent } from "react";
 import { Link, useRouter } from "../lib/router";
-import { IMG } from "../lib/data";
-import { headImg } from "../lib/head";
-import { useMarket } from "../lib/market";
-import { usePeople } from "../lib/people";
-import { showToast, useUser } from "../lib/store";
-import { initialsOf } from "../lib/works";
+import { IMG } from "../lib/content";
+import { headImg } from "../lib/utils/head";
+import { useMarket } from "../lib/stores/market";
+import { usePeople } from "../lib/stores/people";
+import { showToast, useUser } from "../lib/stores/store";
+import { initialsOf } from "../lib/domain/works";
 import { Avatar } from "../components/Avatar";
 import { VerifiedBadge } from "../components/VerifiedBadge";
 import { WorkCard } from "../components/WorkCard";

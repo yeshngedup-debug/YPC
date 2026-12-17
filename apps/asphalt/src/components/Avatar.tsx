@@ -1,4 +1,4 @@
-import { initialsOf } from "../lib/works";
+import { initialsOf } from "../lib/domain/works";
 
 /**
  * A person's photo, or their initials when they have not added one. The photo

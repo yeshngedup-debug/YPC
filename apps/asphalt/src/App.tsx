@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { Link, matchPath, useRouter } from "./lib/router";
-import { YPC } from "./lib/data";
-import { useUser } from "./lib/store";
+import { YPC } from "./lib/content";
+import { useUser } from "./lib/stores/store";
 import { Layout } from "./components/Layout";
 import { MemberGate } from "./components/MemberGate";
 import { Home } from "./pages/Home";

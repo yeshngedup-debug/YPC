@@ -1,9 +1,9 @@
 import { useMemo, useState } from "react";
 import { Link } from "../lib/router";
-import { IMG } from "../lib/data";
-import { headImg } from "../lib/head";
-import { useMarket } from "../lib/market";
-import type { CrewKind } from "../lib/works";
+import { IMG } from "../lib/content";
+import { headImg } from "../lib/utils/head";
+import { useMarket } from "../lib/stores/market";
+import type { CrewKind } from "../lib/domain/works";
 import { CrewCard } from "../components/CrewCard";
 import { Reveal } from "../components/Reveal";
 import { ArrowRight, Plus, Rocket, Search, Users } from "../components/Icons";

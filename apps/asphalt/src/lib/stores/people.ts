@@ -8,7 +8,7 @@
 import { useMemo } from "react";
 import { useMarket } from "./market";
 import { useMembers, type Member } from "./store";
-import type { Talent } from "./works";
+import type { Talent } from "../domain/works";
 
 export interface Person extends Talent {
   member?: Member;

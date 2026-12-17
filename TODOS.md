@@ -71,7 +71,7 @@ recommendation. On a phone they are the smallest tappable thing on the page.
 
 **What.** Neither market grid has a skeleton or spinner.
 
-**Why.** This is currently correct, not a bug: `useMarket` (`src/lib/market.ts`)
+**Why.** This is currently correct, not a bug: `useMarket` (`src/lib/stores/market.ts`)
 hydrates synchronously from `localStorage`, so no frame ever renders without
 data. The debt is latent — if the store becomes async (an API, IndexedDB,
 Supabase), every grid silently ships an empty state where a loading state
@@ -106,7 +106,7 @@ is declared nowhere. This change declares those keyframes and pauses
 **Why.** `head-drift` is compositor-only and the house rule protects it
 deliberately ("ambient loops keep their literal seconds because they are
 scenery"). `talent-orbit` was the one that multiplied by card count (13 cards,
-`works.ts:815-982`), so it got the pause; the two drift loops stayed.
+`domain/seeds/talent.ts`), so it got the pause; the two drift loops stayed.
 
 **Pros.** Preserves the atmosphere the page is built on.
 **Cons.** Nothing measurable today.

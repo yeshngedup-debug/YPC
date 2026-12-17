@@ -1,10 +1,10 @@
 import { Link } from "../lib/router";
-import { IMG } from "../lib/data";
-import { headImg } from "../lib/head";
-import { useMarket } from "../lib/market";
-import { hasCv } from "../lib/profile";
-import { useMembers, useUser } from "../lib/store";
-import { budgetLabel, categoryOf, dueLabel, postedLabel } from "../lib/works";
+import { IMG } from "../lib/content";
+import { headImg } from "../lib/utils/head";
+import { useMarket } from "../lib/stores/market";
+import { hasCv } from "../lib/domain/profile";
+import { useMembers, useUser } from "../lib/stores/store";
+import { budgetLabel, categoryOf, dueLabel, postedLabel } from "../lib/domain/works";
 import { WorkCard } from "../components/WorkCard";
 import { VerifiedBadge } from "../components/VerifiedBadge";
 import { Reveal } from "../components/Reveal";

@@ -1,9 +1,9 @@
 import { useMemo, useRef, useState } from "react";
 import { Link, useRouter } from "../lib/router";
-import { IMG } from "../lib/data";
-import { headImg } from "../lib/head";
-import { useMarket } from "../lib/market";
-import { usePeople } from "../lib/people";
+import { IMG } from "../lib/content";
+import { headImg } from "../lib/utils/head";
+import { useMarket } from "../lib/stores/market";
+import { usePeople } from "../lib/stores/people";
 import {
   budgetLabel,
   categoryOf,
@@ -12,8 +12,8 @@ import {
   MODE_LABEL,
   postedLabel,
   type Application,
-} from "../lib/works";
-import { showToast, useUser } from "../lib/store";
+} from "../lib/domain/works";
+import { showToast, useUser } from "../lib/stores/store";
 import { WorkCard } from "../components/WorkCard";
 import { Avatar } from "../components/Avatar";
 import { VerifiedBadge } from "../components/VerifiedBadge";
